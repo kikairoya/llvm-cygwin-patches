@@ -1,4 +1,4 @@
-From 9d3059505de0dde5c98849dd1391488723be2907 Mon Sep 17 00:00:00 2001
+From e12aec7789cc9c12addf1f92982609468e1704ae Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:29:58 +0900
 Subject: [PATCH 12/64] [Clang] Let an explicit specialization not to prevent
@@ -28,10 +28,10 @@ index fb57ccb559871615f6dbea5ea6d2f70f21fe4248..f9b540ec20693deb6fc870b7c9768571
      // Only methods and static fields inherit the attributes.
      if (!VD && !MD)
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 5e92a4d41175b97730332bffc7c7613fd28ae5f6..1130833e59561df202c5206eed599ca170addf99 100644
+index 79371af41d9039a3fc58f43180b892697372f560..48036481f6cdd14a5c4dc1d2ca1aac5f681e1220 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
-@@ -10363,7 +10363,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10364,7 +10364,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
                                         ? TSK_ExplicitInstantiationDefinition
                                         : TSK_ExplicitInstantiationDeclaration;
  
@@ -40,7 +40,7 @@ index 5e92a4d41175b97730332bffc7c7613fd28ae5f6..1130833e59561df202c5206eed599ca1
    const ParsedAttr *AttachedExportAttr = nullptr;
    const ParsedAttr *AttachedImportAttr = nullptr;
    for (const ParsedAttr &AL : Attr) {
-@@ -10381,14 +10381,14 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10382,14 +10382,14 @@ DeclResult Sema::ActOnExplicitInstantiation(
        Diag(ExternLoc,
             diag::warn_attribute_dllexport_explicit_instantiation_decl);
        Diag(AttachedExportAttr->getLoc(), diag::note_attribute);
@@ -57,7 +57,7 @@ index 5e92a4d41175b97730332bffc7c7613fd28ae5f6..1130833e59561df202c5206eed599ca1
      }
    }
  
-@@ -10442,11 +10442,11 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10443,11 +10443,11 @@ DeclResult Sema::ActOnExplicitInstantiation(
               diag::warn_attr_dllexport_explicit_inst_def_mismatch);
          Diag(PrevDecl->getLocation(), diag::note_prev_decl_missing_dllexport);
        }
@@ -71,7 +71,7 @@ index 5e92a4d41175b97730332bffc7c7613fd28ae5f6..1130833e59561df202c5206eed599ca1
      }
    }
  
-@@ -10456,7 +10456,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10457,7 +10457,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
      if (const auto *DEA = PrevDecl->getAttr<DLLExportOnDeclAttr>()) {
        Diag(TemplateLoc, diag::warn_dllexport_on_decl_ignored);
        Diag(DEA->getLoc(), diag::note_dllexport_on_decl);
@@ -80,7 +80,7 @@ index 5e92a4d41175b97730332bffc7c7613fd28ae5f6..1130833e59561df202c5206eed599ca1
      }
    }
  
-@@ -10571,7 +10571,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10572,7 +10572,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
      InstantiateClassTemplateSpecialization(TemplateNameLoc, Specialization, TSK,
                                             /*Complain=*/true,
                                             CTAI.StrictPackMatch);
@@ -89,7 +89,7 @@ index 5e92a4d41175b97730332bffc7c7613fd28ae5f6..1130833e59561df202c5206eed599ca1
    } else if (TSK == TSK_ExplicitInstantiationDefinition) {
      MarkVTableUsed(TemplateNameLoc, Specialization, true);
      Specialization->setPointOfInstantiation(Def->getPointOfInstantiation());
-@@ -10589,76 +10589,81 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10590,76 +10590,81 @@ DeclResult Sema::ActOnExplicitInstantiation(
           DLLImportExplicitInstantiationDef)) {
        // FIXME: Need to notify the ASTMutationListener that we did this.
        Def->setTemplateSpecializationKind(TSK);

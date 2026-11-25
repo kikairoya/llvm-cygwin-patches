@@ -1,4 +1,4 @@
-From 8c8845f71cbbd51607080175b5f2206487884e84 Mon Sep 17 00:00:00 2001
+From 7f1057f7749613c38b171a6a2d15457c275a39c0 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 27 Dec 2025 09:44:20 +0900
 Subject: [PATCH 63/64] fix tests that use Bye
@@ -27,12 +27,12 @@ index bf482b1965a15572722f7a6e0d536d1e6a05b78c..18598b0f409cf137746dcdf93ca626a6
  // XFAIL: target={{.*}}-aix{{.*}}
  // CHECK-INACTIVE-NOT: Bye
 diff --git a/clang/test/CodeGen/pass-plugins.c b/clang/test/CodeGen/pass-plugins.c
-index a87e36c7c725c87c602f9a5c912f37e7721aaecb..e19334502a2f3710b3493d38c84e69864063d7a2 100644
+index 311f7cb83adb846a3f048345014af4dcc13f4d15..a097ba5efdd3a69a4ce5ce1dccbf0396d020ea1b 100644
 --- a/clang/test/CodeGen/pass-plugins.c
 +++ b/clang/test/CodeGen/pass-plugins.c
-@@ -1,7 +1,7 @@
- // RUN: %clang_cc1 -S < %s -fpass-plugin=%llvmshlibdir/Bye%pluginext -O2 2>&1 | FileCheck %s --check-prefix=CHECK-INACTIVE
- // RUN: %clang_cc1 -S < %s -fpass-plugin=%llvmshlibdir/Bye%pluginext -O2 -mllvm -wave-goodbye 2>&1 | FileCheck %s --check-prefix=CHECK-ACTIVE
+@@ -3,7 +3,7 @@
+ // RUN: %clang_cc1 -S < %s -fpass-plugin=%llvmshlibdir/Bye%pluginext -O2 -fpass-plugin-arg=Bye,-wave-goodbye 2>&1 | FileCheck %s --check-prefix=CHECK-ACTIVE
+ // RUN: not %clang_cc1 -S < %s -fpass-plugin=%llvmshlibdir/Bye%pluginext -fpass-plugin-arg=Bye,-nope 2>&1 | FileCheck %s --check-prefix=BADOPT
  // REQUIRES: plugins, llvm-examples
 -// UNSUPPORTED: target={{.*windows.*}}
 +// UNSUPPORTED: (system-windows || system-cygwin) && !llvm-dylib
@@ -40,10 +40,10 @@ index a87e36c7c725c87c602f9a5c912f37e7721aaecb..e19334502a2f3710b3493d38c84e6986
  // XFAIL: target={{.*}}-aix{{.*}}
  // CHECK-INACTIVE-NOT: Bye
 diff --git a/clang/test/lit.cfg.py b/clang/test/lit.cfg.py
-index f019159e44e8d2782842beba584fc8411b882f53..f906b0a5bd987608acb8786ba182db0e6891121d 100644
+index 1367fd667940a5eb6c53599782696cb237bd8a43..e93557d284e38f7baeef3e2c8e5a7cc35e491029 100644
 --- a/clang/test/lit.cfg.py
 +++ b/clang/test/lit.cfg.py
-@@ -339,6 +339,9 @@ if "aarch64" in config.host_arch:
+@@ -340,6 +340,9 @@ if "aarch64" in config.host_arch:
  if not (config.build_shared_libs or config.link_llvm_dylib or config.link_clang_dylib):
      config.available_features.add("static-libs")
  

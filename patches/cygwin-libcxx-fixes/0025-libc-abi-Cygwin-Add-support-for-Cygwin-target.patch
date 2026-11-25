@@ -1,4 +1,4 @@
-From b5cc16287c298f62933d450f38f4866781df2d87 Mon Sep 17 00:00:00 2001
+From 28a49cea04888c80d335cc9b3c7236c14d271e08 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 31 May 2025 23:08:20 +0900
 Subject: [PATCH 25/35] [libc++abi][Cygwin] Add support for Cygwin target
@@ -13,10 +13,10 @@ Subject: [PATCH 25/35] [libc++abi][Cygwin] Add support for Cygwin target
  6 files changed, 37 insertions(+), 21 deletions(-)
 
 diff --git a/libcxxabi/CMakeLists.txt b/libcxxabi/CMakeLists.txt
-index 4032e03b7487e3bbc7435954c3c00e939e65dbd7..e62f6b59d96a1033c2c04d2faeb893f9cf3f88fb 100644
+index 5fed474e0b6c6f4ea109f84b2a592150ed187474..df762a562370d39cd957b1c09cff0ae621dc09bf 100644
 --- a/libcxxabi/CMakeLists.txt
 +++ b/libcxxabi/CMakeLists.txt
-@@ -168,7 +168,7 @@ if (NOT LIBCXXABI_ENABLE_SHARED AND NOT LIBCXXABI_ENABLE_STATIC)
+@@ -161,7 +161,7 @@ if (NOT LIBCXXABI_ENABLE_SHARED AND NOT LIBCXXABI_ENABLE_STATIC)
  endif()
  
  set(LIBCXXABI_HERMETIC_STATIC_LIBRARY_DEFAULT OFF)
@@ -25,7 +25,7 @@ index 4032e03b7487e3bbc7435954c3c00e939e65dbd7..e62f6b59d96a1033c2c04d2faeb893f9
    set(LIBCXXABI_HERMETIC_STATIC_LIBRARY_DEFAULT ON)
  endif()
  option(LIBCXXABI_HERMETIC_STATIC_LIBRARY
-@@ -398,7 +398,7 @@ if (LLVM_ENABLE_MODULES)
+@@ -391,7 +391,7 @@ if (LLVM_ENABLE_MODULES)
  endif()
  
  set(LIBCXXABI_HAS_UNDEFINED_SYMBOLS OFF)
@@ -35,11 +35,11 @@ index 4032e03b7487e3bbc7435954c3c00e939e65dbd7..e62f6b59d96a1033c2c04d2faeb893f9
  endif()
  
 diff --git a/libcxxabi/cmake/config-ix.cmake b/libcxxabi/cmake/config-ix.cmake
-index 10f2087c68c5e79f6f360ae9b079a378f0fed89e..2a9e3737a245d3d2a0af867f9c6e4c5fe79df977 100644
+index 1417aaf5893bb9e1931e4646c6dd73c2fc9ae4a8..1640e81e4d483964b3153e7870480470aa972a13 100644
 --- a/libcxxabi/cmake/config-ix.cmake
 +++ b/libcxxabi/cmake/config-ix.cmake
 @@ -69,6 +69,17 @@ if (NOT CXX_SUPPORTS_NOSTDLIBXX_FLAG AND C_SUPPORTS_NODEFAULTLIBS_FLAG)
-                         moldname mingwex msvcrt)
+                         mingwex msvcrt)
      list(APPEND CMAKE_REQUIRED_LIBRARIES ${MINGW_LIBRARIES})
    endif()
 +  if (CYGWIN)

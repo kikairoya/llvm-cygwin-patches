@@ -1,4 +1,4 @@
-From fe8348f70f7f5eed508c7d0ed7c9a917e1e64ee2 Mon Sep 17 00:00:00 2001
+From b13ed6ef67e60dea61285711637b0e4ae2988d31 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:30:26 +0900
 Subject: [PATCH 15/64] [Clang][MinGW] Instantiate nested classes by enclosing
@@ -85,10 +85,10 @@ index f9b540ec20693deb6fc870b7c976857115bb6e30..25c0e88f8870ce900703d443cedfc665
              TSK != TSK_ExplicitInstantiationDefinition) {
            if (auto *CD = dyn_cast<CXXConstructorDecl>(MD);
 diff --git a/clang/lib/Sema/SemaTemplateInstantiate.cpp b/clang/lib/Sema/SemaTemplateInstantiate.cpp
-index 4820aa6418f28d088b3222237fac7a786fcf2c67..5ceab286953963daea38b66ad5cf4dc194363411 100644
+index e825c23b5e7da803a058d6fb88f650291b03289c..7b9570cd996a041b8408ebc6245978ffb5edbb3a 100644
 --- a/clang/lib/Sema/SemaTemplateInstantiate.cpp
 +++ b/clang/lib/Sema/SemaTemplateInstantiate.cpp
-@@ -4388,6 +4388,7 @@ Sema::InstantiateClassMembers(SourceLocation PointOfInstantiation,
+@@ -4418,6 +4418,7 @@ Sema::InstantiateClassMembers(SourceLocation PointOfInstantiation,
          continue;
  
        if (Context.getTargetInfo().getTriple().isOSWindows() &&

@@ -1,4 +1,4 @@
-From cb63ec9b0f019b1153b4b22159f0926ada02ce67 Mon Sep 17 00:00:00 2001
+From c6e1b5385f75c5fed843e61b144adf7efacf5d4f Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 22 Sep 2026 05:28:05 +0900
 Subject: [PATCH 08/37] Reapply "[Clang] Warn about ignored dllimport on
@@ -13,7 +13,7 @@ This reverts commit 16ff0ec65655a16f9a01c20d059d1e6ddb27f6b9.
  4 files changed, 175 insertions(+), 36 deletions(-)
 
 diff --git a/clang/include/clang/Basic/DiagnosticSemaKinds.td b/clang/include/clang/Basic/DiagnosticSemaKinds.td
-index 5bf172b8f0b5730e352b2078afd90a8b966dc2b0..6bd4628e4fa153c2642b5c6fa586d9e3b182ca7c 100644
+index f0b0d661712766229f78c5c5eadcb24bb3dc2f5e..71d11c1a3a541f895ed19404be60ef37f3abb0da 100644
 --- a/clang/include/clang/Basic/DiagnosticSemaKinds.td
 +++ b/clang/include/clang/Basic/DiagnosticSemaKinds.td
 @@ -3907,6 +3907,9 @@ def warn_dllimport_dropped_from_inline_function : Warning<
@@ -37,10 +37,10 @@ index 5bf172b8f0b5730e352b2078afd90a8b966dc2b0..6bd4628e4fa153c2642b5c6fa586d9e3
    "explicit instantiation declaration should not be 'dllexport'">,
    InGroup<DllexportExplicitInstantiationDecl>;
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 411ff948012a22b60eb1e3d28e9fa2e1d489d236..38616e060ac57b3b992e17f5ee4932757a2323be 100644
+index 5e45176e432b27574791924f1e319b99b160b851..c5e5356a47443d1f0f65b18935b487792b04e176 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
-@@ -10363,23 +10363,32 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10364,23 +10364,32 @@ DeclResult Sema::ActOnExplicitInstantiation(
                                         ? TSK_ExplicitInstantiationDefinition
                                         : TSK_ExplicitInstantiationDeclaration;
  
@@ -80,7 +80,7 @@ index 411ff948012a22b60eb1e3d28e9fa2e1d489d236..38616e060ac57b3b992e17f5ee493275
      }
    }
  
-@@ -10387,20 +10396,12 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10388,20 +10397,12 @@ DeclResult Sema::ActOnExplicitInstantiation(
    // instantiation declarations for most purposes.
    bool DLLImportExplicitInstantiationDef = false;
    if (TSK == TSK_ExplicitInstantiationDefinition &&
@@ -104,7 +104,7 @@ index 411ff948012a22b60eb1e3d28e9fa2e1d489d236..38616e060ac57b3b992e17f5ee493275
        TSK = TSK_ExplicitInstantiationDeclaration;
        DLLImportExplicitInstantiationDef = true;
      }
-@@ -10432,28 +10433,30 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10433,28 +10434,30 @@ DeclResult Sema::ActOnExplicitInstantiation(
        Context.getTargetInfo().getTriple().isOSCygMing()) {
      // Check for dllexport class template instantiation definitions in MinGW
      // mode, if a previous declaration of the instantiation was seen.
@@ -148,7 +148,7 @@ index 411ff948012a22b60eb1e3d28e9fa2e1d489d236..38616e060ac57b3b992e17f5ee493275
      }
    }
  
-@@ -10525,7 +10528,10 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10526,7 +10529,10 @@ DeclResult Sema::ActOnExplicitInstantiation(
    Specialization->setTemplateKeywordLoc(TemplateLoc);
    Specialization->setBraceRange(SourceRange());
  
@@ -160,7 +160,7 @@ index 411ff948012a22b60eb1e3d28e9fa2e1d489d236..38616e060ac57b3b992e17f5ee493275
    ProcessDeclAttributeList(S, Specialization, Attr);
    ProcessAPINotes(Specialization);
  
-@@ -10561,11 +10567,12 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10562,11 +10568,12 @@ DeclResult Sema::ActOnExplicitInstantiation(
    ClassTemplateSpecializationDecl *Def
      = cast_or_null<ClassTemplateSpecializationDecl>(
                                                Specialization->getDefinition());
@@ -175,7 +175,7 @@ index 411ff948012a22b60eb1e3d28e9fa2e1d489d236..38616e060ac57b3b992e17f5ee493275
      MarkVTableUsed(TemplateNameLoc, Specialization, true);
      Specialization->setPointOfInstantiation(Def->getPointOfInstantiation());
    }
-@@ -10593,13 +10600,16 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10594,13 +10601,16 @@ DeclResult Sema::ActOnExplicitInstantiation(
          A->setInherited(true);
          Def->addAttr(A);
          dllExportImportClassTemplateSpecialization(*this, Def);
@@ -194,7 +194,7 @@ index 411ff948012a22b60eb1e3d28e9fa2e1d489d236..38616e060ac57b3b992e17f5ee493275
      if (Old_TSK == TSK_ImplicitInstantiation && NewlyDLLExported &&
          Context.getTargetInfo().shouldDLLImportComdatSymbols()) {
        // An explicit instantiation definition can add a dll attribute to a
-@@ -10617,6 +10627,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10618,6 +10628,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
        assert(Def == Specialization &&
               "Def and Specialization should match for implicit instantiation");
        dllExportImportClassTemplateSpecialization(*this, Def);
@@ -202,7 +202,7 @@ index 411ff948012a22b60eb1e3d28e9fa2e1d489d236..38616e060ac57b3b992e17f5ee493275
      }
  
      // In MinGW mode, export the template instantiation if the declaration
-@@ -10625,6 +10636,23 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10626,6 +10637,23 @@ DeclResult Sema::ActOnExplicitInstantiation(
          Context.getTargetInfo().getTriple().isOSCygMing() &&
          PrevDecl->hasAttr<DLLExportAttr>()) {
        dllExportImportClassTemplateSpecialization(*this, Def);

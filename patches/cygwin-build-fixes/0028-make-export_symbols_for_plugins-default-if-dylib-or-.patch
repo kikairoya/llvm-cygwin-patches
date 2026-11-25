@@ -1,4 +1,4 @@
-From eddfd044ac9355ac4e1a5f1fd12486d49451b62e Mon Sep 17 00:00:00 2001
+From 94663dfcf8a9875e3488bf4ba87ca77b926738ef Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 16 Dec 2025 22:36:50 +0900
 Subject: [PATCH 28/37] make export_symbols_for_plugins default if dylib or
@@ -9,7 +9,7 @@ Subject: [PATCH 28/37] make export_symbols_for_plugins default if dylib or
  1 file changed, 22 insertions(+), 15 deletions(-)
 
 diff --git a/llvm/cmake/modules/HandleLLVMOptions.cmake b/llvm/cmake/modules/HandleLLVMOptions.cmake
-index 9970150d4e1ff7bbb82106f42256899833e0a40c..7b43b92731194941773ee957ae300c97534de905 100644
+index 7ab2f566e722c5e389ec69a7712b85bce92d7e5e..f39e8ae14a03f6cbfdf517ea50bb9b5a22c727e6 100644
 --- a/llvm/cmake/modules/HandleLLVMOptions.cmake
 +++ b/llvm/cmake/modules/HandleLLVMOptions.cmake
 @@ -1613,13 +1613,6 @@ if(LLVM_ENABLE_FATLTO AND ((UNIX AND NOT APPLE) OR FUCHSIA))

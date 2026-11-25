@@ -1,4 +1,4 @@
-From 75fbd4204e994031e2f924437ff7a93e0323c3a7 Mon Sep 17 00:00:00 2001
+From da68964cec68daf137d2361798f8a51612c30b73 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 13 Dec 2025 22:22:52 +0900
 Subject: [PATCH 53/64] [LLVM][Test][Cygwin] Diverge expected result on Cygwin
@@ -11,7 +11,7 @@ Subject: [PATCH 53/64] [LLVM][Test][Cygwin] Diverge expected result on Cygwin
  3 files changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/llvm/test/Feature/load_extension.ll b/llvm/test/Feature/load_extension.ll
-index d5309836496167829858724b06f622674cb12dda..1f269b1d2a4d99df793d30c37906bd1f3c5e31bd 100644
+index 93ec05ce758df8a32e85ab149d52df3c6808004c..8efb674a89966e0f658959442752d3c266966ee7 100644
 --- a/llvm/test/Feature/load_extension.ll
 +++ b/llvm/test/Feature/load_extension.ll
 @@ -11,7 +11,7 @@

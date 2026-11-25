@@ -1,4 +1,4 @@
-From c62ab6ccf668f62a6e43a9cd88795d426d0c14fa Mon Sep 17 00:00:00 2001
+From a34d25698968e4705f8c3d9626097669f30d1b1d Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 3 Mar 2026 20:30:47 +0900
 Subject: [PATCH 54/64] [LLVM][Unittest][Cygwin] Diverge expected result on
@@ -46,10 +46,10 @@ index 61cd5d013eeb77dd71f42abf36825071b00cd007..e37c12d57d613439f705ce67abcd41da
  static void writeToLog(OnDiskCASLogger *Logger, int NumOpens, int NumEntries) {
    StringRef Path = "/fake_cas/index";
 diff --git a/llvm/unittests/Support/CommandLineTest.cpp b/llvm/unittests/Support/CommandLineTest.cpp
-index b08caed783ede40121f27a8a65553671f83b736e..777bb98cf0465f04de73164b95f61016dab64a4d 100644
+index 2cf654859d55d5d27fb3f7479b7674679e563f2c..dd4c174552baa5826e771e251e949fa7c408af11 100644
 --- a/llvm/unittests/Support/CommandLineTest.cpp
 +++ b/llvm/unittests/Support/CommandLineTest.cpp
-@@ -972,7 +972,11 @@ TEST(CommandLineTest, ResponseFileWindows) {
+@@ -982,7 +982,11 @@ TEST(CommandLineTest, ResponseFileWindows) {
  
    // Create response file.
    TempFile ResponseFile("resp-", ".txt",

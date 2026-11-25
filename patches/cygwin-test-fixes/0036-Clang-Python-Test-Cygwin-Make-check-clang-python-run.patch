@@ -1,4 +1,4 @@
-From 0d36d407cec288fafa1cacdf6159c76015c833a2 Mon Sep 17 00:00:00 2001
+From b30e5bbae13af9f3626c3b2763a3fb592818bf3b Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 9 Jul 2025 21:23:51 +0900
 Subject: [PATCH 36/64] [Clang-Python][Test][Cygwin] Make check-clang-python
@@ -30,10 +30,10 @@ index 21fe6fb79793fe1856c2c2c52050a9ce404d7613..9acbda6a3a4321847b27d258201eaca2
      DEPENDS libclang
      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/..)
 diff --git a/clang/tools/libclang/CMakeLists.txt b/clang/tools/libclang/CMakeLists.txt
-index 0f78e2913b4ef985eba0ecec2393ecdfd55abbf7..f2ac6dbd4332b6b6cc61d9d67012903e1d891a9e 100644
+index 3a957d02d5489c76abd38687215c520e12929399..ca6b8549c3f969e3a71a7e5b4af431d958bccce5 100644
 --- a/clang/tools/libclang/CMakeLists.txt
 +++ b/clang/tools/libclang/CMakeLists.txt
-@@ -160,15 +160,22 @@ if(ENABLE_STATIC)
+@@ -161,15 +161,22 @@ if(ENABLE_STATIC)
  endif()
  
  if(ENABLE_SHARED)

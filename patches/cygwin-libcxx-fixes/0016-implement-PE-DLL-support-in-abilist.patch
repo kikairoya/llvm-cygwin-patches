@@ -1,4 +1,4 @@
-From b4cdefd54596ab2edd1252fb6c8e367accd4d5cc Mon Sep 17 00:00:00 2001
+From 36e60a99beb391570e8b240a3402be1a4b84b3d1 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 2 Nov 2025 12:52:40 +0900
 Subject: [PATCH 16/35] implement PE DLL support in abilist
@@ -9,10 +9,10 @@ Subject: [PATCH 16/35] implement PE DLL support in abilist
  2 files changed, 51 insertions(+), 3 deletions(-)
 
 diff --git a/libcxx/utils/libcxx/sym_check/extract.py b/libcxx/utils/libcxx/sym_check/extract.py
-index abd4abaa00018eab6197dc519fe6c32cdd16e2bd..19006fbd1fee514444de3913b2141ea83b4fd22f 100644
+index 430ffdcbc51417f0fc37e60da9b5532f153bc917..ab2e61e242d9742af2310d11af75d2ecad508450 100644
 --- a/libcxx/utils/libcxx/sym_check/extract.py
 +++ b/libcxx/utils/libcxx/sym_check/extract.py
-@@ -194,6 +194,40 @@ class ReadElfExtractor(object):
+@@ -203,6 +203,40 @@ class ReadElfExtractor(object):
          return lines[start:end]
  
  
@@ -53,7 +53,7 @@ index abd4abaa00018eab6197dc519fe6c32cdd16e2bd..19006fbd1fee514444de3913b2141ea8
  class AIXDumpExtractor(object):
      """
      AIXDumpExtractor - Extract symbol lists from libraries using AIX dump.
-@@ -287,17 +321,25 @@ def is_static_library(lib_file):
+@@ -296,17 +330,25 @@ def is_static_library(lib_file):
          _, ext = os.path.splitext(lib_file)
          return ext == ".a"
  

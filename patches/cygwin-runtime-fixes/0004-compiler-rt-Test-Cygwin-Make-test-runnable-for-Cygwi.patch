@@ -1,4 +1,4 @@
-From 298c4b6a299797d4e39c001c906f7bf7774b1eb4 Mon Sep 17 00:00:00 2001
+From 99754749b93775ab81a1a0b43b245f94bd972e28 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 25 May 2025 14:11:29 +0900
 Subject: [PATCH 4/6] [compiler-rt][Test][Cygwin] Make test runnable for Cygwin
@@ -26,11 +26,11 @@ index 272e687cf91dec3c6d16d9b0fac524dc2aa90995..75b4d314686a203ae494474d47fa8e82
  
      compiler_rt_test_runtime(lsan)
 diff --git a/compiler-rt/test/builtins/Unit/lit.cfg.py b/compiler-rt/test/builtins/Unit/lit.cfg.py
-index e011d6b8214c650ba4f2ed81b7afb352e676fe99..1810cb357f3c692d4f26d031e40cf8370b350c03 100644
+index e9f3b5e94d0d708c1900cbceefa23714456c6131..2767bcb1eea3f498238738d26be43dbd1bd2adfd 100644
 --- a/compiler-rt/test/builtins/Unit/lit.cfg.py
 +++ b/compiler-rt/test/builtins/Unit/lit.cfg.py
 @@ -75,6 +75,17 @@ elif config.target_os == "Windows":
-             + " -lmingw32 -lmoldname -lmingwex -lmsvcrt -ladvapi32 -lshell32 -luser32 -lkernel32 ",
+             + " -lmingw32 -lmingwex -lmsvcrt -ladvapi32 -lshell32 -luser32 -lkernel32 ",
          )
      )
 +elif config.target_os == "CYGWIN":
@@ -48,7 +48,7 @@ index e011d6b8214c650ba4f2ed81b7afb352e676fe99..1810cb357f3c692d4f26d031e40cf837
      base_lib = os.path.join(
          config.compiler_rt_libdir, "libclang_rt.builtins%s.a" % config.target_suffix
 diff --git a/compiler-rt/test/lit.common.cfg.py b/compiler-rt/test/lit.common.cfg.py
-index 14a8922de60c461dace9ae3af4c4b1fdc372a265..afbe4156e8f52acaaddab131e5c9d7cd3ce1ed32 100644
+index 34bad611d7488841508d92fe4dacaa728a3be20e..6110a268621328e80867ccb967d871051668e83f 100644
 --- a/compiler-rt/test/lit.common.cfg.py
 +++ b/compiler-rt/test/lit.common.cfg.py
 @@ -66,7 +66,7 @@ def find_compiler_libdir():

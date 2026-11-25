@@ -1,4 +1,4 @@
-From 5d492c076c69de6b3b2d05afb45c058ae26cd3da Mon Sep 17 00:00:00 2001
+From be65782fd40b38ba48d0abe0eca5c96a0feb506a Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 15 Apr 2026 18:55:30 +0900
 Subject: [PATCH 56/64] [Clang][Test][Cygwin] Diverge expected result on Cygwin
@@ -139,7 +139,7 @@ index 9d5833142fe9dccbc1cff5d6eae027b0977d396a..0aa2896f079215a5bbba52d4770a1038
  // RUN: %clang -v --rocm-path=%S/Inputs/rocm 2>&1 \
  // RUN:   | FileCheck -check-prefixes=FOUND %s
 diff --git a/clang/test/Driver/linux-ld.c b/clang/test/Driver/linux-ld.c
-index 75d7f923fa4a550f389a56a4168a8f2e6e5d82f0..71619e628c4142d4c15dad584b26c80b508a86f8 100644
+index 100d4f47621b7a6755c56aa13f82bfb38a826012..a2e46e0423bf747445f384e962c57b2e34a9566c 100644
 --- a/clang/test/Driver/linux-ld.c
 +++ b/clang/test/Driver/linux-ld.c
 @@ -1,4 +1,4 @@
@@ -222,10 +222,10 @@ index 17bfd7ad25e6301665b7eb49a66bd9a86d4227f2..9faa5977255e41ce0d3943cab88d0afc
  // Reset test
  // rm -f %t-ref.o %t-readonly.o
 diff --git a/clang/test/lit.cfg.py b/clang/test/lit.cfg.py
-index aaef462872c37408d2468f7884bafa77121e2342..f019159e44e8d2782842beba584fc8411b882f53 100644
+index 9359e902cc86967bfb0a659131b10351ee2610c4..1367fd667940a5eb6c53599782696cb237bd8a43 100644
 --- a/clang/test/lit.cfg.py
 +++ b/clang/test/lit.cfg.py
-@@ -353,7 +353,10 @@ if config.clang_default_cxx_stdlib != "":
+@@ -354,7 +354,10 @@ if config.clang_default_cxx_stdlib != "":
          "default-cxx-stdlib={}".format(config.clang_default_cxx_stdlib)
      )
  
@@ -237,7 +237,7 @@ index aaef462872c37408d2468f7884bafa77121e2342..f019159e44e8d2782842beba584fc841
  
  # ANSI escape sequences in non-dumb terminal
  if platform.system() not in ["Windows"]:
-@@ -411,7 +414,7 @@ if re.match(r"^arm64(e)?-apple-(macos|darwin)", config.target_triple):
+@@ -412,7 +415,7 @@ if re.match(r"^arm64(e)?-apple-(macos|darwin)", config.target_triple):
  
  # [PR18856] Depends to remove opened file. On win32, a file could be removed
  # only if all handles were closed.

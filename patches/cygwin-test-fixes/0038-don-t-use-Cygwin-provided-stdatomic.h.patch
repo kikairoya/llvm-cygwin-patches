@@ -1,4 +1,4 @@
-From 35e84c50c23e0c7993aab702c44002b328222551 Mon Sep 17 00:00:00 2001
+From a177f5a60dc5173974da5fe25ff7e1daab25adf5 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 3 Feb 2026 19:54:03 +0900
 Subject: [PATCH 38/64] don't use Cygwin provided stdatomic.h

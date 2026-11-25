@@ -1,4 +1,4 @@
-From 888103337860096781bdf5bc7d2d56cb9fb6a714 Mon Sep 17 00:00:00 2001
+From d6e9bb67f74f6e6ed2e1020e9542e07ab2874fe4 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 30 Mar 2026 18:56:01 +0900
 Subject: [PATCH 20/64] adjust
@@ -9,10 +9,10 @@ Subject: [PATCH 20/64] adjust
  1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDecl.cpp b/clang/lib/Sema/SemaDecl.cpp
-index a0bd7f524db1c8d30e6200c83ed6efce7178ad38..3c84ec5a4de8dd819af1f0302dc4e786dbad8c2f 100644
+index 63c581d3fb4f34f39705ca0d6d8ae9483d342f41..53b3bd12e3601926b35800d4984f83c7cb234230 100644
 --- a/clang/lib/Sema/SemaDecl.cpp
 +++ b/clang/lib/Sema/SemaDecl.cpp
-@@ -7482,14 +7482,16 @@ static void checkDLLAttributeRedeclaration(Sema &S, NamedDecl *OldDecl,
+@@ -7483,14 +7483,16 @@ static void checkDLLAttributeRedeclaration(Sema &S, NamedDecl *OldDecl,
        OldDecl->dropAttr<DLLImportAttr>();
        NewDecl->dropAttr<DLLImportAttr>();
      }

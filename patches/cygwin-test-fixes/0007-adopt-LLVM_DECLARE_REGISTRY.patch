@@ -1,4 +1,4 @@
-From f8dcdd52936ca8be719239b757f9e5e3c932f593 Mon Sep 17 00:00:00 2001
+From b4f8476f98df0e044077b34cb7ca28e7d2c6e579 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 3 Apr 2026 19:24:01 +0900
 Subject: [PATCH 07/64] adopt LLVM_DECLARE_REGISTRY
@@ -62,10 +62,10 @@ index 674f98108507f883015611aab671e56859708a0a..c69d47bb639b9f842600da15138dc0a3
  
  #endif // LLVM_CLANG_TOOLS_EXTRA_CLANG_DOC_GENERATOR_H
 diff --git a/clang-tools-extra/clang-tidy/ClangTidy.cpp b/clang-tools-extra/clang-tidy/ClangTidy.cpp
-index d065bb2c4bcfcdb8b65c0a4ca90f7075fcefe72d..e9e3f85a3e013c8576a91c24ed80ff725dea5876 100644
+index d1ef8de8b4a9ccbe1fb3ee2da0a0e10050ec2bc3..86210d1aae40d6044f4e6ade5605d9a44c9a75d9 100644
 --- a/clang-tools-extra/clang-tidy/ClangTidy.cpp
 +++ b/clang-tools-extra/clang-tidy/ClangTidy.cpp
-@@ -51,7 +51,7 @@ using namespace clang::driver;
+@@ -57,7 +57,7 @@ using namespace clang::driver;
  using namespace clang::tooling;
  using namespace llvm;
  

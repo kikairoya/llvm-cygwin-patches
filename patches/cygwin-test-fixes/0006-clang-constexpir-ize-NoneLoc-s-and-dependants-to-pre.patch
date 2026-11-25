@@ -1,4 +1,4 @@
-From 0b3e82ade4ffa4b14788d514cc031621e64f8f5b Mon Sep 17 00:00:00 2001
+From 7e9a075411d5c84b96d38b7478ff88a33744c837 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 17 Dec 2025 18:58:50 +0900
 Subject: [PATCH 06/64] [clang] constexpir-ize `NoneLoc`s and dependants to
@@ -114,7 +114,7 @@ index 5b6d9aaf71f25b14c21389cd1ad30a801011d770..a4f3cfbe3f53254d9fcab0fdc2d7a809
    using Base::operator=;
  
 diff --git a/llvm/include/llvm/CodeGen/SlotIndexes.h b/llvm/include/llvm/CodeGen/SlotIndexes.h
-index 78873c153b47fad3935a6a929a8c7539d68d3be3..b99a4ce8aeea256ac725853c65e1352b2a1ea672 100644
+index 6880e5df1c983cd63a492611cba5c97dcced1ca8..f37068e17361ac9b282f32fd8b4c7d07bc74b2b8 100644
 --- a/llvm/include/llvm/CodeGen/SlotIndexes.h
 +++ b/llvm/include/llvm/CodeGen/SlotIndexes.h
 @@ -128,7 +128,7 @@ class raw_ostream;

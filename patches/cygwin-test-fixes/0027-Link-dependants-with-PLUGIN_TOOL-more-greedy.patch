@@ -1,4 +1,4 @@
-From c1eb1e4f4da7267e050dd838dd7e6afdec36c519 Mon Sep 17 00:00:00 2001
+From 71f7dcf662216615c61cd20375cb942e2ef39afc Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 31 Jul 2026 22:57:24 +0900
 Subject: [PATCH 27/64] Link dependants with PLUGIN_TOOL more greedy
@@ -8,10 +8,10 @@ Subject: [PATCH 27/64] Link dependants with PLUGIN_TOOL more greedy
  1 file changed, 31 insertions(+), 35 deletions(-)
 
 diff --git a/llvm/cmake/modules/AddLLVM.cmake b/llvm/cmake/modules/AddLLVM.cmake
-index e69e76c794c00b4d6c5b37aa4cc0bbc72f9b9f7e..ff1da1167e13829f7260e7bb1ad501f7b57c3d7a 100644
+index 97f139fd37e3b3f623f97280c11a2129b51fe8bb..876981edac52cbb1f078621d7771624d1d8ce0b0 100644
 --- a/llvm/cmake/modules/AddLLVM.cmake
 +++ b/llvm/cmake/modules/AddLLVM.cmake
-@@ -1532,7 +1532,11 @@ function(do_export_executable_symbols_for_plugins target exported_symbol_file)
+@@ -1680,7 +1680,11 @@ function(do_export_executable_symbols_for_plugins target exported_symbol_file)
          else()
            list(APPEND other_libs ${lib})
          endif()
@@ -24,7 +24,7 @@ index e69e76c794c00b4d6c5b37aa4cc0bbc72f9b9f7e..ff1da1167e13829f7260e7bb1ad501f7
          foreach(transitive_lib ${transitive_libs})
            if(TARGET ${transitive_lib} AND NOT ${transitive_lib} IN_LIST link_libs)
              list(APPEND newer_libs ${transitive_lib})
-@@ -1545,31 +1549,33 @@ function(do_export_executable_symbols_for_plugins target exported_symbol_file)
+@@ -1693,31 +1697,33 @@ function(do_export_executable_symbols_for_plugins target exported_symbol_file)
      set(newer_libs "")
    endwhile()
    list(REMOVE_DUPLICATES static_libs)
@@ -81,7 +81,7 @@ index e69e76c794c00b4d6c5b37aa4cc0bbc72f9b9f7e..ff1da1167e13829f7260e7bb1ad501f7
    # If something links against this executable then we want a
    # transitive link against only the libraries whose symbols
    # we aren't exporting.
-@@ -1578,17 +1584,7 @@ endfunction()
+@@ -1726,17 +1732,7 @@ endfunction()
  
  function(do_export_all_symbols_for_plugins target)
    target_link_options(${target} PRIVATE "LINKER:--export-all-symbols")

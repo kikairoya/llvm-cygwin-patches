@@ -1,4 +1,4 @@
-From 1f399cc7e81a9691c468ed988ad7565a955dae48 Mon Sep 17 00:00:00 2001
+From f757943f93d59e68ecf67e8cef17c243409d13cf Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 6 Sep 2026 13:15:09 +0900
 Subject: [PATCH 44/64] [Clang][Cygwin] Support -mno-use-libstdc-wrappers
@@ -14,10 +14,10 @@ This patch implements it to align with GCC.
  3 files changed, 29 insertions(+), 18 deletions(-)
 
 diff --git a/clang/include/clang/Options/Options.td b/clang/include/clang/Options/Options.td
-index ef4c23266d85708dfad30129eb4c4b3eeb1a4c08..449afdf89b2962bbc6538f58f0eb4e2bacd74d03 100644
+index f23958cdd548d76b41f00531d5728f04a823fba4..8bc92ff4b9ec3c22ab7b72f10f4392106fbb3f86 100644
 --- a/clang/include/clang/Options/Options.td
 +++ b/clang/include/clang/Options/Options.td
-@@ -5696,6 +5696,8 @@ def mconsole : Joined<["-"], "mconsole">, Group<m_Group>;
+@@ -5710,6 +5710,8 @@ def mconsole : Joined<["-"], "mconsole">, Group<m_Group>;
  def mwindows : Joined<["-"], "mwindows">, Group<m_Group>;
  def mdll : Joined<["-"], "mdll">, Group<m_Group>;
  def municode : Joined<["-"], "municode">, Group<m_Group>;

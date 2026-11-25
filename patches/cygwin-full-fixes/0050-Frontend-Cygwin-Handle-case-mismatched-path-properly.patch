@@ -1,4 +1,4 @@
-From 4d5c9832e76559b8e0e5aaa19bfc7661399bddf8 Mon Sep 17 00:00:00 2001
+From 376ff6579f422e4f5d4b22d83a4316da83693409 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 2 May 2025 23:16:55 +0900
 Subject: [PATCH 50/51] [Frontend][Cygwin] Handle case-mismatched path properly
@@ -27,7 +27,7 @@ index 5702d1dabcc8b599d3cf7f683d4585b32b62a9b1..eede8e01c91cabd2bcd6b1e8eb07d763
    llvm::SmallString<256> TmpPath = Filename;
    llvm::sys::path::native(TmpPath);
 diff --git a/llvm/lib/Support/Unix/Path.inc b/llvm/lib/Support/Unix/Path.inc
-index b9e40d161b8332ae198238aeef33e7dd9663d31b..ce5ea92c8ab3f28730486a93decad433ed330d84 100644
+index 427d0474bc3129f83587f0e2f5ce631cacd29fc1..160ba8b92b6443212e38542c2ff3f97d95690182 100644
 --- a/llvm/lib/Support/Unix/Path.inc
 +++ b/llvm/lib/Support/Unix/Path.inc
 @@ -55,6 +55,12 @@ extern char **environ;
@@ -43,7 +43,7 @@ index b9e40d161b8332ae198238aeef33e7dd9663d31b..ce5ea92c8ab3f28730486a93decad433
  // Both stdio.h and cstdio are included via different paths and
  // stdcxx's cstdio doesn't include stdio.h, so it doesn't #undef the macros
  // either.
-@@ -1239,6 +1245,39 @@ std::error_code openFileForRead(const Twine &Name, int &ResultFD,
+@@ -1267,6 +1273,39 @@ std::error_code openFileForRead(const Twine &Name, int &ResultFD,
  
  std::error_code getRealPathFromHandle(file_t Handle,
                                        SmallVectorImpl<char> &RealPath) {

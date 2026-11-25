@@ -1,4 +1,4 @@
-From b93d32f00df7486355529734b27bcefb599401fd Mon Sep 17 00:00:00 2001
+From 36aafb8ce7b19e331a5df27b7fa10fb53cdb0915 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 13 Sep 2025 19:32:51 +0900
 Subject: [PATCH 18/35] [compiler-rt][Cygwin] Add support for Cygwin target
@@ -13,11 +13,11 @@ Subject: [PATCH 18/35] [compiler-rt][Cygwin] Add support for Cygwin target
  6 files changed, 30 insertions(+), 14 deletions(-)
 
 diff --git a/compiler-rt/cmake/config-ix.cmake b/compiler-rt/cmake/config-ix.cmake
-index 2ac72d6f8776c593576d67a3cd41a636f37c5d55..c91f7774501927eebf9a96b997c7c9bbc0a05ec4 100644
+index 1095279ac1ccd41410fc299f42ef27f3f620064d..d4162db67c83c6e5c001859ec0b63b2959c6995d 100644
 --- a/compiler-rt/cmake/config-ix.cmake
 +++ b/compiler-rt/cmake/config-ix.cmake
 @@ -66,6 +66,19 @@ if (C_SUPPORTS_NODEFAULTLIBS_FLAG)
-                         moldname mingwex msvcrt)
+                         mingwex msvcrt)
      list(APPEND CMAKE_REQUIRED_LIBRARIES ${MINGW_LIBRARIES})
    endif()
 +  if (CYGWIN)
@@ -46,12 +46,12 @@ index 2ac72d6f8776c593576d67a3cd41a636f37c5d55..c91f7774501927eebf9a96b997c7c9bb
  else()
    set(COMPILER_RT_HAS_PROFILE FALSE)
 diff --git a/compiler-rt/lib/builtins/CMakeLists.txt b/compiler-rt/lib/builtins/CMakeLists.txt
-index 67427a1f4b8a4979231f7a6d51ac8670f3d51474..95fda7bafa2b87c60649268e240e567984f3a9d0 100644
+index bf96a992032144cc103e1fb2018babfb70d1a7d8..223be3e930ca57bc41b09040648b9740a6072741 100644
 --- a/compiler-rt/lib/builtins/CMakeLists.txt
 +++ b/compiler-rt/lib/builtins/CMakeLists.txt
 @@ -45,6 +45,11 @@ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-     set(MINGW_LIBRARIES mingw32 moldname mingwex msvcrt advapi32 shell32
-                         user32 kernel32 mingw32 moldname mingwex msvcrt)
+     set(MINGW_LIBRARIES mingw32 mingwex msvcrt advapi32 shell32
+                         user32 kernel32 mingw32 mingwex msvcrt)
     endif()
 +  if(CYGWIN)
 +    # Simplified version of what's set in cmake/config-ix.cmake; not including

@@ -1,4 +1,4 @@
-From be53ad7a105e20bb086e94b6cfd94d7b9f255634 Mon Sep 17 00:00:00 2001
+From 5e6a58b3d4361dcb00ebf058f87685f7727063df Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 21 Sep 2026 08:47:38 +0900
 Subject: [PATCH 09/51] don't warn about dllexport
@@ -9,10 +9,10 @@ Subject: [PATCH 09/51] don't warn about dllexport
  2 files changed, 13 insertions(+), 17 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 38616e060ac57b3b992e17f5ee4932757a2323be..5e92a4d41175b97730332bffc7c7613fd28ae5f6 100644
+index c5e5356a47443d1f0f65b18935b487792b04e176..79371af41d9039a3fc58f43180b892697372f560 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
-@@ -10639,9 +10639,10 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10640,9 +10640,10 @@ DeclResult Sema::ActOnExplicitInstantiation(
        DLLAttrAffected = true;
      }
  

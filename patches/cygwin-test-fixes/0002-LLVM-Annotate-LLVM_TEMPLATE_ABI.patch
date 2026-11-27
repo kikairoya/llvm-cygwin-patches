@@ -1,4 +1,4 @@
-From e9d59b8ba25dd131ca4027ef968ebaacace9de0a Mon Sep 17 00:00:00 2001
+From d2db21ac6f284bd10f445472f7415b016b9e5c4f Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 27 Dec 2025 09:56:41 +0900
 Subject: [PATCH 02/64] [LLVM] Annotate LLVM_TEMPLATE_ABI
@@ -66,7 +66,7 @@ index f4d5ab4d55b2db9be4f70ffeb5295cc23390babf..b358bed68f6544b2cf609c3b36457a74
  /// Convenience typedef for a pass manager over functions.
  using MachineFunctionPassManager = PassManager<MachineFunction>;
 diff --git a/llvm/include/llvm/IR/Analysis.h b/llvm/include/llvm/IR/Analysis.h
-index 6ee46c942bf6bcc095a3faf59ec1362ab3605ea1..a1a0c3aef6ae9d3d241101f2908e868cf39efd1b 100644
+index 75cd3e9743e373d04964f5bd686441a095f305ae..9a25d6d0ae468773a5bc478fac3f5e408fe42566 100644
 --- a/llvm/include/llvm/IR/Analysis.h
 +++ b/llvm/include/llvm/IR/Analysis.h
 @@ -19,6 +19,7 @@ namespace llvm {

@@ -1,7 +1,7 @@
-From 2a4d7678a0dccf75d8587ef82355dff17713d3c9 Mon Sep 17 00:00:00 2001
+From 5d873557e8a77614ed988d2488c12056ef4129e3 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 20 Sep 2026 18:00:09 +0900
-Subject: [PATCH 39/64] don't use std::shared_mutex
+Subject: [PATCH 40/51] don't use std::shared_mutex
 
 workaround for https://cygwin.com/pipermail/cygwin/2026-September/260061.html
 ---

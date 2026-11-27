@@ -1,4 +1,4 @@
-From 5e6a58b3d4361dcb00ebf058f87685f7727063df Mon Sep 17 00:00:00 2001
+From 12e271c0c1aab58d56d5ef6704cdd42b57d2d5a8 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 21 Sep 2026 08:47:38 +0900
 Subject: [PATCH 09/37] don't warn about dllexport

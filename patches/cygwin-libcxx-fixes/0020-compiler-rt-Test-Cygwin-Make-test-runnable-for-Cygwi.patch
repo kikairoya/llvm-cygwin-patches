@@ -1,4 +1,4 @@
-From 99754749b93775ab81a1a0b43b245f94bd972e28 Mon Sep 17 00:00:00 2001
+From 505ee74d70a1a73bb02acaccb72c4f04cfe60610 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 25 May 2025 14:11:29 +0900
 Subject: [PATCH 20/35] [compiler-rt][Test][Cygwin] Make test runnable for

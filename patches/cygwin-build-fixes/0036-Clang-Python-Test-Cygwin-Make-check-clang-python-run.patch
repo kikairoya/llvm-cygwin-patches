@@ -1,13 +1,13 @@
-From b30e5bbae13af9f3626c3b2763a3fb592818bf3b Mon Sep 17 00:00:00 2001
+From 2232fc9b30aae2c5dcba39728fa777bb61471afa Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 9 Jul 2025 21:23:51 +0900
 Subject: [PATCH 36/37] [Clang-Python][Test][Cygwin] Make check-clang-python
  runnable
 
 ---
- clang/bindings/python/tests/CMakeLists.txt |  5 +++++
- clang/tools/libclang/CMakeLists.txt        | 17 ++++++++++++-----
- 2 files changed, 17 insertions(+), 5 deletions(-)
+ clang/bindings/python/tests/CMakeLists.txt | 5 +++++
+ clang/tools/libclang/CMakeLists.txt        | 7 +++++++
+ 2 files changed, 12 insertions(+)
 
 diff --git a/clang/bindings/python/tests/CMakeLists.txt b/clang/bindings/python/tests/CMakeLists.txt
 index 21fe6fb79793fe1856c2c2c52050a9ce404d7613..9acbda6a3a4321847b27d258201eaca264974107 100644
@@ -30,37 +30,23 @@ index 21fe6fb79793fe1856c2c2c52050a9ce404d7613..9acbda6a3a4321847b27d258201eaca2
      DEPENDS libclang
      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/..)
 diff --git a/clang/tools/libclang/CMakeLists.txt b/clang/tools/libclang/CMakeLists.txt
-index 3a957d02d5489c76abd38687215c520e12929399..ca6b8549c3f969e3a71a7e5b4af431d958bccce5 100644
+index ce0b1ae7999589e21e3f5d6f280843571ec0d10c..4e88ab86119198c99460811fcde9741667cafa1f 100644
 --- a/clang/tools/libclang/CMakeLists.txt
 +++ b/clang/tools/libclang/CMakeLists.txt
-@@ -161,15 +161,22 @@ if(ENABLE_STATIC)
+@@ -211,6 +211,13 @@ if(ENABLE_SHARED)
+                           VERSION ${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}${LLVM_VERSION_SUFFIX}
+                           ${LIBCLANG_SOVERSION_ARG})
+   endif()
++  if (CYGWIN)
++    # We need cygclang.dll alongside with cygclang-${version}.dll in build-tree.
++    # This is only supposed to run check-clang-python, NOT TO TRY INSTALL THIS.
++    add_custom_command(TARGET libclang POST_BUILD
++      COMMAND ${CMAKE_COMMAND} -E create_symlink "$<TARGET_FILE_NAME:libclang>"
++      "$<TARGET_FILE_DIR:libclang>/$<TARGET_FILE_PREFIX:libclang>clang$<TARGET_FILE_SUFFIX:libclang>")
++  endif()
  endif()
  
- if(ENABLE_SHARED)
--  if(WIN32)
-+  if(WIN32 OR CYGWIN)
-     set_target_properties(libclang
-       PROPERTIES
-       VERSION ${LIBCLANG_LIBRARY_VERSION}
-       DEFINE_SYMBOL _CINDEX_LIB_)
--      # Avoid declaring clang c++ symbols that are statically linked into libclang as dllimport'ed.
--      # If llvm/libclang-cpp dll is also being built for windows clang c++ symbols will still be
--      # implicitly be exported from libclang.
--      target_compile_definitions(libclang PRIVATE CLANG_BUILD_STATIC)
-+    if (CYGWIN)
-+      # We need cygclang.dll alongside with cygclang-${version}.dll in build-tree.
-+      # This is only supposed to run check-clang-python, NOT TO TRY INSTALL THIS.
-+      add_custom_command(TARGET libclang POST_BUILD
-+        COMMAND ${CMAKE_COMMAND} -E create_symlink "$<TARGET_FILE_NAME:libclang>"
-+        "$<TARGET_FILE_DIR:libclang>/$<TARGET_FILE_PREFIX:libclang>clang$<TARGET_FILE_SUFFIX:libclang>")
-+    endif()
-+    # Avoid declaring clang c++ symbols that are statically linked into libclang as dllimport'ed.
-+    # If llvm/libclang-cpp dll is also being built for windows clang c++ symbols will still be
-+    # implicitly be exported from libclang.
-+    target_compile_definitions(libclang PRIVATE CLANG_BUILD_STATIC)
-   elseif(APPLE)
-     if(LLVM_VERSIONED_DYLIB_NAME_ON_DARWIN)
-       set_target_properties(libclang PROPERTIES
+ if(INTERNAL_INSTALL_PREFIX)
 -- 
 2.56.0
 

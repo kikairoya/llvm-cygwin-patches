@@ -1,4 +1,4 @@
-From 127ff05022cfff4b7eb0c01898951d7de85b990d Mon Sep 17 00:00:00 2001
+From beaa408156980807bbee487b44f9b959d5870ad9 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 13 Oct 2026 20:15:01 +0900
 Subject: [PATCH 23/35] [libc++][Cygwin] Add support for Cygwin target
@@ -101,7 +101,7 @@ index f198dc986a62f7da2a5e300342c42124dae2a5fd..d6cc6b0d9f98c942ccc75f401335a84b
  
  if (CXX_SUPPORTS_NOSTDLIBXX_FLAG OR C_SUPPORTS_NODEFAULTLIBS_FLAG)
 diff --git a/libcxx/include/__config b/libcxx/include/__config
-index 635999f8101745d53836326e18448b40654e9c99..42167516767266937896108b47c4c34fa8e10b75 100644
+index ee31a00e87b74f27c14be642e8324cb2fe05b4ff..1a153d998e9693aab419830530c0eb3af3687da4 100644
 --- a/libcxx/include/__config
 +++ b/libcxx/include/__config
 @@ -47,6 +47,10 @@

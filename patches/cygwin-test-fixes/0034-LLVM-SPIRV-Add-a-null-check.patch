@@ -1,4 +1,4 @@
-From f73e2b1d0c389cc3daf64b4f4a0b4366ad2e1512 Mon Sep 17 00:00:00 2001
+From 8123ded27e91e3d74daadbd8b17f0e1e4b9b97bc Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 26 Aug 2026 20:42:26 +0900
 Subject: [PATCH 34/64] [LLVM][SPIRV] Add a null check

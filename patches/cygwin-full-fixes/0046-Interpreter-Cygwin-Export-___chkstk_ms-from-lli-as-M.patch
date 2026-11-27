@@ -1,4 +1,4 @@
-From c1e094f07bb295c64a561907364d1c0422641da1 Mon Sep 17 00:00:00 2001
+From 7dccdd7aeb0bc8f644946698ac65283ee38f95c6 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 18 May 2025 22:37:15 +0900
 Subject: [PATCH 46/51] [Interpreter][Cygwin] Export ___chkstk_ms from lli as

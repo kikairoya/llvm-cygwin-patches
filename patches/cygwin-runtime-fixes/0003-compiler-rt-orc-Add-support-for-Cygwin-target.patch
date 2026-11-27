@@ -1,4 +1,4 @@
-From 342d399b0f786bd141e0a9a47c9c632d1e5d8994 Mon Sep 17 00:00:00 2001
+From bdcdcc5d585f41e75e628c3f3baf682762ccf008 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 19 Sep 2025 19:04:00 +0900
 Subject: [PATCH 3/6] [compiler-rt][orc] Add support for Cygwin target

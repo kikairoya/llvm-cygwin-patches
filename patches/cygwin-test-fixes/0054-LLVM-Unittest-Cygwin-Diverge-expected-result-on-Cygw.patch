@@ -1,4 +1,4 @@
-From a34d25698968e4705f8c3d9626097669f30d1b1d Mon Sep 17 00:00:00 2001
+From 39da73a8afaa3b75690963556fa3575bca60bbdc Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 3 Mar 2026 20:30:47 +0900
 Subject: [PATCH 54/64] [LLVM][Unittest][Cygwin] Diverge expected result on
@@ -62,10 +62,10 @@ index 2cf654859d55d5d27fb3f7479b7674679e563f2c..dd4c174552baa5826e771e251e949fa7
  
    llvm::SmallString<128> RspOpt;
 diff --git a/llvm/unittests/Support/Path.cpp b/llvm/unittests/Support/Path.cpp
-index 82197aba46598eec55e5f11df33147731c3c1ed5..ea43dba1d322fdd47d4936092eaf0f8d4cef7137 100644
+index 7538f2e34f45c9a988249a4a68ec27db4ee93939..a52941f26363326e0d3bafd6d7f604c0a511c7a1 100644
 --- a/llvm/unittests/Support/Path.cpp
 +++ b/llvm/unittests/Support/Path.cpp
-@@ -2738,7 +2738,7 @@ TEST_F(FileSystemTest, permissions) {
+@@ -2747,7 +2747,7 @@ TEST_F(FileSystemTest, permissions) {
  
    EXPECT_EQ(fs::setPermissions(TempPath, fs::all_perms), NoError);
    EXPECT_TRUE(CheckPermissions(fs::all_all));

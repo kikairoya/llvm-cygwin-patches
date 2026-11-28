@@ -1,7 +1,7 @@
-From 4314b33bd7d355ea0ca544de1a032323efd0bcc8 Mon Sep 17 00:00:00 2001
+From b3603323214163280d2119c2b01dd8894df1ba3f Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 4 Apr 2026 21:33:58 +0900
-Subject: [PATCH 21/51] update test
+Subject: [PATCH 21/52] update test
 
 ---
  clang/test/SemaCXX/dllexport-no-dllexport-inlines.cpp | 9 ++++-----

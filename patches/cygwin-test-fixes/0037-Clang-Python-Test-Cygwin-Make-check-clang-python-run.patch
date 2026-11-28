@@ -1,0 +1,52 @@
+From 4a43e6971dd83d26570911121b8b3e4d8bef8c7e Mon Sep 17 00:00:00 2001
+From: kikairoya <kikairoya@gmail.com>
+Date: Wed, 9 Jul 2025 21:23:51 +0900
+Subject: [PATCH 37/65] [Clang-Python][Test][Cygwin] Make check-clang-python
+ runnable
+
+---
+ clang/bindings/python/tests/CMakeLists.txt | 5 +++++
+ clang/tools/libclang/CMakeLists.txt        | 7 +++++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/clang/bindings/python/tests/CMakeLists.txt b/clang/bindings/python/tests/CMakeLists.txt
+index 21fe6fb79793fe1856c2c2c52050a9ce404d7613..9acbda6a3a4321847b27d258201eaca264974107 100644
+--- a/clang/bindings/python/tests/CMakeLists.txt
++++ b/clang/bindings/python/tests/CMakeLists.txt
+@@ -2,10 +2,15 @@
+ 
+ # Avoid configurations including '-include' from interfering with
+ # our tests by setting CLANG_NO_DEFAULT_CONFIG.
++set(set_runtime_path)
++if ((WIN32 OR CYGWIN) AND (LLVM_LINK_LLVM_DYLIB OR BUILD_SHARED_LIBS))
++  set(set_runtime_path "\"PATH=$<TARGET_FILE_DIR:libclang>:$ENV{PATH}\"")
++endif()
+ add_custom_target(check-clang-python
+     COMMAND ${CMAKE_COMMAND} -E env
+             CLANG_NO_DEFAULT_CONFIG=1
+             LIBCLANG_LIBRARY_PATH=$<TARGET_FILE_DIR:libclang>
++            "${set_runtime_path}"
+             "${Python3_EXECUTABLE}" -m unittest discover
+     DEPENDS libclang
+     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/..)
+diff --git a/clang/tools/libclang/CMakeLists.txt b/clang/tools/libclang/CMakeLists.txt
+index ce0b1ae7999589e21e3f5d6f280843571ec0d10c..4e88ab86119198c99460811fcde9741667cafa1f 100644
+--- a/clang/tools/libclang/CMakeLists.txt
++++ b/clang/tools/libclang/CMakeLists.txt
+@@ -211,6 +211,13 @@ if(ENABLE_SHARED)
+                           VERSION ${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}${LLVM_VERSION_SUFFIX}
+                           ${LIBCLANG_SOVERSION_ARG})
+   endif()
++  if (CYGWIN)
++    # We need cygclang.dll alongside with cygclang-${version}.dll in build-tree.
++    # This is only supposed to run check-clang-python, NOT TO TRY INSTALL THIS.
++    add_custom_command(TARGET libclang POST_BUILD
++      COMMAND ${CMAKE_COMMAND} -E create_symlink "$<TARGET_FILE_NAME:libclang>"
++      "$<TARGET_FILE_DIR:libclang>/$<TARGET_FILE_PREFIX:libclang>clang$<TARGET_FILE_SUFFIX:libclang>")
++  endif()
+ endif()
+ 
+ if(INTERNAL_INSTALL_PREFIX)
+-- 
+2.56.0
+

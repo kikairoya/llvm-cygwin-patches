@@ -1,7 +1,7 @@
-From 732de39b9094aab47643654a7763ccba03125604 Mon Sep 17 00:00:00 2001
+From c72412acc75425f686cefc8ac481befada91bc63 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 20:06:12 +0900
-Subject: [PATCH 04/51] [LLVM] Prevent symbol dup for
+Subject: [PATCH 04/52] [LLVM] Prevent symbol dup for
  GraphTraits<ModuleSummaryIndex *>::getEntryNode
 
 ---

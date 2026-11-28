@@ -1,7 +1,7 @@
-From 68512f1d99032f5cf1835650aca07f2f5c3c501a Mon Sep 17 00:00:00 2001
+From d69aa02b898fb5a91f3bb78401048afc8c4847ef Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 9 Nov 2025 21:00:27 +0900
-Subject: [PATCH 23/37] always specify `.exe.a` for the suffix of import
+Subject: [PATCH 23/38] always specify `.exe.a` for the suffix of import
  library
 
 needs for LLVM_BUILD_LLVM_DYLIB

@@ -1,7 +1,7 @@
-From ceae4334c5245256b96aad5cb9f74532a98cf860 Mon Sep 17 00:00:00 2001
+From 4ab1cb4e6a69be9f698d5e49a70c93fa95b42eaa Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 18 Jul 2026 15:29:18 +0900
-Subject: [PATCH 24/37] [LLVM] Disable plugin support by default on Windows
+Subject: [PATCH 24/38] [LLVM] Disable plugin support by default on Windows
 
 ---
  llvm/CMakeLists.txt | 2 +-

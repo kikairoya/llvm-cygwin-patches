@@ -1,7 +1,7 @@
-From c8fa3e86c41d78b9b1a45f507ba7e5de88ef4efa Mon Sep 17 00:00:00 2001
+From 80c9fe096f13a440a09d8c1f5e97e5913274762e Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 16 Dec 2025 22:36:50 +0900
-Subject: [PATCH 28/51] make export_symbols_for_plugins default if dylib or
+Subject: [PATCH 28/52] make export_symbols_for_plugins default if dylib or
  shared
 
 ---

@@ -1,7 +1,7 @@
-From 7919cd3ed7eb907e8c874a24601e15a2d3aff812 Mon Sep 17 00:00:00 2001
+From ee241181636a2d9991f5ca7fc29e774ef783c851 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 18 Jan 2026 08:07:40 +0900
-Subject: [PATCH 29/37] make CTTestTidyModule work on Windows
+Subject: [PATCH 29/38] make CTTestTidyModule work on Windows
 
 ---
  clang-tools-extra/test/CMakeLists.txt | 11 ++---------

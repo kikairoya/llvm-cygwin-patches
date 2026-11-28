@@ -1,4 +1,4 @@
-From db713dd2804609a6e30356a86f141347fd91aff1 Mon Sep 17 00:00:00 2001
+From 57b3477d68d927b9e804552ffa6aa9edf9468583 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:30:26 +0900
 Subject: [PATCH 08/35] [Clang][MinGW] Instantiate nested classes by enclosing

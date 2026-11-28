@@ -1,0 +1,110 @@
+From c5251b76d4787715e0c3e6ee4ff71543c617a520 Mon Sep 17 00:00:00 2001
+From: kikairoya <kikairoya@gmail.com>
+Date: Sat, 27 Dec 2025 09:44:20 +0900
+Subject: [PATCH 64/65] fix tests that use Bye
+
+---
+ clang/test/CodeGen/codegen-plugins.c      | 2 +-
+ clang/test/CodeGen/pass-plugins.c         | 2 +-
+ clang/test/lit.cfg.py                     | 3 +++
+ llvm/examples/Bye/CMakeLists.txt          | 2 +-
+ llvm/examples/IRTransforms/CMakeLists.txt | 2 +-
+ llvm/test/CMakeLists.txt                  | 2 +-
+ llvm/test/Feature/codegen-plugin.ll       | 2 +-
+ 7 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/clang/test/CodeGen/codegen-plugins.c b/clang/test/CodeGen/codegen-plugins.c
+index bf482b1965a15572722f7a6e0d536d1e6a05b78c..18598b0f409cf137746dcdf93ca626a6d7322ccf 100644
+--- a/clang/test/CodeGen/codegen-plugins.c
++++ b/clang/test/CodeGen/codegen-plugins.c
+@@ -5,7 +5,7 @@
+ // RUN: %clang_cc1 -emit-llvm < %s -fpass-plugin=%llvmshlibdir/Bye%pluginext -mllvm -last-words | FileCheck %s --check-prefix=CHECK-LLVM
+ // RUN: not %clang_cc1 -emit-obj < %s -fpass-plugin=%llvmshlibdir/Bye%pluginext -mllvm -last-words 2>&1 | FileCheck %s --check-prefix=CHECK-ERR
+ // REQUIRES: plugins, llvm-examples
+-// UNSUPPORTED: target={{.*windows.*}}
++// UNSUPPORTED: (system-windows || system-cygwin) && !llvm-dylib
+ // Plugins are currently broken on AIX, at least in the CI.
+ // XFAIL: target={{.*}}-aix{{.*}}
+ // CHECK-INACTIVE-NOT: Bye
+diff --git a/clang/test/CodeGen/pass-plugins.c b/clang/test/CodeGen/pass-plugins.c
+index 311f7cb83adb846a3f048345014af4dcc13f4d15..a097ba5efdd3a69a4ce5ce1dccbf0396d020ea1b 100644
+--- a/clang/test/CodeGen/pass-plugins.c
++++ b/clang/test/CodeGen/pass-plugins.c
+@@ -3,7 +3,7 @@
+ // RUN: %clang_cc1 -S < %s -fpass-plugin=%llvmshlibdir/Bye%pluginext -O2 -fpass-plugin-arg=Bye,-wave-goodbye 2>&1 | FileCheck %s --check-prefix=CHECK-ACTIVE
+ // RUN: not %clang_cc1 -S < %s -fpass-plugin=%llvmshlibdir/Bye%pluginext -fpass-plugin-arg=Bye,-nope 2>&1 | FileCheck %s --check-prefix=BADOPT
+ // REQUIRES: plugins, llvm-examples
+-// UNSUPPORTED: target={{.*windows.*}}
++// UNSUPPORTED: (system-windows || system-cygwin) && !llvm-dylib
+ // Plugins are currently broken on AIX, at least in the CI.
+ // XFAIL: target={{.*}}-aix{{.*}}
+ // CHECK-INACTIVE-NOT: Bye
+diff --git a/clang/test/lit.cfg.py b/clang/test/lit.cfg.py
+index 1367fd667940a5eb6c53599782696cb237bd8a43..e93557d284e38f7baeef3e2c8e5a7cc35e491029 100644
+--- a/clang/test/lit.cfg.py
++++ b/clang/test/lit.cfg.py
+@@ -340,6 +340,9 @@ if "aarch64" in config.host_arch:
+ if not (config.build_shared_libs or config.link_llvm_dylib or config.link_clang_dylib):
+     config.available_features.add("static-libs")
+ 
++if config.link_llvm_dylib:
++    config.available_features.add("llvm-dylib")
++
+ # Plugins (loadable modules)
+ if config.has_plugins and config.llvm_plugin_ext:
+     config.available_features.add("plugins")
+diff --git a/llvm/examples/Bye/CMakeLists.txt b/llvm/examples/Bye/CMakeLists.txt
+index 7dd04f903323d3bff94686eb266f7fb24456a7bf..0af18b2d73c41d94bb2512c9dff712667a5cd9df 100644
+--- a/llvm/examples/Bye/CMakeLists.txt
++++ b/llvm/examples/Bye/CMakeLists.txt
+@@ -6,7 +6,7 @@ endif()
+ # but expects them to exist in the process loading the plugin. This doesn't
+ # work with DLLs on Windows (where a shared library can't have undefined
+ # references), so just skip this example on Windows.
+-if (NOT WIN32 AND NOT CYGWIN)
++if (NOT (WIN32 OR CYGWIN) OR LLVM_LINK_LLVM_DYLIB)
+   add_llvm_pass_plugin(Bye
+     Bye.cpp
+     DEPENDS
+diff --git a/llvm/examples/IRTransforms/CMakeLists.txt b/llvm/examples/IRTransforms/CMakeLists.txt
+index 3941d5f7d49f24cfa3618fcbe6684bc3b61a7d21..31a8e24f768dde81610e54701e69008acd09b3e2 100644
+--- a/llvm/examples/IRTransforms/CMakeLists.txt
++++ b/llvm/examples/IRTransforms/CMakeLists.txt
+@@ -6,7 +6,7 @@ endif()
+ # but expects them to exist in the process loading the plugin. This doesn't
+ # work with DLLs on Windows (where a shared library can't have undefined
+ # references), so just skip this example on Windows.
+-if (NOT WIN32 AND NOT CYGWIN)
++if (NOT (WIN32 OR CYGWIN) OR LLVM_LINK_LLVM_DYLIB)
+   add_llvm_pass_plugin(ExampleIRTransforms
+     SimplifyCFG.cpp
+     DEPENDS
+diff --git a/llvm/test/CMakeLists.txt b/llvm/test/CMakeLists.txt
+index e283ac318565b4caecd99d75921e1328261d87c1..cfb38b8accfc31000ff717dd17e92cd1bca4c1a6 100644
+--- a/llvm/test/CMakeLists.txt
++++ b/llvm/test/CMakeLists.txt
+@@ -220,7 +220,7 @@ if(LLVM_INCLUDE_EXAMPLES)
+       LLJITWithRemoteDebugging
+       )
+   endif()
+-  if (NOT WIN32 AND NOT CYGWIN)
++  if (NOT (WIN32 OR CYGWIN) OR LLVM_LINK_LLVM_DYLIB)
+     list(APPEND LLVM_TEST_DEPENDS
+       Bye
+       ExampleIRTransforms
+diff --git a/llvm/test/Feature/codegen-plugin.ll b/llvm/test/Feature/codegen-plugin.ll
+index 494c020182120c4760e61ec6a81989b48713f095..1f6bad32d9aa13845907f3ed95f84c57143d1688 100644
+--- a/llvm/test/Feature/codegen-plugin.ll
++++ b/llvm/test/Feature/codegen-plugin.ll
+@@ -14,7 +14,7 @@
+ ; RUN: not llvm-lto2 run %t.bc -o %t.err -r %t.bc,somefunk,plx -r %t.bc,junk,plx -filetype=obj %loadbye %loadnewpmbye -last-words 2>&1 | FileCheck %s --check-prefix=CHECK-LTO2-ERR
+ 
+ ; REQUIRES: plugins, examples
+-; UNSUPPORTED: target={{.*windows.*}}
++; UNSUPPORTED: (system-windows || system-cygwin) && !llvm-dylib
+ ; Plugins are currently broken on AIX, at least in the CI.
+ ; XFAIL: target={{.*}}-aix{{.*}}
+ ; CHECK-ASM: somefunk:
+-- 
+2.56.0
+

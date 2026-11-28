@@ -1,4 +1,4 @@
-From beaa408156980807bbee487b44f9b959d5870ad9 Mon Sep 17 00:00:00 2001
+From 95d3b2f4673e147cf641f2d23575f9b2630f4d56 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 13 Oct 2026 20:15:01 +0900
 Subject: [PATCH 23/35] [libc++][Cygwin] Add support for Cygwin target

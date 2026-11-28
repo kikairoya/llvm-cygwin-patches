@@ -1,7 +1,7 @@
-From b1eba95838eb4a4c842575c88f2935e51a46a88d Mon Sep 17 00:00:00 2001
+From f87d729950d20a976582b6ef7e92548fe305ac08 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Thu, 9 Apr 2026 19:37:48 +0900
-Subject: [PATCH 26/51] [LLVM] Enable `PLUGIN_TOOL` for MinGW/Cygwin without
+Subject: [PATCH 26/52] [LLVM] Enable `PLUGIN_TOOL` for MinGW/Cygwin without
  LLVM_EXPORT_SYMBOLS_FOR_PLUGINS
 
 ---

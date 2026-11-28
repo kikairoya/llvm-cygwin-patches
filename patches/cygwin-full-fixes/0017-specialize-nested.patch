@@ -1,7 +1,7 @@
-From 991031ccc6892db112d84d50e53ed8c1544ddbf4 Mon Sep 17 00:00:00 2001
+From 3c0ab117a7d23df6bb6be0fc627199b0521c2612 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:34:31 +0900
-Subject: [PATCH 17/51] specialize nested
+Subject: [PATCH 17/52] specialize nested
 
 ---
  clang/lib/Sema/SemaDeclCXX.cpp  |  3 ++

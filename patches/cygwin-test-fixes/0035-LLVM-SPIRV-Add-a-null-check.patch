@@ -1,0 +1,24 @@
+From dc5aa1369f53e559aa651c3b6b1909c206c3d363 Mon Sep 17 00:00:00 2001
+From: kikairoya <kikairoya@gmail.com>
+Date: Wed, 26 Aug 2026 20:42:26 +0900
+Subject: [PATCH 35/65] [LLVM][SPIRV] Add a null check
+
+---
+ llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp b/llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp
+index b3ce4a4b6c40a3b4809a93379123890d04735580..c1eff37c59cefb650fe249114425a6acf259d274 100644
+--- a/llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp
++++ b/llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp
+@@ -2465,6 +2465,7 @@ void SPIRVGlobalRegistry::buildAssignPtr(IRBuilder<> &B, Type *ElemTy,
+   Function *CurrF =
+       B.GetInsertBlock() ? B.GetInsertBlock()->getParent() : nullptr;
+   if (AssignPtrTyCI == nullptr ||
++      AssignPtrTyCI->getParent() == nullptr ||
+       AssignPtrTyCI->getParent()->getParent() != CurrF) {
+     AssignPtrTyCI = buildIntrWithMD(
+         Intrinsic::spv_assign_ptr_type, {Arg->getType()}, OfType, Arg,
+-- 
+2.56.0
+

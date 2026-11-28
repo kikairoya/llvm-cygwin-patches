@@ -1,7 +1,7 @@
-From 3dfd0f9a4d2aacbdd2b780456024d3c755cc9bc4 Mon Sep 17 00:00:00 2001
+From 1f38e1da559259afb1375cda953d3bc917cac74f Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 31 Jul 2026 22:57:24 +0900
-Subject: [PATCH 27/51] Link dependants with PLUGIN_TOOL more greedy
+Subject: [PATCH 27/52] Link dependants with PLUGIN_TOOL more greedy
 
 ---
  llvm/cmake/modules/AddLLVM.cmake | 66 +++++++++++++++-----------------

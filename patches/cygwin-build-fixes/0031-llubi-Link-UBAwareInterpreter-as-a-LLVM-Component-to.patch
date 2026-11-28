@@ -1,0 +1,31 @@
+From 8f8cd20c016203fbc878430aa3ca88f2d99188fb Mon Sep 17 00:00:00 2001
+From: kikairoya <kikairoya@gmail.com>
+Date: Sun, 29 Nov 2026 00:18:30 +0900
+Subject: [PATCH 31/38] [llubi] Link UBAwareInterpreter as a LLVM Component to
+ llubi
+
+---
+ llvm/tools/llubi/CMakeLists.txt | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/llvm/tools/llubi/CMakeLists.txt b/llvm/tools/llubi/CMakeLists.txt
+index 566e064338f0944a6098d8c4f514911045010e4a..b78655b685b92b5a5a112131bd18e8172dd7ff9f 100644
+--- a/llvm/tools/llubi/CMakeLists.txt
++++ b/llvm/tools/llubi/CMakeLists.txt
+@@ -4,6 +4,7 @@ set(LLVM_LINK_COMPONENTS
+   IRPrinter
+   IRReader
+   Support
++  UBAwareInterpreter
+   )
+ 
+ add_llvm_tool(llubi
+@@ -12,5 +13,3 @@ add_llvm_tool(llubi
+   DEPENDS
+   intrinsics_gen
+   )
+-
+-target_link_libraries(llubi PRIVATE LLVMUBAwareInterpreter)
+-- 
+2.56.0
+

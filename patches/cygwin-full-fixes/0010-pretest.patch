@@ -1,7 +1,7 @@
-From f52d359bc5876a8c50a11abd1784018da31e0eb8 Mon Sep 17 00:00:00 2001
+From bdb8b6a3279678d0fa7706daa6eff2b130c64a62 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 28 Mar 2026 12:34:01 +0900
-Subject: [PATCH 10/51] pretest
+Subject: [PATCH 10/52] pretest
 
 ---
  clang/test/CodeGenCXX/dllexport.cpp | 35 ++++++++++++++++++++++++++

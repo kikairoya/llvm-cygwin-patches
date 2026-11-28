@@ -1,4 +1,4 @@
-From bc3348a2c4b82059101162d1ee284be2468cf1e0 Mon Sep 17 00:00:00 2001
+From bffba159fc87c9636234a449857cc6745240e56c Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 22 Sep 2026 05:28:05 +0900
 Subject: [PATCH 01/35] Reapply "[Clang] Warn about ignored dllimport on

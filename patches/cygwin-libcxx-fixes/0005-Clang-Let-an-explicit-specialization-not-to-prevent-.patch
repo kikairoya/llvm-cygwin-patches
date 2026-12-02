@@ -1,4 +1,4 @@
-From 4f68b40341b6f3791758089d351bf0a45346314f Mon Sep 17 00:00:00 2001
+From 7d4f1ae38e2459fbcd64aee5321c2b3ab37923ae Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:29:58 +0900
 Subject: [PATCH 05/35] [Clang] Let an explicit specialization not to prevent
@@ -28,7 +28,7 @@ index fb57ccb559871615f6dbea5ea6d2f70f21fe4248..f9b540ec20693deb6fc870b7c9768571
      // Only methods and static fields inherit the attributes.
      if (!VD && !MD)
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 79371af41d9039a3fc58f43180b892697372f560..48036481f6cdd14a5c4dc1d2ca1aac5f681e1220 100644
+index cc932fd59ed563d4a4d2acb8f92f523a9502fad0..30c444384ef3b7a5a24909a44929a208ac0b08bd 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
 @@ -10364,7 +10364,7 @@ DeclResult Sema::ActOnExplicitInstantiation(

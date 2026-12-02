@@ -1,4 +1,4 @@
-From 26fdc5462667dea3bc4134060dda2876a1ace4eb Mon Sep 17 00:00:00 2001
+From d5b4a7ebbe9576415b35f31448e4ceb07d525db8 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 19:59:32 +0900
 Subject: [PATCH 03/65] [LLVM][Clang] Prevent symbol dup for Any::TypeId<T>
@@ -43,7 +43,7 @@ index 6496771ad037eb38bef4eeec7956375513d9688c..04deb9a7414a445a60f2605cb10f0b30
 +
  #endif // LLVM_CLANG_ANALYSIS_FLOWSENSITIVE_CACHED_CONST_ACCESSORS_LATTICE_H
 diff --git a/clang/lib/Analysis/FlowSensitive/TypeErasedDataflowAnalysis.cpp b/clang/lib/Analysis/FlowSensitive/TypeErasedDataflowAnalysis.cpp
-index 9e0fd8122c89055af9d2bb6528df80fdb8d524da..1ad39c70e4dfa21605f5cad7df667b326cb4b819 100644
+index 7e698400e35cbc44afe7b3c8e460a2509cad3879..110ed621557c6e5de1f1e0c8f4fc8440ebcd181d 100644
 --- a/clang/lib/Analysis/FlowSensitive/TypeErasedDataflowAnalysis.cpp
 +++ b/clang/lib/Analysis/FlowSensitive/TypeErasedDataflowAnalysis.cpp
 @@ -26,9 +26,11 @@
@@ -58,7 +58,7 @@ index 9e0fd8122c89055af9d2bb6528df80fdb8d524da..1ad39c70e4dfa21605f5cad7df667b32
  #include "clang/Analysis/FlowSensitive/Transfer.h"
  #include "clang/Analysis/FlowSensitive/TypeErasedDataflowAnalysis.h"
  #include "clang/Analysis/FlowSensitive/Value.h"
-@@ -44,18 +46,14 @@
+@@ -43,18 +45,14 @@
  
  #define DEBUG_TYPE "clang-dataflow"
  
@@ -80,7 +80,7 @@ index 9e0fd8122c89055af9d2bb6528df80fdb8d524da..1ad39c70e4dfa21605f5cad7df667b32
  
  namespace clang {
 diff --git a/llvm/include/llvm/CodeGen/MachineFunction.h b/llvm/include/llvm/CodeGen/MachineFunction.h
-index 6387ad0a90d67a6baa191a064c21f3755cf42cf2..d8a481312d70f26c7ff8c9da2e8b72218a3ed42c 100644
+index 9358eec4a141db3fb8ca29b2ac39a6e473f42da9..3ec46c53e709323b7199c7368d8db43d308ae052 100644
 --- a/llvm/include/llvm/CodeGen/MachineFunction.h
 +++ b/llvm/include/llvm/CodeGen/MachineFunction.h
 @@ -17,6 +17,7 @@
@@ -91,7 +91,7 @@ index 6387ad0a90d67a6baa191a064c21f3755cf42cf2..d8a481312d70f26c7ff8c9da2e8b7221
  #include "llvm/ADT/ArrayRef.h"
  #include "llvm/ADT/DenseMap.h"
  #include "llvm/ADT/GraphTraits.h"
-@@ -1520,6 +1521,8 @@ public:
+@@ -1519,6 +1520,8 @@ public:
    }
  };
  

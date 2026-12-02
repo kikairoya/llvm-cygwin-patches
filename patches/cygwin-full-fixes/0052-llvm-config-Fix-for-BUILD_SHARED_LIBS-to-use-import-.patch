@@ -1,4 +1,4 @@
-From c2fcb891e98d971dcfc146b695392ed4955413bf Mon Sep 17 00:00:00 2001
+From 51f9e3e9ac5d94f4fc99d99a6493ee2e56c21d97 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 19:55:10 +0900
 Subject: [PATCH 52/52] [llvm-config] Fix for BUILD_SHARED_LIBS to use import

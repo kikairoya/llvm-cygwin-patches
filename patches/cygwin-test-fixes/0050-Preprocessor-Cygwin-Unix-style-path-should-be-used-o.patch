@@ -1,4 +1,4 @@
-From 977457ba3fd669c0010338c684e6b3e16f13b6a3 Mon Sep 17 00:00:00 2001
+From c0a028a5d81504a84b559335109435d6eaea7e4b Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 19 May 2025 20:49:59 +0900
 Subject: [PATCH 50/65] [Preprocessor][Cygwin] Unix-style path should be used
@@ -9,10 +9,10 @@ Subject: [PATCH 50/65] [Preprocessor][Cygwin] Unix-style path should be used
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/clang/lib/Lex/PPMacroExpansion.cpp b/clang/lib/Lex/PPMacroExpansion.cpp
-index bce83b27298f8806f4a81349117c07359e7d2497..5a5fcc13101b409bd8721eeb290bfb1d5792595f 100644
+index 6048937677c0db99db75ac368fe4c40347a39c6a..9bd0d823c6b08280ae8607eb8b90d777e9aa9e5c 100644
 --- a/clang/lib/Lex/PPMacroExpansion.cpp
 +++ b/clang/lib/Lex/PPMacroExpansion.cpp
-@@ -2098,7 +2098,8 @@ void Preprocessor::processPathForFileMacro(SmallVectorImpl<char> &Path,
+@@ -2077,7 +2077,8 @@ void Preprocessor::processPathForFileMacro(SmallVectorImpl<char> &Path,
                                             const TargetInfo &TI) {
    LangOpts.remapPathPrefix(Path);
    if (LangOpts.UseTargetPathSeparator) {

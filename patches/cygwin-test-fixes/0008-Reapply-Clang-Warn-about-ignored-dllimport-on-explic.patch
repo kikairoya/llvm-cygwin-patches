@@ -1,7 +1,7 @@
-From bffba159fc87c9636234a449857cc6745240e56c Mon Sep 17 00:00:00 2001
+From 11a749044c1c26e382c41112e4a535976b3ca34f Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 22 Sep 2026 05:28:05 +0900
-Subject: [PATCH 07/52] Reapply "[Clang] Warn about ignored dllimport on
+Subject: [PATCH 08/65] Reapply "[Clang] Warn about ignored dllimport on
  explicit instantiations" (#224971)
 
 This reverts commit 16ff0ec65655a16f9a01c20d059d1e6ddb27f6b9.
@@ -13,10 +13,10 @@ This reverts commit 16ff0ec65655a16f9a01c20d059d1e6ddb27f6b9.
  4 files changed, 175 insertions(+), 36 deletions(-)
 
 diff --git a/clang/include/clang/Basic/DiagnosticSemaKinds.td b/clang/include/clang/Basic/DiagnosticSemaKinds.td
-index 2ae80dc32235015d299ac5540361701bd7d13f2d..689ef6747aa7f5cb1664e02e7e9fa6e251b31292 100644
+index ff82dc0cb76c64d327712215eedbb801d16162c0..ec6c9e4dbb2d78381295462763ddfd03716b0560 100644
 --- a/clang/include/clang/Basic/DiagnosticSemaKinds.td
 +++ b/clang/include/clang/Basic/DiagnosticSemaKinds.td
-@@ -3907,6 +3907,9 @@ def warn_dllimport_dropped_from_inline_function : Warning<
+@@ -3915,6 +3915,9 @@ def warn_dllimport_dropped_from_inline_function : Warning<
  def warn_nothrow_attribute_ignored : Warning<"'nothrow' attribute conflicts with"
    " exception specification; attribute ignored">,
    InGroup<IgnoredAttributes>;
@@ -26,7 +26,7 @@ index 2ae80dc32235015d299ac5540361701bd7d13f2d..689ef6747aa7f5cb1664e02e7e9fa6e2
  def warn_dllattr_ignored_exclusion_takes_precedence : Warning<
    "%0 attribute ignored; %1 takes precedence">,
    InGroup<IgnoredAttributes>;
-@@ -4030,6 +4033,9 @@ def err_attribute_dllimport_static_field_definition : Error<
+@@ -4038,6 +4041,9 @@ def err_attribute_dllimport_static_field_definition : Error<
  def warn_attribute_dllimport_static_field_definition : Warning<
    "definition of dllimport static field">,
    InGroup<DiagGroup<"dllimport-static-field-def">>;
@@ -37,7 +37,7 @@ index 2ae80dc32235015d299ac5540361701bd7d13f2d..689ef6747aa7f5cb1664e02e7e9fa6e2
    "explicit instantiation declaration should not be 'dllexport'">,
    InGroup<DllexportExplicitInstantiationDecl>;
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 5e45176e432b27574791924f1e319b99b160b851..c5e5356a47443d1f0f65b18935b487792b04e176 100644
+index 364904624817873e9cd746429fb350b2b9dfcb48..bd1078f6250f31ddc99f844632d52130f708567b 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
 @@ -10364,23 +10364,32 @@ DeclResult Sema::ActOnExplicitInstantiation(

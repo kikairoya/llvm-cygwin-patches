@@ -1,4 +1,4 @@
-From 6d44b3119509561b512ebcf732eb38a884cf7830 Mon Sep 17 00:00:00 2001
+From 7c9c0b44ee53dcecc8cd681a509c9cd8f51d74b1 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 17 Dec 2025 18:58:50 +0900
 Subject: [PATCH 06/52] [clang] constexpir-ize `NoneLoc`s and dependants to
@@ -14,10 +14,10 @@ Subject: [PATCH 06/52] [clang] constexpir-ize `NoneLoc`s and dependants to
  6 files changed, 13 insertions(+), 12 deletions(-)
 
 diff --git a/clang/include/clang/AST/DeclTemplate.h b/clang/include/clang/AST/DeclTemplate.h
-index 1a5ed48874dddbf39ffeef3c69cda46a3f683317..5c922595c59ec1b379cd189304a5c0a5afa9ffa9 100644
+index aae6afe164c0864b1df3a7434597a307ed6d6b90..b6bc933b7479c98066b8677216b42f77739bca37 100644
 --- a/clang/include/clang/AST/DeclTemplate.h
 +++ b/clang/include/clang/AST/DeclTemplate.h
-@@ -1230,7 +1230,7 @@ public:
+@@ -1242,7 +1242,7 @@ public:
  
    /// Retrieve the default argument, if any.
    const TemplateArgumentLoc &getDefaultArgument() const {
@@ -26,7 +26,7 @@ index 1a5ed48874dddbf39ffeef3c69cda46a3f683317..5c922595c59ec1b379cd189304a5c0a5
      return DefaultArgument.isSet() ? *DefaultArgument.get() : NoneLoc;
    }
  
-@@ -1433,7 +1433,7 @@ public:
+@@ -1447,7 +1447,7 @@ public:
  
    /// Retrieve the default argument, if any.
    const TemplateArgumentLoc &getDefaultArgument() const {
@@ -35,7 +35,7 @@ index 1a5ed48874dddbf39ffeef3c69cda46a3f683317..5c922595c59ec1b379cd189304a5c0a5
      return DefaultArgument.isSet() ? *DefaultArgument.get() : NoneLoc;
    }
  
-@@ -1715,7 +1715,7 @@ public:
+@@ -1729,7 +1729,7 @@ public:
  
    /// Retrieve the default argument, if any.
    const TemplateArgumentLoc &getDefaultArgument() const {

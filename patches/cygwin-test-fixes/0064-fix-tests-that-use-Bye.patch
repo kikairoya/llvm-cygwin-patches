@@ -1,4 +1,4 @@
-From c5251b76d4787715e0c3e6ee4ff71543c617a520 Mon Sep 17 00:00:00 2001
+From 0ec1a5b87975c9422d3ee8f7be1babe7e2e57151 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 27 Dec 2025 09:44:20 +0900
 Subject: [PATCH 64/65] fix tests that use Bye

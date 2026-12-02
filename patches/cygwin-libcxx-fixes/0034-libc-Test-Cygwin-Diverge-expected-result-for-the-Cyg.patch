@@ -1,4 +1,4 @@
-From 1155a73d4f5d9928675c4fe3cae16c2525c53a37 Mon Sep 17 00:00:00 2001
+From bf48910076857d21c6e5d822a7b770e5e8497492 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 29 Jun 2026 00:53:37 +0900
 Subject: [PATCH 34/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -72,7 +72,7 @@ Subject: [PATCH 34/35] [libc++][Test][Cygwin] Diverge expected result for the
  64 files changed, 186 insertions(+), 50 deletions(-)
 
 diff --git a/libcxx/test/std/input.output/iostream.format/ext.manip/get_money.pass.cpp b/libcxx/test/std/input.output/iostream.format/ext.manip/get_money.pass.cpp
-index 88672851f7b6b2cc55e601bf72344ba8d4668fdd..5530d62f8d73d400fe52fc2764b39e4c32a907d2 100644
+index e3904650b57998c074107effdfd92bccda95190c..3eb3b73c4588c8dc0d5bd7430cc72305ff8af2b1 100644
 --- a/libcxx/test/std/input.output/iostream.format/ext.manip/get_money.pass.cpp
 +++ b/libcxx/test/std/input.output/iostream.format/ext.manip/get_money.pass.cpp
 @@ -46,8 +46,8 @@ public:
@@ -147,12 +147,12 @@ index 88672851f7b6b2cc55e601bf72344ba8d4668fdd..5530d62f8d73d400fe52fc2764b39e4c
  #endif
  
 diff --git a/libcxx/test/std/input.output/iostream.format/ext.manip/put_money.pass.cpp b/libcxx/test/std/input.output/iostream.format/ext.manip/put_money.pass.cpp
-index d0ff2c87689d144c0694d4ba01e699a6088395d3..51a366e44ee840ae73e78630551a467b1d3db0f8 100644
+index 649e2b31eb03211a407fb6758aed0838ab31b457..8fc5a3cc755274902407cec93b8f07c243d670a7 100644
 --- a/libcxx/test/std/input.output/iostream.format/ext.manip/put_money.pass.cpp
 +++ b/libcxx/test/std/input.output/iostream.format/ext.manip/put_money.pass.cpp
 @@ -13,6 +13,9 @@
- // Bionic has minimal locale support, investigate this later.
- // XFAIL: LIBCXX-ANDROID-FIXME
+ // Bionic aliases "en_US.UTF-8" to "C.UTF-8" without localized tables.
+ // XFAIL: android
  
 +// Cygwin's locale slightly differs from others
 +// XFAIL: LIBCXX-CYGWIN-FIXME
@@ -231,7 +231,7 @@ index 1bd9fc88c72db9286ca32237087bc36ebbd73168..0c53596d3cf9e80ed55873be9f37fc25
          bool expect_blank = (i == ' ');
  #else
 diff --git a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/is_1.pass.cpp b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/is_1.pass.cpp
-index 5cebc079c4703980545321f7618f58bc35253619..30d1940d1de6f0d9896a38cf330a1b7f6869ef31 100644
+index d3af45b5069285e671b12b1af82e5c54df09bbfc..9cb632cda5a8246c2e168aef2c49ff2847ae8b3c 100644
 --- a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/is_1.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/is_1.pass.cpp
 @@ -109,7 +109,7 @@ int main(int, char**)
@@ -244,7 +244,7 @@ index 5cebc079c4703980545321f7618f58bc35253619..30d1940d1de6f0d9896a38cf330a1b7f
              // Unicode interpretation even in the "C" locale.
              assert(f.is(F::alpha, L'\x00DA'));
 diff --git a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/is_many.pass.cpp b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/is_many.pass.cpp
-index 2869378b42b92c50012a259b86dd0300ef9d5a85..519785262823951a066caa44eabaa8f9a9442932 100644
+index 0097bfb49ec24a24f85cb406dfcaa0fa586d2c7d..77b35a1ba47676b316d021bab39a6c8c776a4755 100644
 --- a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/is_many.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/is_many.pass.cpp
 @@ -157,7 +157,7 @@ int main(int, char**)
@@ -257,7 +257,7 @@ index 2869378b42b92c50012a259b86dd0300ef9d5a85..519785262823951a066caa44eabaa8f9
              // Unicode interpretation even in the "C" locale.
              assert( (m[0] & F::alpha));
 diff --git a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/scan_is.pass.cpp b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/scan_is.pass.cpp
-index 78bd0a1ef210e555fa4e2a6c04a4d43837fb00c0..8997f079d0f9d3c30f16010d7fb590b2cf86bd56 100644
+index 3dfc04b9764c90b8d60cf99933b45a12595e5f97..c5351f7ac2cf9e603b447ded690e754ed7775116 100644
 --- a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/scan_is.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/scan_is.pass.cpp
 @@ -62,7 +62,7 @@ int main(int, char**)
@@ -270,7 +270,7 @@ index 78bd0a1ef210e555fa4e2a6c04a4d43837fb00c0..8997f079d0f9d3c30f16010d7fb590b2
              // Unicode interpretation even in the "C" locale, where
              // the scan_is function returns the same as above for the
 diff --git a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/scan_not.pass.cpp b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/scan_not.pass.cpp
-index 5f9788a0bfa5beed02dbd657e5db04ccab22cd67..46c10f0ca86ed4019afff13bcf6ac2f0331a3999 100644
+index 76ddbbb14ae4782cd0e3e3133ea15c1faf99f9fc..25bca6e50bf40ade153a59111c35f35ce18745fc 100644
 --- a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/scan_not.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/scan_not.pass.cpp
 @@ -62,7 +62,7 @@ int main(int, char**)
@@ -283,12 +283,12 @@ index 5f9788a0bfa5beed02dbd657e5db04ccab22cd67..46c10f0ca86ed4019afff13bcf6ac2f0
              // Unicode interpretation even in the "C" locale, where
              // the scan_is function returns the same as above for the
 diff --git a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/tolower_1.pass.cpp b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/tolower_1.pass.cpp
-index 447353de8af72fd1d739f7c642e1562a21684b44..9bcc234ddc91bd19c0c01a6aae925e2466817864 100644
+index 170a25525010e0c2bacea0fb347a1a60fe58319e..c9841fbef7c26ae73889e7ff0d72282589e6315e 100644
 --- a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/tolower_1.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/tolower_1.pass.cpp
 @@ -12,6 +12,9 @@
- // Bionic has minimal locale support, investigate this later.
- // XFAIL: LIBCXX-ANDROID-FIXME
+ // Bionic aliases "en_US.UTF-8" to "C.UTF-8" without localized tables.
+ // XFAIL: android
  
 +// Cygwin's locale slightly differs from others
 +// XFAIL: LIBCXX-CYGWIN-FIXME
@@ -297,12 +297,12 @@ index 447353de8af72fd1d739f7c642e1562a21684b44..9bcc234ddc91bd19c0c01a6aae925e24
  
  // template <class charT> class ctype_byname;
 diff --git a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/tolower_many.pass.cpp b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/tolower_many.pass.cpp
-index 94ecc6c8fa85b03aa8b2d10077122e28844225e1..8a55163f1bdb6785e6f2b09f1084626a3f3370cc 100644
+index 9ed95f5ca19baa1e8799dbf87fa14fc1e4a887cc..026ab5e9ead1376b70ddbe2602eb119deb2f9138 100644
 --- a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/tolower_many.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/tolower_many.pass.cpp
 @@ -12,6 +12,9 @@
- // Bionic has minimal locale support, investigate this later.
- // XFAIL: LIBCXX-ANDROID-FIXME
+ // Bionic aliases "en_US.UTF-8" to "C.UTF-8" without localized tables.
+ // XFAIL: android
  
 +// Cygwin's locale slightly differs from others
 +// XFAIL: LIBCXX-CYGWIN-FIXME
@@ -311,12 +311,12 @@ index 94ecc6c8fa85b03aa8b2d10077122e28844225e1..8a55163f1bdb6785e6f2b09f1084626a
  
  // template <class charT> class ctype_byname;
 diff --git a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/toupper_1.pass.cpp b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/toupper_1.pass.cpp
-index 2b37737a26bc365c27ec3ebc54c5234fa0838ec6..cb09a443de77fd775c404decba9620199dbe0dd3 100644
+index 6c71461ecee834074f5af97c85b98021e348b449..ff167ea7de0ea851840d6046ddb23510cd03561b 100644
 --- a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/toupper_1.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/toupper_1.pass.cpp
 @@ -12,6 +12,9 @@
- // Bionic has minimal locale support, investigate this later.
- // XFAIL: LIBCXX-ANDROID-FIXME
+ // Bionic aliases "en_US.UTF-8" to "C.UTF-8" without localized tables.
+ // XFAIL: android
  
 +// Cygwin's locale slightly differs from others
 +// XFAIL: LIBCXX-CYGWIN-FIXME
@@ -325,12 +325,12 @@ index 2b37737a26bc365c27ec3ebc54c5234fa0838ec6..cb09a443de77fd775c404decba962019
  
  // template <class charT> class ctype_byname;
 diff --git a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/toupper_many.pass.cpp b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/toupper_many.pass.cpp
-index 016d8d736ad22a2adbd5c41b60dad38fedf7cc2b..df85b1670074bb81a9cff04c74e91bf2ecd2dff2 100644
+index ec36a5f4d8df50f55074b70086c9d190ac315c72..ac97f262bf93c43c054cd62922b5309b39d795ca 100644
 --- a/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/toupper_many.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.ctype/locale.ctype.byname/toupper_many.pass.cpp
 @@ -12,6 +12,9 @@
- // Bionic has minimal locale support, investigate this later.
- // XFAIL: LIBCXX-ANDROID-FIXME
+ // Bionic aliases "en_US.UTF-8" to "C.UTF-8" without localized tables.
+ // XFAIL: android
  
 +// Cygwin's locale slightly differs from others
 +// XFAIL: LIBCXX-CYGWIN-FIXME
@@ -365,12 +365,12 @@ index 078b4a6fefb7e1789086f429c02d814bf5a724b2..fd9eb59b9eb55b1091f4a917337d3267
  #else
              assert(v[6] == wchar_t(-1));
 diff --git a/libcxx/test/std/localization/locale.categories/category.monetary/locale.money.put/locale.money.put.members/put_long_double_en_US.pass.cpp b/libcxx/test/std/localization/locale.categories/category.monetary/locale.money.put/locale.money.put.members/put_long_double_en_US.pass.cpp
-index 4b767fae871fa77991f9d3589702d72b537ec9d6..cf6d4312e6eeb3349b5d85a13875c0ed8e4abc4c 100644
+index a87ecc7562461183d9af8d14c6693d44be6d9597..fed29e473b99539dbcd78ad50f5f2f64cb1e035a 100644
 --- a/libcxx/test/std/localization/locale.categories/category.monetary/locale.money.put/locale.money.put.members/put_long_double_en_US.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.monetary/locale.money.put/locale.money.put.members/put_long_double_en_US.pass.cpp
 @@ -16,6 +16,9 @@
- // Bionic has minimal locale support, investigate this later.
- // XFAIL: LIBCXX-ANDROID-FIXME
+ // Bionic aliases "en_US.UTF-8" to "C.UTF-8" without localized tables.
+ // XFAIL: android
  
 +// Cygwin's locale slightly differs from others
 +// XFAIL: LIBCXX-CYGWIN-FIXME
@@ -379,12 +379,12 @@ index 4b767fae871fa77991f9d3589702d72b537ec9d6..cf6d4312e6eeb3349b5d85a13875c0ed
  
  #include <locale>
 diff --git a/libcxx/test/std/localization/locale.categories/category.monetary/locale.money.put/locale.money.put.members/put_string_en_US.pass.cpp b/libcxx/test/std/localization/locale.categories/category.monetary/locale.money.put/locale.money.put.members/put_string_en_US.pass.cpp
-index 1c8710a008f27f2b93543787eac8f051ed03a176..89b9b2a1fb80b8da2285c5fa4ff3a7cd19b16d41 100644
+index eaf16947dee531801a621c256c35f23657ab0ef1..72ff08c5849334b9c20366d1f3600c07a899d323 100644
 --- a/libcxx/test/std/localization/locale.categories/category.monetary/locale.money.put/locale.money.put.members/put_string_en_US.pass.cpp
 +++ b/libcxx/test/std/localization/locale.categories/category.monetary/locale.money.put/locale.money.put.members/put_string_en_US.pass.cpp
 @@ -16,6 +16,9 @@
- // Bionic has minimal locale support, investigate this later.
- // XFAIL: LIBCXX-ANDROID-FIXME
+ // Bionic aliases "en_US.UTF-8" to "C.UTF-8" without localized tables.
+ // XFAIL: android
  
 +// Cygwin's locale slightly differs from others
 +// XFAIL: LIBCXX-CYGWIN-FIXME

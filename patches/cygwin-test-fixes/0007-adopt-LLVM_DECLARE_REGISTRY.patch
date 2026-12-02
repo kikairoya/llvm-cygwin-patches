@@ -1,7 +1,7 @@
-From cb4f4a15ce71279b962f34c06b98937fc89ab4c6 Mon Sep 17 00:00:00 2001
+From 8482ce4752cf06b54f10dfda4725c5018440a30c Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 3 Apr 2026 19:24:01 +0900
-Subject: [PATCH 08/65] adopt LLVM_DECLARE_REGISTRY
+Subject: [PATCH 07/65] adopt LLVM_DECLARE_REGISTRY
 
 ---
  clang-tools-extra/clang-doc/Generators.cpp           |  2 +-
@@ -266,10 +266,10 @@ index 8d54583234684e565985bf6f625dc4be1f2d0372..968276d18aa853b25f4748cc84f8330b
  
  #endif // LLVM_CLANG_TOOLING_TOOLEXECUTORPLUGINREGISTRY_H
 diff --git a/clang/lib/Basic/ParsedAttrInfo.cpp b/clang/lib/Basic/ParsedAttrInfo.cpp
-index 4c82fad98478f0f2786fc1fb919204fb4136fcad..cbd703b93765b644c4e273e86b8bcbd44e268e91 100644
+index dd4b86e176c56d2b6c142d74fb2862cd1e7d41e4..619485d893572c83c53e12368e6804d15058a64c 100644
 --- a/clang/lib/Basic/ParsedAttrInfo.cpp
 +++ b/clang/lib/Basic/ParsedAttrInfo.cpp
-@@ -19,7 +19,7 @@
+@@ -18,7 +18,7 @@
  
  using namespace clang;
  
@@ -292,10 +292,10 @@ index 001ad1fd1e654ca7759d3ae2c9c8b3ecd1a4a7d8..4294b5a4261eb94b6cb231eaacee1706
  namespace {
  
 diff --git a/clang/lib/Lex/Preprocessor.cpp b/clang/lib/Lex/Preprocessor.cpp
-index d3a56f726b7b8582068f997ea671966ac28a3162..764454c5f7c4d6e24705f7685858648236cea834 100644
+index 14285fad22cb086f02ba99d0e6da6887f7430c1a..71ddde8280b561543cbb35f50e136ccbdac03066 100644
 --- a/clang/lib/Lex/Preprocessor.cpp
 +++ b/clang/lib/Lex/Preprocessor.cpp
-@@ -80,7 +80,7 @@ using namespace clang;
+@@ -79,7 +79,7 @@ using namespace clang;
  /// Minimum distance between two check points, in tokens.
  static constexpr unsigned CheckPointStepSize = 1024;
  

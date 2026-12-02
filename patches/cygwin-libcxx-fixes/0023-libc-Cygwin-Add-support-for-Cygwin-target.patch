@@ -1,4 +1,4 @@
-From 95d3b2f4673e147cf641f2d23575f9b2630f4d56 Mon Sep 17 00:00:00 2001
+From 7a8c13a91c799dfe35644b44c47dd7d8d650c7a2 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 13 Oct 2026 20:15:01 +0900
 Subject: [PATCH 23/35] [libc++][Cygwin] Add support for Cygwin target
@@ -101,10 +101,10 @@ index f198dc986a62f7da2a5e300342c42124dae2a5fd..d6cc6b0d9f98c942ccc75f401335a84b
  
  if (CXX_SUPPORTS_NOSTDLIBXX_FLAG OR C_SUPPORTS_NODEFAULTLIBS_FLAG)
 diff --git a/libcxx/include/__config b/libcxx/include/__config
-index ee31a00e87b74f27c14be642e8324cb2fe05b4ff..1a153d998e9693aab419830530c0eb3af3687da4 100644
+index 5aaf1ed855a5fb835c1b1bd6e4a2d9aa6c0e1995..8799321f0704a863088744db1b380601fdb41a9e 100644
 --- a/libcxx/include/__config
 +++ b/libcxx/include/__config
-@@ -47,6 +47,10 @@
+@@ -43,6 +43,10 @@
  #      define _LIBCPP_MSVCRT // Using Microsoft's C Runtime library
  #    endif
  #    define _LIBCPP_HAS_OPEN_WITH_WCHAR 1
@@ -115,7 +115,7 @@ index ee31a00e87b74f27c14be642e8324cb2fe05b4ff..1a153d998e9693aab419830530c0eb3a
  #  else
  #    define _LIBCPP_HAS_OPEN_WITH_WCHAR 0
  #  endif // defined(_WIN32)
-@@ -194,6 +198,7 @@ typedef __char32_t char32_t;
+@@ -190,6 +194,7 @@ typedef __char32_t char32_t;
          defined(__APPLE__) ||                                                                                          \
          defined(__MVS__) ||                                                                                            \
          defined(_AIX) ||                                                                                               \
@@ -124,7 +124,7 @@ index ee31a00e87b74f27c14be642e8324cb2fe05b4ff..1a153d998e9693aab419830530c0eb3a
  // clang-format on
  #      undef _LIBCPP_HAS_THREAD_API_PTHREAD
 diff --git a/libcxx/include/__configuration/attributes.h b/libcxx/include/__configuration/attributes.h
-index 7a8669fe0f4ad68787c192abd215c9d0224a977a..192e0d9570738dc22c8e2a5fde0bbd5478778c35 100644
+index d36282cceebff5956852294e9627d23c3a00c729..942ebef725382328ccfb8a48f4b19b957214b6a5 100644
 --- a/libcxx/include/__configuration/attributes.h
 +++ b/libcxx/include/__configuration/attributes.h
 @@ -55,13 +55,14 @@

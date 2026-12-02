@@ -1,7 +1,7 @@
-From b6ba82eafdec9b75b085d0bf54ad27e7a9ee0830 Mon Sep 17 00:00:00 2001
+From 5b7d4002e60ce11bd356d78d17e5aeeb0e6a2cfd Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 9 Nov 2025 20:59:22 +0900
-Subject: [PATCH 02/52] disable plugin tests for LLVM_BUILD_LLVM_DYLIB
+Subject: [PATCH 01/52] disable plugin tests for LLVM_BUILD_LLVM_DYLIB
 
 ---
  llvm/unittests/Analysis/InlineAdvisorPlugin/CMakeLists.txt | 2 +-

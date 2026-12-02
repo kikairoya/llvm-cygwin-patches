@@ -1,4 +1,4 @@
-From d69aa02b898fb5a91f3bb78401048afc8c4847ef Mon Sep 17 00:00:00 2001
+From 71623a345fd91b8d0a272b27973a23e8b80aa740 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 9 Nov 2025 21:00:27 +0900
 Subject: [PATCH 23/65] always specify `.exe.a` for the suffix of import
@@ -10,10 +10,10 @@ needs for LLVM_BUILD_LLVM_DYLIB
  1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/llvm/cmake/modules/AddLLVM.cmake b/llvm/cmake/modules/AddLLVM.cmake
-index 63a392080381f436332336f2e239c82ef880db36..9996e77fbf15b2331fdf211b204b07783c9e1e26 100644
+index f1f5a5669cf36dadc7fee81d05177f613ed1c6ca..a697f20a534977e5520a72e182c44accef853ea5 100644
 --- a/llvm/cmake/modules/AddLLVM.cmake
 +++ b/llvm/cmake/modules/AddLLVM.cmake
-@@ -1370,6 +1370,14 @@ macro(add_llvm_executable name)
+@@ -1349,6 +1349,14 @@ macro(add_llvm_executable name)
      add_llvm_symbol_exports( ${name} ${LLVM_EXPORTED_SYMBOL_FILE} )
    endif(LLVM_EXPORTED_SYMBOL_FILE)
  
@@ -28,7 +28,7 @@ index 63a392080381f436332336f2e239c82ef880db36..9996e77fbf15b2331fdf211b204b0778
    if (DEFINED LLVM_ENABLE_EXPORTED_SYMBOLS_IN_EXECUTABLES AND
        NOT LLVM_ENABLE_EXPORTED_SYMBOLS_IN_EXECUTABLES AND
        NOT ARG_EXPORT_SYMBOLS)
-@@ -1666,13 +1674,6 @@ function(export_executable_symbols target)
+@@ -1645,13 +1653,6 @@ function(export_executable_symbols target)
      # transitive link against only the libraries whose symbols
      # we aren't exporting.
      set_target_properties(${target} PROPERTIES INTERFACE_LINK_LIBRARIES "${other_libs}")

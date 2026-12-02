@@ -1,4 +1,4 @@
-From c72412acc75425f686cefc8ac481befada91bc63 Mon Sep 17 00:00:00 2001
+From 5fbbb7f34ae6e951b0fe3ba2c2b88d7a628426e3 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 20:06:12 +0900
 Subject: [PATCH 04/65] [LLVM] Prevent symbol dup for
@@ -10,10 +10,10 @@ Subject: [PATCH 04/65] [LLVM] Prevent symbol dup for
  2 files changed, 12 insertions(+), 9 deletions(-)
 
 diff --git a/llvm/include/llvm/IR/ModuleSummaryIndex.h b/llvm/include/llvm/IR/ModuleSummaryIndex.h
-index 4d9326e2657e443d82639898182b3d03e3bd6ee9..891b2801fbcf830129db9cb0c14016e6ffd3b442 100644
+index 0d9cce88ec722aaabc5639a1aaef626a626b77f5..9f8e58147cac0d232eefe92ce2a1f12dcaff08f3 100644
 --- a/llvm/include/llvm/IR/ModuleSummaryIndex.h
 +++ b/llvm/include/llvm/IR/ModuleSummaryIndex.h
-@@ -2198,15 +2198,7 @@ template <> struct GraphTraits<ValueInfo> {
+@@ -2206,15 +2206,7 @@ template <> struct GraphTraits<ValueInfo> {
  
  template <>
  struct GraphTraits<ModuleSummaryIndex *> : public GraphTraits<ValueInfo> {
@@ -31,10 +31,10 @@ index 4d9326e2657e443d82639898182b3d03e3bd6ee9..891b2801fbcf830129db9cb0c14016e6
  } // end namespace llvm
  
 diff --git a/llvm/lib/IR/ModuleSummaryIndex.cpp b/llvm/lib/IR/ModuleSummaryIndex.cpp
-index cdc0e0a5cc78719123778719ca9cd6c137058f92..3a0f7d3994242864179e93c0eebb06fbbb09b80e 100644
+index 482c5285244b0a38140eaf8983c584d603cf71ea..f6718e1e5573a010ee21d8f13ce58e06ae4aef7b 100644
 --- a/llvm/lib/IR/ModuleSummaryIndex.cpp
 +++ b/llvm/lib/IR/ModuleSummaryIndex.cpp
-@@ -760,3 +760,14 @@ void ModuleSummaryIndex::exportToDot(
+@@ -761,3 +761,14 @@ void ModuleSummaryIndex::exportToDot(
  
    OS << "}";
  }

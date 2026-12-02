@@ -1,4 +1,4 @@
-From 80c9fe096f13a440a09d8c1f5e97e5913274762e Mon Sep 17 00:00:00 2001
+From 978298147abbf9ca9e9da5af56f96cf950c52c3c Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 16 Dec 2025 22:36:50 +0900
 Subject: [PATCH 28/38] make export_symbols_for_plugins default if dylib or
@@ -9,10 +9,10 @@ Subject: [PATCH 28/38] make export_symbols_for_plugins default if dylib or
  1 file changed, 22 insertions(+), 15 deletions(-)
 
 diff --git a/llvm/cmake/modules/HandleLLVMOptions.cmake b/llvm/cmake/modules/HandleLLVMOptions.cmake
-index bf4d92ca67f14bcc415538b3163e8861e29e345f..2c7fe255e0de8fa5a6aa4d5a9721dd5e482340fd 100644
+index b71bc17e56e5b714edd36f2b89e6a0bc3b9c608d..8d7e0889dc1c65392af2eadc985ea58041e236ef 100644
 --- a/llvm/cmake/modules/HandleLLVMOptions.cmake
 +++ b/llvm/cmake/modules/HandleLLVMOptions.cmake
-@@ -1615,13 +1615,6 @@ if(LLVM_ENABLE_FATLTO AND ((UNIX AND NOT APPLE) OR FUCHSIA))
+@@ -1620,13 +1620,6 @@ if(LLVM_ENABLE_FATLTO AND ((UNIX AND NOT APPLE) OR FUCHSIA))
    endif()
  endif()
  
@@ -26,7 +26,7 @@ index bf4d92ca67f14bcc415538b3163e8861e29e345f..2c7fe255e0de8fa5a6aa4d5a9721dd5e
  # This option makes utils/extract_symbols.py be used to determine the list of
  # symbols to export from LLVM tools. This is necessary when on AIX or when using
  # MSVC if you want to allow plugins. On AIX we don't show this option, and we
-@@ -1629,19 +1622,33 @@ endif()
+@@ -1634,19 +1627,33 @@ endif()
  # linking (due to incompatibility). With MSVC, note that the plugin has to
  # explicitly link against (exactly one) tool so we can't unilaterally turn on
  # LLVM_ENABLE_PLUGINS when it's enabled.

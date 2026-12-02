@@ -1,4 +1,4 @@
-From fca112dbf8d603c880daa09196dcab687ccd0f44 Mon Sep 17 00:00:00 2001
+From 967a747debb481dbb6dbe389605d5c72e4e44058 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 7 Jun 2025 17:55:06 +0900
 Subject: [PATCH 33/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -114,7 +114,7 @@ index f1b559cf2d55ba9e3b7d88e14258f1f85e0ee2fa..c02c8bfae5912e3d2e86bc9aba7d8f72
      // reading directories; test using a special inaccessible directory
      // instead.
 diff --git a/libcxx/test/std/input.output/filesystems/fs.op.funcs/fs.op.is_empty/is_empty.pass.cpp b/libcxx/test/std/input.output/filesystems/fs.op.funcs/fs.op.is_empty/is_empty.pass.cpp
-index f3161f2e020d2971fbf56a957e2ba0ffcd9d521c..2aa4287186a44aa68e6e069e0a1498f782d4e441 100644
+index 9ebd6c37b847d0fc992884a1507406d43389be84..155a6fe50341124e409ae0c0ffe0080c0602b6ee 100644
 --- a/libcxx/test/std/input.output/filesystems/fs.op.funcs/fs.op.is_empty/is_empty.pass.cpp
 +++ b/libcxx/test/std/input.output/filesystems/fs.op.funcs/fs.op.is_empty/is_empty.pass.cpp
 @@ -72,7 +72,7 @@ static void test_is_empty_file()
@@ -227,7 +227,7 @@ index 38e14438f3fd3d711f2608465a78c6ad2d7ca983..23b41c9ef14a657b8ccb4fa73ff35f15
      // reading directories; test using a special inaccessible directory
      // instead.
 diff --git a/libcxx/test/support/filesystem_test_helper.h b/libcxx/test/support/filesystem_test_helper.h
-index 2ad9efb32c60f0bc14195f8ca7d508163a118f36..68e919d08e422f5068b107c58c65ec09d36d9515 100644
+index 0ed80a96ff740eec62f1b231c05ca9b22d56ff72..d0dd91bdd02a04ade4a7221042cf22dfa1917767 100644
 --- a/libcxx/test/support/filesystem_test_helper.h
 +++ b/libcxx/test/support/filesystem_test_helper.h
 @@ -182,7 +182,7 @@ struct scoped_test_env

@@ -1,4 +1,4 @@
-From d2c6d242239035935efd5252a7784093e634b2b8 Mon Sep 17 00:00:00 2001
+From d7397919a00c44b06c0a326f1285514d58ce0c58 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 16 Mar 2026 06:52:39 +0900
 Subject: [PATCH 30/38] make llvm/Debuginfod static

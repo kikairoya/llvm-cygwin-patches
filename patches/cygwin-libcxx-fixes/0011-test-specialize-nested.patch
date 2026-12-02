@@ -1,4 +1,4 @@
-From df5e5f1c30cda7c795de43dbda38ec28e22bb9bf Mon Sep 17 00:00:00 2001
+From 2209eb44d5060a2b60ce39e58aaeac778cca610b Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:34:40 +0900
 Subject: [PATCH 11/35] test specialize nested

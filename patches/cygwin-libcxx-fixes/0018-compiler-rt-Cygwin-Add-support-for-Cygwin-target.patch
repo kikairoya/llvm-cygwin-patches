@@ -1,4 +1,4 @@
-From 03028c69a3dd5d7fb9bdb700444859aeb3d86e94 Mon Sep 17 00:00:00 2001
+From 9cfb61f308c48e411e49d222e80b371ff9f2d319 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 13 Sep 2025 19:32:51 +0900
 Subject: [PATCH 18/35] [compiler-rt][Cygwin] Add support for Cygwin target

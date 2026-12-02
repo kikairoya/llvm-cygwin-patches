@@ -1,4 +1,4 @@
-From 2e0fc4936b8006eb6c828b58038b70d515432b36 Mon Sep 17 00:00:00 2001
+From 732900e12f63dc2e979c37804fb62285dac55728 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 7 Jun 2025 17:45:43 +0900
 Subject: [PATCH 30/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -25,10 +25,10 @@ index 5f2fc57731bfda42d423994e96e9b28164b66ac6..8ceeb5b9cfcfa6957ab046ec6c88fb34
    # Let the library headers know they are currently being used to build the
    # library.
 diff --git a/libcxx/include/__config b/libcxx/include/__config
-index 1a153d998e9693aab419830530c0eb3af3687da4..5ee1ad0f75fef667e87d938f0020b517212cea02 100644
+index 8799321f0704a863088744db1b380601fdb41a9e..c2864d846de55efed2aa95811fa7dc5eb9611a68 100644
 --- a/libcxx/include/__config
 +++ b/libcxx/include/__config
-@@ -270,7 +270,7 @@ typedef __char32_t char32_t;
+@@ -266,7 +266,7 @@ typedef __char32_t char32_t;
  // the latter depends on internal GNU libc details that are not appropriate
  // to depend on here, so any declarations present when __cpp_char8_t is not
  // defined are ignored.

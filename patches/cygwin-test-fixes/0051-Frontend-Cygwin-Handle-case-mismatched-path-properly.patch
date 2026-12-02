@@ -1,4 +1,4 @@
-From 19401a449020feb0ebf525c5e69fad3915355539 Mon Sep 17 00:00:00 2001
+From 51f6892740cb5a09950672b2ecde0393394cd31c Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 2 May 2025 23:16:55 +0900
 Subject: [PATCH 51/65] [Frontend][Cygwin] Handle case-mismatched path properly
@@ -14,10 +14,10 @@ using Win32API.
  2 files changed, 40 insertions(+), 1 deletion(-)
 
 diff --git a/clang/lib/Frontend/DependencyFile.cpp b/clang/lib/Frontend/DependencyFile.cpp
-index 5702d1dabcc8b599d3cf7f683d4585b32b62a9b1..eede8e01c91cabd2bcd6b1e8eb07d763a0a5403e 100644
+index 8c36ddb3250c1852e59aece9389a2141f733850d..6994ad7c60e9c67ac6c5083f2249b21fa4e1034e 100644
 --- a/clang/lib/Frontend/DependencyFile.cpp
 +++ b/clang/lib/Frontend/DependencyFile.cpp
-@@ -200,7 +200,7 @@ void DependencyCollector::maybeAddDependency(StringRef Filename,
+@@ -199,7 +199,7 @@ void DependencyCollector::maybeAddDependency(StringRef Filename,
  
  bool DependencyCollector::addDependency(StringRef Filename) {
    StringRef SearchPath;

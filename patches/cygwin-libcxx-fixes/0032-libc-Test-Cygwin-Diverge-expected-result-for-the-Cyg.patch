@@ -1,4 +1,4 @@
-From eebe4760475986be412dda3fe932ffc67c34761e Mon Sep 17 00:00:00 2001
+From 16a1b550c6c9d22b9ac7e3a6f103a77ce7b63bb5 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 8 Sep 2026 22:07:50 +0900
 Subject: [PATCH 32/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -34,7 +34,7 @@ index 0b1a434ee45b52e9c8829729132fa6bbefd29246..721dbec03095bb6ea5410e26a2d9525a
    // On AIX, structs are never returned in registers.
    // On ARM32, structs larger than 4 bytes cannot be returned in registers.
 diff --git a/libcxx/test/std/depr/depr.c.headers/stdlib_h.aligned_alloc.compile.pass.cpp b/libcxx/test/std/depr/depr.c.headers/stdlib_h.aligned_alloc.compile.pass.cpp
-index aec2c7f98af75aa6b9dc0f0b62d572c08ce060d2..6be1b2c0d52fea57a21e63950f6f7641aa77c415 100644
+index 003c9a1436bdc44279c3523d1a2afdeecb5839d7..a7a1425a6d71cbd3fda21160819a539846ea559e 100644
 --- a/libcxx/test/std/depr/depr.c.headers/stdlib_h.aligned_alloc.compile.pass.cpp
 +++ b/libcxx/test/std/depr/depr.c.headers/stdlib_h.aligned_alloc.compile.pass.cpp
 @@ -16,7 +16,7 @@
@@ -45,7 +45,7 @@ index aec2c7f98af75aa6b9dc0f0b62d572c08ce060d2..6be1b2c0d52fea57a21e63950f6f7641
 +// XFAIL: target={{.+}}-windows-{{.+}} && !cygwin
  
  // ::aligned_alloc is available starting with Android P (API 28)
- // XFAIL: target={{.+}}-android{{(eabi)?(21|22|23|24|25|26|27)}}
+ // XFAIL: target={{.+}}-android{{(eabi)?(23|24|25|26|27)}}
 diff --git a/libcxx/test/std/language.support/support.dynamic/new.delete/new.delete.array/new.size_align.replace.indirect.pass.cpp b/libcxx/test/std/language.support/support.dynamic/new.delete/new.delete.array/new.size_align.replace.indirect.pass.cpp
 index 3d9856e0b1ba42538f70184063a80f5677a1d908..0db17279c8ed9154ff2a92e23ca830f6caefa010 100644
 --- a/libcxx/test/std/language.support/support.dynamic/new.delete/new.delete.array/new.size_align.replace.indirect.pass.cpp
@@ -131,7 +131,7 @@ index a25b67ea554b39a7538363d28bab2049cd619a3c..d84e8f60c94935534227feda9ad7b508
  // nor does the dynamic library shipped with z/OS.
  // XFAIL: target={{.+}}-zos{{.*}}
 diff --git a/libcxx/test/std/language.support/support.runtime/cstdlib.aligned_alloc.compile.pass.cpp b/libcxx/test/std/language.support/support.runtime/cstdlib.aligned_alloc.compile.pass.cpp
-index 67eef7da413b7f9e86479df4680139d86c48f49d..746f21839a27b505bfccddfc5474ee7b2e602e0a 100644
+index e3134f505e69cc3d2465193d164962690823b2fe..3db8e26a962c6d943c8b713dee7d0739375da298 100644
 --- a/libcxx/test/std/language.support/support.runtime/cstdlib.aligned_alloc.compile.pass.cpp
 +++ b/libcxx/test/std/language.support/support.runtime/cstdlib.aligned_alloc.compile.pass.cpp
 @@ -16,7 +16,7 @@
@@ -142,7 +142,7 @@ index 67eef7da413b7f9e86479df4680139d86c48f49d..746f21839a27b505bfccddfc5474ee7b
 +// XFAIL: target={{.+}}-windows-{{.+}} && !cygwin
  
  // ::aligned_alloc is available starting with Android P (API 28)
- // XFAIL: target={{.+}}-android{{(eabi)?(21|22|23|24|25|26|27)}}
+ // XFAIL: target={{.+}}-android{{(eabi)?(23|24|25|26|27)}}
 diff --git a/libcxx/test/std/utilities/memory/default.allocator/allocator.members/allocate.pass.cpp b/libcxx/test/std/utilities/memory/default.allocator/allocator.members/allocate.pass.cpp
 index 244e9800d0a19a6413ea4b546620ab5b46bc79b8..1eeb2c34deab7ada3d4ded43e1cd25b501322335 100644
 --- a/libcxx/test/std/utilities/memory/default.allocator/allocator.members/allocate.pass.cpp

@@ -1,4 +1,4 @@
-From 46d6b34c7fcf06603ef18f697ebcaa450de44ab4 Mon Sep 17 00:00:00 2001
+From 863e5a1813342e26919bffe575d1a23a9ba5b623 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 18 Sep 2026 22:46:51 +0900
 Subject: [PATCH 38/52] [CIR] undef macros come from sys/sysmacro.h
@@ -8,7 +8,7 @@ Subject: [PATCH 38/52] [CIR] undef macros come from sys/sysmacro.h
  1 file changed, 3 insertions(+)
 
 diff --git a/clang/lib/CIR/Dialect/IR/CIRAttrs.cpp b/clang/lib/CIR/Dialect/IR/CIRAttrs.cpp
-index 4563a8ce8eb60720f3f1a10af239cb62954ea093..2d13bc3900e24e095b289a68267a6fdf9b1f0ea4 100644
+index 00fa4ae3fbf627cf32f00201222946765dadbce5..3ae6f8b5d4bde10b7bc03adff3a99db9d00dd6b5 100644
 --- a/clang/lib/CIR/Dialect/IR/CIRAttrs.cpp
 +++ b/clang/lib/CIR/Dialect/IR/CIRAttrs.cpp
 @@ -17,6 +17,9 @@

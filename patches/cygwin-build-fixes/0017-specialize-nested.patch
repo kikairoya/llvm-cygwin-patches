@@ -1,4 +1,4 @@
-From 3c0ab117a7d23df6bb6be0fc627199b0521c2612 Mon Sep 17 00:00:00 2001
+From 4adb3abb86657ce034be063e0790f2ea2af53632 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:34:31 +0900
 Subject: [PATCH 17/38] specialize nested
@@ -23,7 +23,7 @@ index 25c0e88f8870ce900703d443cedfc66594daac45..9aaad955b978e0b854f9bf4e881758f8
        continue;
      }
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 48036481f6cdd14a5c4dc1d2ca1aac5f681e1220..e6c7b19c944e2c4cec161e112a5e096971c8853a 100644
+index 30c444384ef3b7a5a24909a44929a208ac0b08bd..f5ebda479c2942ca932a29173159f0298fb8b31f 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
 @@ -10298,8 +10298,8 @@ static bool ScopeSpecifierHasTemplateId(const CXXScopeSpec &SS) {

@@ -1,4 +1,4 @@
-From 2573d05abe558d98695eef02d9f2681d1d451f0e Mon Sep 17 00:00:00 2001
+From 1b9cc2ec24fa7fd6bdf2f2d9e460b72caf4417ae Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 15 Apr 2026 18:55:30 +0900
 Subject: [PATCH 57/65] [Clang][Test][Cygwin] Diverge expected result on Cygwin
@@ -127,13 +127,13 @@ index d1267c02178889940d0a8d909a71bc6e0b68049c..ab17513e5de22f963b04f56563c76451
  // RUN: bash -c env | grep LD_LIBRARY_PATH | sed -ne 's/^.*=//p' | tr -d '\n' > %t.ld_library_path
  // The PATH variable is heavily used when trying to find a linker.
 diff --git a/clang/test/Driver/hip-version.hip b/clang/test/Driver/hip-version.hip
-index 9d5833142fe9dccbc1cff5d6eae027b0977d396a..0aa2896f079215a5bbba52d4770a103834abf2fb 100644
+index bdcd098eea7a1ee7c6c77a0830b894cbd9cb2630..2dac7aaf63a3c27c33fa77d86465fbede68ca576 100644
 --- a/clang/test/Driver/hip-version.hip
 +++ b/clang/test/Driver/hip-version.hip
 @@ -1,6 +1,7 @@
  // REQUIRES: x86-registered-target
  // REQUIRES: amdgpu-registered-target
- // UNSUPPORTED: target={{.*}}-aix{{.*}}
+ // UNSUPPORTED: target={{.*}}-aix{{.*}}, target={{.*}}-zos{{.*}}
 +// UNSUPPORTED: system-cygwin
  
  // RUN: %clang -v --rocm-path=%S/Inputs/rocm 2>&1 \
@@ -159,7 +159,7 @@ index de7720b34ea533917b1af8aa333d7a57258f0a67..c95d490803b1dfbbf26c496eef9f6376
  
  // RUN: %clang %s -### --target=loongarch32 2>&1 | FileCheck --check-prefix=CC1 %s -DTRIPLE=loongarch32
 diff --git a/clang/test/Driver/mingw-sysroot.cpp b/clang/test/Driver/mingw-sysroot.cpp
-index 372df0509c8d9f76ba38458cff8e5f7fd495f099..96ad4a8cb5f7573f102b7869fb2c1ebe041014e4 100644
+index 01c8a5c6ce70f9ac24bee1c44e835cb206c3a2a1..ef7771d301b448d62087859419d7e65f05315365 100644
 --- a/clang/test/Driver/mingw-sysroot.cpp
 +++ b/clang/test/Driver/mingw-sysroot.cpp
 @@ -1,4 +1,4 @@

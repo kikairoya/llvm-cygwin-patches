@@ -1,4 +1,4 @@
-From 7d4f1ae38e2459fbcd64aee5321c2b3ab37923ae Mon Sep 17 00:00:00 2001
+From 08ccedba7c86d25f10060df9b82dcac10d001e4a Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:29:58 +0900
 Subject: [PATCH 12/52] [Clang] Let an explicit specialization not to prevent
@@ -10,10 +10,10 @@ Subject: [PATCH 12/52] [Clang] Let an explicit specialization not to prevent
  2 files changed, 76 insertions(+), 64 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDeclCXX.cpp b/clang/lib/Sema/SemaDeclCXX.cpp
-index fb57ccb559871615f6dbea5ea6d2f70f21fe4248..f9b540ec20693deb6fc870b7c976857115bb6e30 100644
+index 7e94b6eec20bb9303804fbdead83ea5da892ecde..9338c29f9c9cee329880b58d93f8d7df3a5a85cb 100644
 --- a/clang/lib/Sema/SemaDeclCXX.cpp
 +++ b/clang/lib/Sema/SemaDeclCXX.cpp
-@@ -6712,6 +6712,13 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
+@@ -6730,6 +6730,13 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
  
      VarDecl *VD = dyn_cast<VarDecl>(Member);
      CXXMethodDecl *MD = dyn_cast<CXXMethodDecl>(Member);
@@ -28,10 +28,10 @@ index fb57ccb559871615f6dbea5ea6d2f70f21fe4248..f9b540ec20693deb6fc870b7c9768571
      // Only methods and static fields inherit the attributes.
      if (!VD && !MD)
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index cc932fd59ed563d4a4d2acb8f92f523a9502fad0..30c444384ef3b7a5a24909a44929a208ac0b08bd 100644
+index 3d0609bc63ad0aae87986262433e59acabe59abe..5b5a6029b56805a925562afa0e06f6d0c77b3e43 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
-@@ -10364,7 +10364,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10336,7 +10336,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
                                         ? TSK_ExplicitInstantiationDefinition
                                         : TSK_ExplicitInstantiationDeclaration;
  
@@ -40,7 +40,7 @@ index cc932fd59ed563d4a4d2acb8f92f523a9502fad0..30c444384ef3b7a5a24909a44929a208
    const ParsedAttr *AttachedExportAttr = nullptr;
    const ParsedAttr *AttachedImportAttr = nullptr;
    for (const ParsedAttr &AL : Attr) {
-@@ -10382,14 +10382,14 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10354,14 +10354,14 @@ DeclResult Sema::ActOnExplicitInstantiation(
        Diag(ExternLoc,
             diag::warn_attribute_dllexport_explicit_instantiation_decl);
        Diag(AttachedExportAttr->getLoc(), diag::note_attribute);
@@ -57,7 +57,7 @@ index cc932fd59ed563d4a4d2acb8f92f523a9502fad0..30c444384ef3b7a5a24909a44929a208
      }
    }
  
-@@ -10443,11 +10443,11 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10415,11 +10415,11 @@ DeclResult Sema::ActOnExplicitInstantiation(
               diag::warn_attr_dllexport_explicit_inst_def_mismatch);
          Diag(PrevDecl->getLocation(), diag::note_prev_decl_missing_dllexport);
        }
@@ -71,7 +71,7 @@ index cc932fd59ed563d4a4d2acb8f92f523a9502fad0..30c444384ef3b7a5a24909a44929a208
      }
    }
  
-@@ -10457,7 +10457,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10429,7 +10429,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
      if (const auto *DEA = PrevDecl->getAttr<DLLExportOnDeclAttr>()) {
        Diag(TemplateLoc, diag::warn_dllexport_on_decl_ignored);
        Diag(DEA->getLoc(), diag::note_dllexport_on_decl);
@@ -80,7 +80,7 @@ index cc932fd59ed563d4a4d2acb8f92f523a9502fad0..30c444384ef3b7a5a24909a44929a208
      }
    }
  
-@@ -10572,7 +10572,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10544,7 +10544,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
      InstantiateClassTemplateSpecialization(TemplateNameLoc, Specialization, TSK,
                                             /*Complain=*/true,
                                             CTAI.StrictPackMatch);
@@ -89,7 +89,7 @@ index cc932fd59ed563d4a4d2acb8f92f523a9502fad0..30c444384ef3b7a5a24909a44929a208
    } else if (TSK == TSK_ExplicitInstantiationDefinition) {
      MarkVTableUsed(TemplateNameLoc, Specialization, true);
      Specialization->setPointOfInstantiation(Def->getPointOfInstantiation());
-@@ -10590,76 +10590,81 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10562,76 +10562,81 @@ DeclResult Sema::ActOnExplicitInstantiation(
           DLLImportExplicitInstantiationDef)) {
        // FIXME: Need to notify the ASTMutationListener that we did this.
        Def->setTemplateSpecializationKind(TSK);

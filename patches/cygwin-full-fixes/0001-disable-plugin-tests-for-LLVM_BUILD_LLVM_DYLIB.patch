@@ -1,4 +1,4 @@
-From 5b7d4002e60ce11bd356d78d17e5aeeb0e6a2cfd Mon Sep 17 00:00:00 2001
+From 557bf9a2321b16befde7284f5b30d711f1aefad8 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 9 Nov 2025 20:59:22 +0900
 Subject: [PATCH 01/52] disable plugin tests for LLVM_BUILD_LLVM_DYLIB

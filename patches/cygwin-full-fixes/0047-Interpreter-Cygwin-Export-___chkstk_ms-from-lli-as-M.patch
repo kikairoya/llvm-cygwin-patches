@@ -1,4 +1,4 @@
-From 8cd17ad8c3fdef2b8a0361f8cb3552b228b1993f Mon Sep 17 00:00:00 2001
+From 41e14367a241d221fd38cb2a685da6cfcb2ea374 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 18 May 2025 22:37:15 +0900
 Subject: [PATCH 47/52] [Interpreter][Cygwin] Export ___chkstk_ms from lli as
@@ -9,10 +9,10 @@ Subject: [PATCH 47/52] [Interpreter][Cygwin] Export ___chkstk_ms from lli as
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/llvm/tools/lli/lli.cpp b/llvm/tools/lli/lli.cpp
-index cc57996ed6b6f99c9f4db4932705e4b2e94a6ae9..13c331d20974909f1a8390ba3125f5c9484a2ebb 100644
+index 67f4757ae554dbb457231324ba795a95a713f76f..695576e1d88adefb3c70eaeff1dc2a97ddbb5a87 100644
 --- a/llvm/tools/lli/lli.cpp
 +++ b/llvm/tools/lli/lli.cpp
-@@ -1318,7 +1318,7 @@ static Expected<std::unique_ptr<orc::ExecutorProcessControl>> launchRemote() {
+@@ -1316,7 +1316,7 @@ static Expected<std::unique_ptr<orc::ExecutorProcessControl>> launchRemote() {
  //
  // TODO: Move this into libORC at some point, see
  // https://github.com/llvm/llvm-project/issues/56603.

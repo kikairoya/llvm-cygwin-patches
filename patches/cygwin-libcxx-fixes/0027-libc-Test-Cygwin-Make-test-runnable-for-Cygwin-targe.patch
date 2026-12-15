@@ -1,4 +1,4 @@
-From 142e5a323a3d70bad34ffd54cedfe1bf35778553 Mon Sep 17 00:00:00 2001
+From ef9521f8f06fd40d466f8bea7b1fc89bf47fc56e Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 25 May 2025 14:11:29 +0900
 Subject: [PATCH 27/35] [libc++][Test][Cygwin] Make test runnable for Cygwin
@@ -14,10 +14,10 @@ Subject: [PATCH 27/35] [libc++][Test][Cygwin] Make test runnable for Cygwin
  create mode 100644 libcxx/test/configs/llvm-libc++-cygwin.cfg.in
 
 diff --git a/libcxx/CMakeLists.txt b/libcxx/CMakeLists.txt
-index 7db0dbfac86b7dd870702e7e7ff2b8d992384ba7..5f2fc57731bfda42d423994e96e9b28164b66ac6 100644
+index 31584a8d44a57f94f8e39fcecb131968e955acce..878b129ba4bfebda7c65d0dacad56938bb71f5ad 100644
 --- a/libcxx/CMakeLists.txt
 +++ b/libcxx/CMakeLists.txt
-@@ -152,6 +152,8 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+@@ -154,6 +154,8 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
    set(LIBCXX_DEFAULT_TEST_CONFIG "llvm-libc++-shared-gcc.cfg.in")
  elseif(MINGW)
    set(LIBCXX_DEFAULT_TEST_CONFIG "llvm-libc++-mingw.cfg.in")
@@ -26,7 +26,7 @@ index 7db0dbfac86b7dd870702e7e7ff2b8d992384ba7..5f2fc57731bfda42d423994e96e9b281
  elseif(WIN32) # clang-cl
    if (LIBCXX_ENABLE_SHARED)
      set(LIBCXX_DEFAULT_TEST_CONFIG "llvm-libc++-shared-clangcl.cfg.in")
-@@ -834,7 +836,7 @@ if (DEFINED WIN32 AND LIBCXX_ENABLE_STATIC AND NOT LIBCXX_ENABLE_SHARED)
+@@ -836,7 +838,7 @@ if (DEFINED WIN32 AND LIBCXX_ENABLE_STATIC AND NOT LIBCXX_ENABLE_SHARED)
    config_define(ON _LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS)
  endif()
  

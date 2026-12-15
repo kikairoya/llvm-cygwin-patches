@@ -1,4 +1,4 @@
-From 9042555f115134a7c3bd3d52cc8750edf456fa5b Mon Sep 17 00:00:00 2001
+From 3dd49deaffc6f00656f9ac892ebdf0bb8101026a Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 18 Jul 2026 15:29:18 +0900
 Subject: [PATCH 24/52] [LLVM] Disable plugin support by default on Windows
@@ -8,10 +8,10 @@ Subject: [PATCH 24/52] [LLVM] Disable plugin support by default on Windows
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/llvm/CMakeLists.txt b/llvm/CMakeLists.txt
-index 4badffd73a796509cb569f2f0a56607dbb11dd47..a98f5ebdcf73a5daa25cc41857a3346dcf6703b8 100644
+index 030aa7e8d9ba9a0e7fedfda6995b8b10e341ddd1..e59ad04055bd953ddec3654353b3edc3daa215ae 100644
 --- a/llvm/CMakeLists.txt
 +++ b/llvm/CMakeLists.txt
-@@ -1108,7 +1108,7 @@ message(STATUS "LLVM default target triple: ${LLVM_DEFAULT_TARGET_TRIPLE}")
+@@ -1109,7 +1109,7 @@ message(STATUS "LLVM default target triple: ${LLVM_DEFAULT_TARGET_TRIPLE}")
  set(LLVM_TARGET_TRIPLE "${LLVM_DEFAULT_TARGET_TRIPLE}")
  
  if(WIN32 OR CYGWIN)

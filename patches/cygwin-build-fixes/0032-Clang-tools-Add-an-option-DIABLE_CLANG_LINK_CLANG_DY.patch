@@ -1,4 +1,4 @@
-From 6acb36b1890d535773bd62914b57540785c49bbf Mon Sep 17 00:00:00 2001
+From 3db7357eb6575b00fb6231c3974f24251d04ba15 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 20 Dec 2025 21:20:11 +0900
 Subject: [PATCH 32/38] [Clang-tools] Add an option
@@ -12,10 +12,10 @@ Subject: [PATCH 32/38] [Clang-tools] Add an option
  4 files changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/clang/cmake/modules/AddClang.cmake b/clang/cmake/modules/AddClang.cmake
-index 361d17e3a8e2fd9cb41c68b9613598dda04a46e6..947b0fc42cf34af6fb40445152ef70d7e77d39a0 100644
+index 62ec02d864a432c53b88b02d799d8b3297d9d27a..087a4ac1e9650d676e7bb8f36e7c478013feb802 100644
 --- a/clang/cmake/modules/AddClang.cmake
 +++ b/clang/cmake/modules/AddClang.cmake
-@@ -217,8 +217,9 @@ macro(add_clang_symlink name dest)
+@@ -226,8 +226,9 @@ macro(add_clang_symlink name dest)
  endmacro()
  
  function(clang_target_link_libraries target type)
@@ -26,7 +26,7 @@ index 361d17e3a8e2fd9cb41c68b9613598dda04a46e6..947b0fc42cf34af6fb40445152ef70d7
    endif()
  
    get_property(LLVM_DRIVER_TOOLS GLOBAL PROPERTY LLVM_DRIVER_TOOLS)
-@@ -226,9 +227,10 @@ function(clang_target_link_libraries target type)
+@@ -235,9 +236,10 @@ function(clang_target_link_libraries target type)
      set(target llvm-driver)
    endif()
  

@@ -1,4 +1,4 @@
-From 4984e5ef2ab5ff7b555b9f8ad4a7ebb6bb538ca1 Mon Sep 17 00:00:00 2001
+From 5876c9751f8e7fb2a7d2c279b743d78af1585690 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 17 Sep 2025 18:23:48 +0900
 Subject: [PATCH 36/38] [cmake][Clang][Cygwin] Set output name explicitly when
@@ -9,10 +9,10 @@ Subject: [PATCH 36/38] [cmake][Clang][Cygwin] Set output name explicitly when
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/clang/tools/driver/CMakeLists.txt b/clang/tools/driver/CMakeLists.txt
-index 17dbb3ce8a27b69384445f749d83fba6802492f7..ac27b2700ee45f5cab833bb4ba7718a841e5370a 100644
+index 5755f8ffbc02c4778249da230d0950861b9ec9e4..721ab8076261fc5879897ee8bdd0c1b19aa62ca8 100644
 --- a/clang/tools/driver/CMakeLists.txt
 +++ b/clang/tools/driver/CMakeLists.txt
-@@ -67,8 +67,15 @@ clang_target_link_libraries(clang
+@@ -70,8 +70,15 @@ clang_target_link_libraries(clang
    clangSerialization
    )
  

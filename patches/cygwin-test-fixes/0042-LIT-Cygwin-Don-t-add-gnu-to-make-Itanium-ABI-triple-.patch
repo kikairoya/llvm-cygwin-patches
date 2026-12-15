@@ -1,4 +1,4 @@
-From ed63bc1e92616d98323ef9b2a1109fb68ac26140 Mon Sep 17 00:00:00 2001
+From 02387a47ff353ce9cac9c114b039d48e3e64a6c8 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 10 Jun 2025 21:42:25 +0900
 Subject: [PATCH 42/65] [LIT][Cygwin] Don't add `-gnu` to make Itanium ABI
@@ -10,10 +10,10 @@ It is already Itanium ABI one.
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/llvm/utils/lit/lit/llvm/config.py b/llvm/utils/lit/lit/llvm/config.py
-index 43ec9529b1422e712e64b51778a5ee8fce410df8..53ed3d616001a86ee930a6e53ddc7fcb22e32705 100644
+index 8ec39837e7a1289f5f2df46173f60c2a93e3e5e2..5db200e6b22d3b30e8559e3f322553c9d24584ca 100644
 --- a/llvm/utils/lit/lit/llvm/config.py
 +++ b/llvm/utils/lit/lit/llvm/config.py
-@@ -423,8 +423,8 @@ class LLVMConfig:
+@@ -425,8 +425,8 @@ class LLVMConfig:
              self.lit_config.fatal(
                  "Could not turn '%s' into Itanium ABI triple" % triple
              )

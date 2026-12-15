@@ -1,4 +1,4 @@
-From 759eb8adb8e0b225fe13a63e32cbc3d7691e8b68 Mon Sep 17 00:00:00 2001
+From 64c961d3aff2d84bff63e92561350e411d4b06e6 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 25 May 2025 14:11:29 +0900
 Subject: [PATCH 28/35] [libc++abi][Test][Cygwin] Make test runnable for Cygwin
@@ -11,10 +11,10 @@ Subject: [PATCH 28/35] [libc++abi][Test][Cygwin] Make test runnable for Cygwin
  create mode 100644 libcxxabi/test/configs/llvm-libc++abi-cygwin.cfg.in
 
 diff --git a/libcxxabi/CMakeLists.txt b/libcxxabi/CMakeLists.txt
-index df762a562370d39cd957b1c09cff0ae621dc09bf..a1ee9cf9fda8cbff41bd026fcb5f902a309c5a4c 100644
+index 2cbd40dd034bb3de502d8494029e988fd8a37b5c..a180f0001677c129de37a015fc69ebf2aec9e41b 100644
 --- a/libcxxabi/CMakeLists.txt
 +++ b/libcxxabi/CMakeLists.txt
-@@ -169,6 +169,8 @@ option(LIBCXXABI_HERMETIC_STATIC_LIBRARY
+@@ -171,6 +171,8 @@ option(LIBCXXABI_HERMETIC_STATIC_LIBRARY
  
  if(MINGW)
    set(LIBCXXABI_DEFAULT_TEST_CONFIG "llvm-libc++abi-mingw.cfg.in")

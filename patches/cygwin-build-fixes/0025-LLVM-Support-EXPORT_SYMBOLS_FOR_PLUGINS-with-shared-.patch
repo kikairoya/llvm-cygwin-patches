@@ -1,4 +1,4 @@
-From 15243cff5e8d1bfba9e901a1497417304a303450 Mon Sep 17 00:00:00 2001
+From e9df5cf2f32c868d346e1e4408c2e7f711b9a68e Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 17 Dec 2025 19:02:44 +0900
 Subject: [PATCH 25/38] [LLVM] Support EXPORT_SYMBOLS_FOR_PLUGINS with shared
@@ -16,10 +16,10 @@ Resolve the incompatibilities of EXPORT_SYMBOLS_FOR_PLUGINS with
  1 file changed, 65 insertions(+), 49 deletions(-)
 
 diff --git a/llvm/cmake/modules/AddLLVM.cmake b/llvm/cmake/modules/AddLLVM.cmake
-index a697f20a534977e5520a72e182c44accef853ea5..033ec3f22c6ad4ede9389c197fdec923bba9f589 100644
+index 43cf45302ac716b9985b20df90eec4728889cc1c..fa8a5aa031458c6fc6ba016d579cedc687c27842 100644
 --- a/llvm/cmake/modules/AddLLVM.cmake
 +++ b/llvm/cmake/modules/AddLLVM.cmake
-@@ -1584,52 +1584,44 @@ function(process_llvm_pass_plugins)
+@@ -1799,52 +1799,44 @@ function(process_llvm_pass_plugins)
    endif()
  endfunction()
  
@@ -108,7 +108,7 @@ index a697f20a534977e5520a72e182c44accef853ea5..033ec3f22c6ad4ede9389c197fdec923
        set(mangling microsoft)
      else()
        set(mangling itanium)
-@@ -1648,11 +1640,35 @@ function(export_executable_symbols target)
+@@ -1863,11 +1855,35 @@ function(export_executable_symbols target)
                           ${static_libs} ${llvm_nm_target} ${llvm_readobj_target}
                         VERBATIM
                         COMMENT "Generating export list for ${target}")

@@ -1,4 +1,4 @@
-From 1fc5fc1abb9e6659493a8ec25fe4360e10fc425b Mon Sep 17 00:00:00 2001
+From 8679d8d1537993586abd55d7f250b6f78aa9f863 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Thu, 9 Apr 2026 19:37:48 +0900
 Subject: [PATCH 26/52] [LLVM] Enable `PLUGIN_TOOL` for MinGW/Cygwin without
@@ -9,10 +9,10 @@ Subject: [PATCH 26/52] [LLVM] Enable `PLUGIN_TOOL` for MinGW/Cygwin without
  1 file changed, 41 insertions(+), 4 deletions(-)
 
 diff --git a/llvm/cmake/modules/AddLLVM.cmake b/llvm/cmake/modules/AddLLVM.cmake
-index 033ec3f22c6ad4ede9389c197fdec923bba9f589..7b01677b32fd9d375a18a8fc08ba06572a05cc9a 100644
+index fa8a5aa031458c6fc6ba016d579cedc687c27842..8fa886c93cbab4cdc52047d2a273293c2b997546 100644
 --- a/llvm/cmake/modules/AddLLVM.cmake
 +++ b/llvm/cmake/modules/AddLLVM.cmake
-@@ -708,6 +708,17 @@ function(llvm_add_library name)
+@@ -860,6 +860,17 @@ function(llvm_add_library name)
      if(NOT LLVM_ENABLE_PIC)
        set(ARG_DISABLE_PCH_REUSE TRUE)
      endif()
@@ -30,7 +30,7 @@ index 033ec3f22c6ad4ede9389c197fdec923bba9f589..7b01677b32fd9d375a18a8fc08ba0657
    else()
      if(ARG_PLUGIN_TOOL)
        message(WARNING "PLUGIN_TOOL without MODULE doesn't make sense.")
-@@ -965,7 +976,7 @@ function(llvm_add_library name)
+@@ -1137,7 +1148,7 @@ function(llvm_add_library name)
      set(libtype PRIVATE)
    endif()
  
@@ -39,7 +39,7 @@ index 033ec3f22c6ad4ede9389c197fdec923bba9f589..7b01677b32fd9d375a18a8fc08ba0657
      # On DLL platforms symbols are imported from the tool by linking against it.
      set(llvm_libs ${ARG_PLUGIN_TOOL})
    elseif (NOT ARG_COMPONENT_LIB)
-@@ -1651,6 +1662,21 @@ function(do_export_executable_symbols_for_plugins target exported_symbol_file)
+@@ -1866,6 +1877,21 @@ function(do_export_executable_symbols_for_plugins target exported_symbol_file)
    set_target_properties(${target} PROPERTIES INTERFACE_LINK_LIBRARIES "${other_libs}")
  endfunction()
  
@@ -61,7 +61,7 @@ index 033ec3f22c6ad4ede9389c197fdec923bba9f589..7b01677b32fd9d375a18a8fc08ba0657
  function(export_executable_symbols target)
    if (LLVM_EXPORTED_SYMBOL_FILE)
      # The symbol file should contain the symbols we want the executable to
-@@ -1669,10 +1695,21 @@ function(export_executable_symbols target)
+@@ -1884,10 +1910,21 @@ function(export_executable_symbols target)
          CALL do_export_executable_symbols_for_plugins [[${target}]] [[${exported_symbol_file}]]
        )
      ")

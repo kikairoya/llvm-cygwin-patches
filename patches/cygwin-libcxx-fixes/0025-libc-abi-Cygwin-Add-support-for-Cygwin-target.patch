@@ -1,4 +1,4 @@
-From 6d5b36cbfc36cdac8d903fb9a19e32497cb3fb65 Mon Sep 17 00:00:00 2001
+From 6cd647e23923228c7bba367ed7020bbf821b6f46 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 31 May 2025 23:08:20 +0900
 Subject: [PATCH 25/35] [libc++abi][Cygwin] Add support for Cygwin target
@@ -13,10 +13,10 @@ Subject: [PATCH 25/35] [libc++abi][Cygwin] Add support for Cygwin target
  6 files changed, 37 insertions(+), 21 deletions(-)
 
 diff --git a/libcxxabi/CMakeLists.txt b/libcxxabi/CMakeLists.txt
-index 5fed474e0b6c6f4ea109f84b2a592150ed187474..df762a562370d39cd957b1c09cff0ae621dc09bf 100644
+index abf50c15c397986bd1f1cc0a5a448f21cf128add..2cbd40dd034bb3de502d8494029e988fd8a37b5c 100644
 --- a/libcxxabi/CMakeLists.txt
 +++ b/libcxxabi/CMakeLists.txt
-@@ -161,7 +161,7 @@ if (NOT LIBCXXABI_ENABLE_SHARED AND NOT LIBCXXABI_ENABLE_STATIC)
+@@ -163,7 +163,7 @@ if (NOT LIBCXXABI_ENABLE_SHARED AND NOT LIBCXXABI_ENABLE_STATIC)
  endif()
  
  set(LIBCXXABI_HERMETIC_STATIC_LIBRARY_DEFAULT OFF)
@@ -25,7 +25,7 @@ index 5fed474e0b6c6f4ea109f84b2a592150ed187474..df762a562370d39cd957b1c09cff0ae6
    set(LIBCXXABI_HERMETIC_STATIC_LIBRARY_DEFAULT ON)
  endif()
  option(LIBCXXABI_HERMETIC_STATIC_LIBRARY
-@@ -391,7 +391,7 @@ if (LLVM_ENABLE_MODULES)
+@@ -393,7 +393,7 @@ if (LLVM_ENABLE_MODULES)
  endif()
  
  set(LIBCXXABI_HAS_UNDEFINED_SYMBOLS OFF)
@@ -116,7 +116,7 @@ index 5d0513c4ccd6633ef8e5cc48aa04b3a847448276..0abc71b5d01a7e9e650eea22d293e5d7
  #else
  class type_info; // forward declaration
 diff --git a/libcxxabi/src/CMakeLists.txt b/libcxxabi/src/CMakeLists.txt
-index 8f779d913e0a961a2b7aa593a3f02f125c59e3d0..4912c45338975717b9e66656b45307eb9ff7efb8 100644
+index 8bba7c524ab15dd3a90c362491e156d34c6b901a..3327225823698488f03641dd68072bdf5acd36d6 100644
 --- a/libcxxabi/src/CMakeLists.txt
 +++ b/libcxxabi/src/CMakeLists.txt
 @@ -86,6 +86,10 @@ if (MINGW)

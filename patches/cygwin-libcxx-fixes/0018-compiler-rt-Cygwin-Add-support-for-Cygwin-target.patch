@@ -1,4 +1,4 @@
-From 9cfb61f308c48e411e49d222e80b371ff9f2d319 Mon Sep 17 00:00:00 2001
+From e87df30c7d7d5d00ed2c06716d2150459b9c1f2b Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 13 Sep 2025 19:32:51 +0900
 Subject: [PATCH 18/35] [compiler-rt][Cygwin] Add support for Cygwin target
@@ -46,7 +46,7 @@ index 1095279ac1ccd41410fc299f42ef27f3f620064d..d4162db67c83c6e5c001859ec0b63b29
  else()
    set(COMPILER_RT_HAS_PROFILE FALSE)
 diff --git a/compiler-rt/lib/builtins/CMakeLists.txt b/compiler-rt/lib/builtins/CMakeLists.txt
-index bf96a992032144cc103e1fb2018babfb70d1a7d8..223be3e930ca57bc41b09040648b9740a6072741 100644
+index deac88186dab33417c652f1d53a99679463344a6..4065563f9e64c0e1ccee08f8f45a1182d1287fd4 100644
 --- a/compiler-rt/lib/builtins/CMakeLists.txt
 +++ b/compiler-rt/lib/builtins/CMakeLists.txt
 @@ -45,6 +45,11 @@ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)

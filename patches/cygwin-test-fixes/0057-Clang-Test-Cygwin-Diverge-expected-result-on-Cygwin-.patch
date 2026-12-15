@@ -1,4 +1,4 @@
-From 1b9cc2ec24fa7fd6bdf2f2d9e460b72caf4417ae Mon Sep 17 00:00:00 2001
+From f83aad443213c00939042b22081d3488ab3bcab5 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 15 Apr 2026 18:55:30 +0900
 Subject: [PATCH 57/65] [Clang][Test][Cygwin] Diverge expected result on Cygwin
@@ -139,7 +139,7 @@ index bdcd098eea7a1ee7c6c77a0830b894cbd9cb2630..2dac7aaf63a3c27c33fa77d86465fbed
  // RUN: %clang -v --rocm-path=%S/Inputs/rocm 2>&1 \
  // RUN:   | FileCheck -check-prefixes=FOUND %s
 diff --git a/clang/test/Driver/linux-ld.c b/clang/test/Driver/linux-ld.c
-index 100d4f47621b7a6755c56aa13f82bfb38a826012..a2e46e0423bf747445f384e962c57b2e34a9566c 100644
+index 04a11c4bbf4bcee5f7cff7f8328b3a99a7537696..071686f6bf5cab8730aff6eb345e53ed7e36bbe5 100644
 --- a/clang/test/Driver/linux-ld.c
 +++ b/clang/test/Driver/linux-ld.c
 @@ -1,4 +1,4 @@

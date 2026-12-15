@@ -1,4 +1,4 @@
-From 16a1b550c6c9d22b9ac7e3a6f103a77ce7b63bb5 Mon Sep 17 00:00:00 2001
+From 2468aca90a84beb30cb49902b0f57ee6fb49400d Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 8 Sep 2026 22:07:50 +0900
 Subject: [PATCH 32/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -185,7 +185,7 @@ index 79b9294b7418a7ab44b758b5053e9913fcf42a76..b21c54d04ab05326c110cf70b953b5bd
    {
      const int Align = 65536;
 diff --git a/libcxx/test/support/test_macros.h b/libcxx/test/support/test_macros.h
-index 19b9543ef66782b107dfde7db09986e4b98dbddb..e356f0639ee18078d5d3be307d420853d22b3041 100644
+index 74cfcd1787b53fc12003e97d3cb4add753c00c2f..ebe62018a3708fccaac3c34fde70b5383a7bb3cf 100644
 --- a/libcxx/test/support/test_macros.h
 +++ b/libcxx/test/support/test_macros.h
 @@ -377,7 +377,7 @@ inline Tp const& DoNotOptimize(Tp const& value) {

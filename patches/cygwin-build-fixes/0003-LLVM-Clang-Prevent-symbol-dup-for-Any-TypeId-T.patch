@@ -1,4 +1,4 @@
-From d5b4a7ebbe9576415b35f31448e4ceb07d525db8 Mon Sep 17 00:00:00 2001
+From edffe249376b4e959d2883e0e663075104a7b713 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 19:59:32 +0900
 Subject: [PATCH 03/38] [LLVM][Clang] Prevent symbol dup for Any::TypeId<T>
@@ -80,7 +80,7 @@ index 7e698400e35cbc44afe7b3c8e460a2509cad3879..110ed621557c6e5de1f1e0c8f4fc8440
  
  namespace clang {
 diff --git a/llvm/include/llvm/CodeGen/MachineFunction.h b/llvm/include/llvm/CodeGen/MachineFunction.h
-index 9358eec4a141db3fb8ca29b2ac39a6e473f42da9..3ec46c53e709323b7199c7368d8db43d308ae052 100644
+index 627c3ff75537fcfdae5dbc2d061b9b7cb3631698..9129ac7e4b8023d7f9477eda003fb6f68df08815 100644
 --- a/llvm/include/llvm/CodeGen/MachineFunction.h
 +++ b/llvm/include/llvm/CodeGen/MachineFunction.h
 @@ -17,6 +17,7 @@
@@ -91,7 +91,7 @@ index 9358eec4a141db3fb8ca29b2ac39a6e473f42da9..3ec46c53e709323b7199c7368d8db43d
  #include "llvm/ADT/ArrayRef.h"
  #include "llvm/ADT/DenseMap.h"
  #include "llvm/ADT/GraphTraits.h"
-@@ -1519,6 +1520,8 @@ public:
+@@ -1382,6 +1383,8 @@ public:
    }
  };
  

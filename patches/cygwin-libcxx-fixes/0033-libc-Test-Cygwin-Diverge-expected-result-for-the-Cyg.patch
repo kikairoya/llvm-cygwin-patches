@@ -1,4 +1,4 @@
-From 967a747debb481dbb6dbe389605d5c72e4e44058 Mon Sep 17 00:00:00 2001
+From 616dd1f4c8a311489a9b2d7708b2058fbaec3552 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 7 Jun 2025 17:55:06 +0900
 Subject: [PATCH 33/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -240,7 +240,7 @@ index 0ed80a96ff740eec62f1b231c05ca9b22d56ff72..d0dd91bdd02a04ade4a7221042cf22df
          // the permissions on a directory that contains a bad symlink. This triggers
          // the assert, despite being able to delete everything with the following
 diff --git a/libcxx/test/support/test_macros.h b/libcxx/test/support/test_macros.h
-index e356f0639ee18078d5d3be307d420853d22b3041..a30f378265077f59c8b875438af30cc0a85f55b0 100644
+index ebe62018a3708fccaac3c34fde70b5383a7bb3cf..e5b6bcd865cf373199b341d36135c4df3995f210 100644
 --- a/libcxx/test/support/test_macros.h
 +++ b/libcxx/test/support/test_macros.h
 @@ -414,7 +414,7 @@ inline Tp const& DoNotOptimize(Tp const& value) {

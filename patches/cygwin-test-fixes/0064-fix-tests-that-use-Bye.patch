@@ -1,4 +1,4 @@
-From 0ec1a5b87975c9422d3ee8f7be1babe7e2e57151 Mon Sep 17 00:00:00 2001
+From 37619a693ca134c1dbb7ddf21493d062e47f4f50 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 27 Dec 2025 09:44:20 +0900
 Subject: [PATCH 64/65] fix tests that use Bye
@@ -80,10 +80,10 @@ index 3941d5f7d49f24cfa3618fcbe6684bc3b61a7d21..31a8e24f768dde81610e54701e69008a
      SimplifyCFG.cpp
      DEPENDS
 diff --git a/llvm/test/CMakeLists.txt b/llvm/test/CMakeLists.txt
-index e283ac318565b4caecd99d75921e1328261d87c1..cfb38b8accfc31000ff717dd17e92cd1bca4c1a6 100644
+index 0b080f66ebbabbf148f1ce2904795fce09bd4d5a..5eb03f43a33b2d158e2d4e82da262c2269692d6a 100644
 --- a/llvm/test/CMakeLists.txt
 +++ b/llvm/test/CMakeLists.txt
-@@ -220,7 +220,7 @@ if(LLVM_INCLUDE_EXAMPLES)
+@@ -227,7 +227,7 @@ if(LLVM_INCLUDE_EXAMPLES)
        LLJITWithRemoteDebugging
        )
    endif()

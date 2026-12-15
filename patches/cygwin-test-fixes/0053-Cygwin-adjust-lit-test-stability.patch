@@ -1,4 +1,4 @@
-From beeab2c90a04716ba757f2cc6b84d9c73f5869dd Mon Sep 17 00:00:00 2001
+From 981e386936768deeb43d77309136e6ff036c8ffd Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Thu, 23 Jul 2026 19:54:57 +0900
 Subject: [PATCH 53/65] [Cygwin] adjust lit test stability
@@ -10,7 +10,7 @@ Subject: [PATCH 53/65] [Cygwin] adjust lit test stability
  3 files changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/llvm/utils/lit/lit/TestRunner.py b/llvm/utils/lit/lit/TestRunner.py
-index 0ed458cb01307e89006d053a136dec80243e237c..46c8e0f9043e58b518aec3f32e76ac778c00444b 100644
+index cc30e6ad9c616e962ae5673230b21f73427bc777..42261958af1a98d3d524cc138ce323aa90489d53 100644
 --- a/llvm/utils/lit/lit/TestRunner.py
 +++ b/llvm/utils/lit/lit/TestRunner.py
 @@ -876,11 +876,17 @@ def _executeShCmd(cmd, shenv, results, timeoutHelper):

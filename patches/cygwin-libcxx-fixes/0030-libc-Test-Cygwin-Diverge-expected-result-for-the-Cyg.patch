@@ -1,4 +1,4 @@
-From 732900e12f63dc2e979c37804fb62285dac55728 Mon Sep 17 00:00:00 2001
+From 04bf359108e6b3b761d50fb8c368e0b41b9b224f Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 7 Jun 2025 17:45:43 +0900
 Subject: [PATCH 30/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -10,10 +10,10 @@ Subject: [PATCH 30/35] [libc++][Test][Cygwin] Diverge expected result for the
  2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/libcxx/CMakeLists.txt b/libcxx/CMakeLists.txt
-index 5f2fc57731bfda42d423994e96e9b28164b66ac6..8ceeb5b9cfcfa6957ab046ec6c88fb3419c0b524 100644
+index 878b129ba4bfebda7c65d0dacad56938bb71f5ad..7fc287b87dfe07b7e4e5637a829e17730bdf128b 100644
 --- a/libcxx/CMakeLists.txt
 +++ b/libcxx/CMakeLists.txt
-@@ -578,7 +578,9 @@ function(cxx_add_basic_build_flags target)
+@@ -580,7 +580,9 @@ function(cxx_add_basic_build_flags target)
  
    # Build with -fsized-deallocation, which is default in recent versions of Clang.
    # TODO(LLVM 21): This can be dropped once we only support Clang >= 19.
@@ -25,10 +25,10 @@ index 5f2fc57731bfda42d423994e96e9b28164b66ac6..8ceeb5b9cfcfa6957ab046ec6c88fb34
    # Let the library headers know they are currently being used to build the
    # library.
 diff --git a/libcxx/include/__config b/libcxx/include/__config
-index 8799321f0704a863088744db1b380601fdb41a9e..c2864d846de55efed2aa95811fa7dc5eb9611a68 100644
+index 5606b67dfd089315a889c55c21498f9b404c2873..3c4adb147bb434b2c584372f2e5d82696af96418 100644
 --- a/libcxx/include/__config
 +++ b/libcxx/include/__config
-@@ -266,7 +266,7 @@ typedef __char32_t char32_t;
+@@ -276,7 +276,7 @@ typedef __char32_t char32_t;
  // the latter depends on internal GNU libc details that are not appropriate
  // to depend on here, so any declarations present when __cpp_char8_t is not
  // defined are ignored.

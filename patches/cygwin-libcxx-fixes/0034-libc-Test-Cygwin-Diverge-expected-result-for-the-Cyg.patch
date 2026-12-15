@@ -1,4 +1,4 @@
-From bf48910076857d21c6e5d822a7b770e5e8497492 Mon Sep 17 00:00:00 2001
+From 27e85e4c2c075100344cf58d0833b592905d2727 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 29 Jun 2026 00:53:37 +0900
 Subject: [PATCH 34/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -951,7 +951,7 @@ index 29a75833e3e249205b26325066b290cbdbee4f3f..39aa8d57724a7d8bfd52144a25081f27
  // REQUIRES: locale.ja_JP.UTF-8
  
 diff --git a/libcxx/test/std/time/time.syn/formatter.year.pass.cpp b/libcxx/test/std/time/time.syn/formatter.year.pass.cpp
-index e1a7d788f9db11c46668a377dac96c396caec8af..b0ebe0c503ccb3fe217f5e956725838d66623751 100644
+index d4a62bcfe2d1aa92069729aca04c1ab720d43b19..d74b7d995e8f2a00670b33928a22c7801fd0bcbd 100644
 --- a/libcxx/test/std/time/time.syn/formatter.year.pass.cpp
 +++ b/libcxx/test/std/time/time.syn/formatter.year.pass.cpp
 @@ -13,6 +13,9 @@

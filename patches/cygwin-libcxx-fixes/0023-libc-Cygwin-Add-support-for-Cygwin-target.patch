@@ -1,4 +1,4 @@
-From 7a8c13a91c799dfe35644b44c47dd7d8d650c7a2 Mon Sep 17 00:00:00 2001
+From 77f760d91e4c73e9b31e2f42deb925a1a3150e50 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 13 Oct 2026 20:15:01 +0900
 Subject: [PATCH 23/35] [libc++][Cygwin] Add support for Cygwin target
@@ -14,10 +14,10 @@ Subject: [PATCH 23/35] [libc++][Cygwin] Add support for Cygwin target
  7 files changed, 48 insertions(+), 7 deletions(-)
 
 diff --git a/libcxx/CMakeLists.txt b/libcxx/CMakeLists.txt
-index 2c0eaf9583f3c5f1a27c7613e9115012058a24a5..7db0dbfac86b7dd870702e7e7ff2b8d992384ba7 100644
+index 713d36a32e2c61e96b3060650da5cba02d725fc0..31584a8d44a57f94f8e39fcecb131968e955acce 100644
 --- a/libcxx/CMakeLists.txt
 +++ b/libcxx/CMakeLists.txt
-@@ -280,7 +280,7 @@ if (LIBCXX_STATICALLY_LINK_ABI_IN_SHARED_LIBRARY
+@@ -282,7 +282,7 @@ if (LIBCXX_STATICALLY_LINK_ABI_IN_SHARED_LIBRARY
      OR NOT LIBCXX_ENABLE_SHARED
      OR LIBCXX_CXX_ABI STREQUAL "none")
    set(ENABLE_LINKER_SCRIPT_DEFAULT_VALUE OFF)
@@ -26,7 +26,7 @@ index 2c0eaf9583f3c5f1a27c7613e9115012058a24a5..7db0dbfac86b7dd870702e7e7ff2b8d9
    set(ENABLE_LINKER_SCRIPT_DEFAULT_VALUE ON)
  else()
    set(ENABLE_LINKER_SCRIPT_DEFAULT_VALUE OFF)
-@@ -320,7 +320,7 @@ option(LIBCXX_ENABLE_PEDANTIC "Compile with pedantic enabled." OFF)
+@@ -322,7 +322,7 @@ option(LIBCXX_ENABLE_PEDANTIC "Compile with pedantic enabled." OFF)
  option(LIBCXX_ENABLE_WERROR "Fail and stop if a warning is triggered." OFF)
  
  set(LIBCXX_HERMETIC_STATIC_LIBRARY_DEFAULT OFF)
@@ -35,7 +35,7 @@ index 2c0eaf9583f3c5f1a27c7613e9115012058a24a5..7db0dbfac86b7dd870702e7e7ff2b8d9
    set(LIBCXX_HERMETIC_STATIC_LIBRARY_DEFAULT ON)
  endif()
  option(LIBCXX_HERMETIC_STATIC_LIBRARY
-@@ -548,6 +548,10 @@ function(cxx_add_basic_build_flags target)
+@@ -550,6 +550,10 @@ function(cxx_add_basic_build_flags target)
      target_compile_options(${target} PRIVATE -std=c++26)
    endif()
  
@@ -46,7 +46,7 @@ index 2c0eaf9583f3c5f1a27c7613e9115012058a24a5..7db0dbfac86b7dd870702e7e7ff2b8d9
    # When building the dylib, don't warn for unavailable aligned allocation
    # functions based on the deployment target -- they are always available
    # because they are provided by the dylib itself with the exception of z/OS.
-@@ -683,6 +687,22 @@ function(cxx_link_system_libraries target)
+@@ -685,6 +689,22 @@ function(cxx_link_system_libraries target)
    if (MINGW)
      target_link_libraries(${target} PRIVATE "${MINGW_LIBRARIES}")
    endif()
@@ -69,7 +69,7 @@ index 2c0eaf9583f3c5f1a27c7613e9115012058a24a5..7db0dbfac86b7dd870702e7e7ff2b8d9
  
    if (MSVC)
      # Required for standards-complaint wide character formatting functions
-@@ -758,6 +778,8 @@ elseif (RUNTIMES_USE_LIBC STREQUAL "newlib")
+@@ -760,6 +780,8 @@ elseif (RUNTIMES_USE_LIBC STREQUAL "newlib")
    config_define(1 _LIBCPP_LIBC_NEWLIB)
  elseif (RUNTIMES_USE_LIBC STREQUAL "llvm-libc")
    config_define(1 _LIBCPP_LIBC_LLVM_LIBC)
@@ -101,10 +101,10 @@ index f198dc986a62f7da2a5e300342c42124dae2a5fd..d6cc6b0d9f98c942ccc75f401335a84b
  
  if (CXX_SUPPORTS_NOSTDLIBXX_FLAG OR C_SUPPORTS_NODEFAULTLIBS_FLAG)
 diff --git a/libcxx/include/__config b/libcxx/include/__config
-index 5aaf1ed855a5fb835c1b1bd6e4a2d9aa6c0e1995..8799321f0704a863088744db1b380601fdb41a9e 100644
+index 46cbe30580f2d9bf3e6c0ca33f692c90b137c7a8..5606b67dfd089315a889c55c21498f9b404c2873 100644
 --- a/libcxx/include/__config
 +++ b/libcxx/include/__config
-@@ -43,6 +43,10 @@
+@@ -47,6 +47,10 @@
  #      define _LIBCPP_MSVCRT // Using Microsoft's C Runtime library
  #    endif
  #    define _LIBCPP_HAS_OPEN_WITH_WCHAR 1
@@ -115,7 +115,7 @@ index 5aaf1ed855a5fb835c1b1bd6e4a2d9aa6c0e1995..8799321f0704a863088744db1b380601
  #  else
  #    define _LIBCPP_HAS_OPEN_WITH_WCHAR 0
  #  endif // defined(_WIN32)
-@@ -190,6 +194,7 @@ typedef __char32_t char32_t;
+@@ -200,6 +204,7 @@ typedef __char32_t char32_t;
          defined(__APPLE__) ||                                                                                          \
          defined(__MVS__) ||                                                                                            \
          defined(_AIX) ||                                                                                               \
@@ -124,7 +124,7 @@ index 5aaf1ed855a5fb835c1b1bd6e4a2d9aa6c0e1995..8799321f0704a863088744db1b380601
  // clang-format on
  #      undef _LIBCPP_HAS_THREAD_API_PTHREAD
 diff --git a/libcxx/include/__configuration/attributes.h b/libcxx/include/__configuration/attributes.h
-index d36282cceebff5956852294e9627d23c3a00c729..942ebef725382328ccfb8a48f4b19b957214b6a5 100644
+index 7a8669fe0f4ad68787c192abd215c9d0224a977a..192e0d9570738dc22c8e2a5fde0bbd5478778c35 100644
 --- a/libcxx/include/__configuration/attributes.h
 +++ b/libcxx/include/__configuration/attributes.h
 @@ -55,13 +55,14 @@

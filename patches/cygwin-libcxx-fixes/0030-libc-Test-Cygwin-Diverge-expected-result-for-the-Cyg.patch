@@ -1,4 +1,4 @@
-From 04bf359108e6b3b761d50fb8c368e0b41b9b224f Mon Sep 17 00:00:00 2001
+From 873570fbfc8d4d49fec9efd54d9eba378c837085 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 7 Jun 2025 17:45:43 +0900
 Subject: [PATCH 30/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -25,15 +25,15 @@ index 878b129ba4bfebda7c65d0dacad56938bb71f5ad..7fc287b87dfe07b7e4e5637a829e1773
    # Let the library headers know they are currently being used to build the
    # library.
 diff --git a/libcxx/include/__config b/libcxx/include/__config
-index 5606b67dfd089315a889c55c21498f9b404c2873..3c4adb147bb434b2c584372f2e5d82696af96418 100644
+index 4cdb368ec40739402b535baf77460736be4b373d..7b0d874acb38c1f044f59ef484849dbabf4dae9a 100644
 --- a/libcxx/include/__config
 +++ b/libcxx/include/__config
-@@ -276,7 +276,7 @@ typedef __char32_t char32_t;
- // the latter depends on internal GNU libc details that are not appropriate
- // to depend on here, so any declarations present when __cpp_char8_t is not
+@@ -278,7 +278,7 @@ typedef __char32_t char32_t;
  // defined are ignored.
--#  if _LIBCPP_GLIBC_PREREQ(2, 36) && defined(__cpp_char8_t)
-+#  if (_LIBCPP_GLIBC_PREREQ(2, 36) || defined(__CYGWIN__)) && defined(__cpp_char8_t)
+ #  ifdef _LIBCPP_COMPILER_CLANG_BASED
+ #    define _LIBCPP_HAS_C8RTOMB_MBRTOC8 1
+-#  elif _LIBCPP_GLIBC_PREREQ(2, 36) && defined(__cpp_char8_t)
++#  elif (_LIBCPP_GLIBC_PREREQ(2, 36) || defined(__CYGWIN__)) && defined(__cpp_char8_t)
  #    define _LIBCPP_HAS_C8RTOMB_MBRTOC8 1
  #  else
  #    define _LIBCPP_HAS_C8RTOMB_MBRTOC8 0

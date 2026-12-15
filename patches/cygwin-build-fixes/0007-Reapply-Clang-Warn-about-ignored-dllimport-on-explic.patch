@@ -1,7 +1,7 @@
-From 99728aba7bfeadf7d09e51a758f8b8c05f376f43 Mon Sep 17 00:00:00 2001
+From 1194218ed84e451ec695e8a662fba4fd79c5612d Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 22 Sep 2026 05:28:05 +0900
-Subject: [PATCH 08/65] Reapply "[Clang] Warn about ignored dllimport on
+Subject: [PATCH 07/38] Reapply "[Clang] Warn about ignored dllimport on
  explicit instantiations" (#224971)
 
 This reverts commit 16ff0ec65655a16f9a01c20d059d1e6ddb27f6b9.

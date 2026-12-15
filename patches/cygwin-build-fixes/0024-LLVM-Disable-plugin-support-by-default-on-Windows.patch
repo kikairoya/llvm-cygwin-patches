@@ -1,4 +1,4 @@
-From 3dd49deaffc6f00656f9ac892ebdf0bb8101026a Mon Sep 17 00:00:00 2001
+From 469d864f78c165e050f22c30c03865f69e699cc5 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 18 Jul 2026 15:29:18 +0900
 Subject: [PATCH 24/38] [LLVM] Disable plugin support by default on Windows

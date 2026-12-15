@@ -1,7 +1,7 @@
-From 2c1fe5d0f50525f378d679b378d94c22a11c01e0 Mon Sep 17 00:00:00 2001
+From 86ea046506f0264c4e27b0a281211fa3201d3103 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 3 Apr 2026 19:24:01 +0900
-Subject: [PATCH 07/38] adopt LLVM_DECLARE_REGISTRY
+Subject: [PATCH 08/52] adopt LLVM_DECLARE_REGISTRY
 
 ---
  clang-tools-extra/clang-doc/Generators.cpp           |  2 +-
@@ -222,10 +222,10 @@ index 5eea9c2fd89a32923db9ea3f6d95df4aca2ddd67..697a4c25c82f2a2c1c2e31b3ce81e561
  
  #endif // LLVM_CLANG_FRONTEND_FRONTENDPLUGINREGISTRY_H
 diff --git a/clang/include/clang/Lex/Preprocessor.h b/clang/include/clang/Lex/Preprocessor.h
-index b4ea92f2b0bca56e16d0fbd2cea8e73feb419b69..3b915086b58c6b5a85f0af694eeb3c2d6bae6545 100644
+index 6feee3ab19233e494b8ebb97c2470d41687005fd..6a5bf1faba18159a904f462a3674a3d719e204bf 100644
 --- a/clang/include/clang/Lex/Preprocessor.h
 +++ b/clang/include/clang/Lex/Preprocessor.h
-@@ -3274,8 +3274,6 @@ using PragmaHandlerRegistry = llvm::Registry<PragmaHandler>;
+@@ -3271,8 +3271,6 @@ using PragmaHandlerRegistry = llvm::Registry<PragmaHandler>;
  
  } // namespace clang
  
@@ -279,7 +279,7 @@ index dd4b86e176c56d2b6c142d74fb2862cd1e7d41e4..619485d893572c83c53e12368e6804d1
  static std::list<std::unique_ptr<ParsedAttrInfo>> instantiateEntries() {
    std::list<std::unique_ptr<ParsedAttrInfo>> Instances;
 diff --git a/clang/lib/Frontend/FrontendAction.cpp b/clang/lib/Frontend/FrontendAction.cpp
-index 1e9bbdeec5e187a365eb41a528103eafb353d1e5..0ef075f35e4285f119c6425fbd282134377e58a9 100644
+index e6871dcb8e4463cc1989cf363c9b4bd05f13c9e1..91b4ed820018e6744282cd8ef7e3754d65a96496 100644
 --- a/clang/lib/Frontend/FrontendAction.cpp
 +++ b/clang/lib/Frontend/FrontendAction.cpp
 @@ -53,7 +53,7 @@
@@ -292,7 +292,7 @@ index 1e9bbdeec5e187a365eb41a528103eafb353d1e5..0ef075f35e4285f119c6425fbd282134
  namespace {
  
 diff --git a/clang/lib/Lex/Preprocessor.cpp b/clang/lib/Lex/Preprocessor.cpp
-index dc58eeff044749c256146ec7780f588c5a1a9192..847b8b8fd04b49ccd2589c9526a57640acfd1cde 100644
+index 2c43e8edbb0b51323a459d280a9493f52dee46b3..d74e161086089c880421a6d6cffe1a9232ce39ad 100644
 --- a/clang/lib/Lex/Preprocessor.cpp
 +++ b/clang/lib/Lex/Preprocessor.cpp
 @@ -79,7 +79,7 @@ using namespace clang;

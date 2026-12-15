@@ -1,4 +1,4 @@
-From 08ccedba7c86d25f10060df9b82dcac10d001e4a Mon Sep 17 00:00:00 2001
+From 7aabe7e830667dddb92ded110a46117115c3f0bb Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:29:58 +0900
 Subject: [PATCH 12/38] [Clang] Let an explicit specialization not to prevent

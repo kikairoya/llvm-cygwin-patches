@@ -1,4 +1,4 @@
-From 603953e8b827e58dadc661ced91fe95f5894dbad Mon Sep 17 00:00:00 2001
+From 6dd7b9fdaee7ecf58120da87a53987d64e013cfc Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 17 Sep 2025 18:23:48 +0900
 Subject: [PATCH 36/65] [cmake][Clang][Cygwin] Set output name explicitly when

@@ -1,4 +1,4 @@
-From 10ba7254c13d2008f65ba19fd92698900c0a4f13 Mon Sep 17 00:00:00 2001
+From 649c50d059008ad080d09bb8712de53bc51176b9 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 24 May 2025 16:22:47 +0900
 Subject: [PATCH 48/52] [Interpreter][Cygwin] Search symbol from cygwin1.dll

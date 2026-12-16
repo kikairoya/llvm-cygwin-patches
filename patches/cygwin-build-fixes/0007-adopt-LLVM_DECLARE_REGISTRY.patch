@@ -1,7 +1,7 @@
-From 86ea046506f0264c4e27b0a281211fa3201d3103 Mon Sep 17 00:00:00 2001
+From 28c8c150a8797c436143851347283ff970ae599b Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 3 Apr 2026 19:24:01 +0900
-Subject: [PATCH 08/65] adopt LLVM_DECLARE_REGISTRY
+Subject: [PATCH 07/38] adopt LLVM_DECLARE_REGISTRY
 
 ---
  clang-tools-extra/clang-doc/Generators.cpp           |  2 +-
@@ -292,7 +292,7 @@ index e6871dcb8e4463cc1989cf363c9b4bd05f13c9e1..91b4ed820018e6744282cd8ef7e3754d
  namespace {
  
 diff --git a/clang/lib/Lex/Preprocessor.cpp b/clang/lib/Lex/Preprocessor.cpp
-index 2c43e8edbb0b51323a459d280a9493f52dee46b3..d74e161086089c880421a6d6cffe1a9232ce39ad 100644
+index 8bb207cdf680e537718b64bb28969e9abd09ee50..c36e7851562ddb61e5c1ac98840d93d2053577a0 100644
 --- a/clang/lib/Lex/Preprocessor.cpp
 +++ b/clang/lib/Lex/Preprocessor.cpp
 @@ -79,7 +79,7 @@ using namespace clang;

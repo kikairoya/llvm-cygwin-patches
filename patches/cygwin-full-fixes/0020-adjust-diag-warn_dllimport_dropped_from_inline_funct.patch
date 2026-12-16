@@ -1,4 +1,4 @@
-From da234a43f95114ff41adfd927d2666738d62d1ca Mon Sep 17 00:00:00 2001
+From 4223439433b1a40758ef9b57af49881651966b51 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 30 Mar 2026 18:56:01 +0900
 Subject: [PATCH 20/52] adjust
@@ -9,7 +9,7 @@ Subject: [PATCH 20/52] adjust
  1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDecl.cpp b/clang/lib/Sema/SemaDecl.cpp
-index dd2c55449b502f1651027ef501dad96b362553f1..3df44a4421f5f02ba156ce37b17fb1c55c347ce0 100644
+index ace97354058aca44788fc5bfcbe61288d1db2866..0f03bf6756200d3589c5db881ad537c3bd1233f7 100644
 --- a/clang/lib/Sema/SemaDecl.cpp
 +++ b/clang/lib/Sema/SemaDecl.cpp
 @@ -7484,14 +7484,16 @@ static void checkDLLAttributeRedeclaration(Sema &S, NamedDecl *OldDecl,

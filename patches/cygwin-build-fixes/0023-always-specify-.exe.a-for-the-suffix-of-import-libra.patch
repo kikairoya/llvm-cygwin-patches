@@ -1,4 +1,4 @@
-From 06eac7f95af940f298a5b796cb148da579cce1d0 Mon Sep 17 00:00:00 2001
+From bb85b0571cc289128475a8872a66da721607d7b4 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 9 Nov 2025 21:00:27 +0900
 Subject: [PATCH 23/38] always specify `.exe.a` for the suffix of import

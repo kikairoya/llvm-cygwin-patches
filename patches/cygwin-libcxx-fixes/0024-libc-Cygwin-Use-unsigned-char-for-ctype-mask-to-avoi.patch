@@ -1,4 +1,4 @@
-From ea2c771f61b2c443ec0855e3529045728f33eb4d Mon Sep 17 00:00:00 2001
+From 5c8d8effb75072561f59ca8447b2c49deaa41009 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 8 Jun 2025 22:30:56 +0900
 Subject: [PATCH 24/35] [libc++][Cygwin] Use unsigned char for ctype mask to

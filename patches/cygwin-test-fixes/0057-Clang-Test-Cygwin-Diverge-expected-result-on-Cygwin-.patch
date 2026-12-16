@@ -1,27 +1,107 @@
-From 0b96d3a5a2956a59611327c549ff923b24cc334d Mon Sep 17 00:00:00 2001
+From d3c2c718240620c00101b3317a8be5a45da41804 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 15 Apr 2026 18:55:30 +0900
 Subject: [PATCH 57/65] [Clang][Test][Cygwin] Diverge expected result on Cygwin
  host
 
 ---
- clang/test/Driver/DTLTO/dtlto.c              | 10 ++++++----
- clang/test/Driver/DTLTO/ps5-dtlto.c          | 13 ++++++++-----
- clang/test/Driver/HLSL/metal-converter.hlsl  |  4 ++++
- clang/test/Driver/dxc_dxv_path.hlsl          |  4 ++++
- clang/test/Driver/env.c                      |  4 ++--
- clang/test/Driver/hip-version.hip            |  1 +
- clang/test/Driver/linux-ld.c                 |  2 +-
- clang/test/Driver/loongarch-toolchain.c      |  2 +-
- clang/test/Driver/mingw-sysroot.cpp          |  2 +-
- clang/test/Driver/riscv32-toolchain.c        |  2 +-
- clang/test/Driver/riscv64-toolchain.c        |  2 +-
- clang/test/Driver/serenity.cpp               |  2 +-
- clang/test/Modules/inferred-framework-case.m |  2 +-
- clang/test/VFS/output-file-permissions.c     |  2 +-
- clang/test/lit.cfg.py                        |  7 +++++--
- 15 files changed, 38 insertions(+), 21 deletions(-)
+ clang/test/CodeGen/asan-constructor.c               |  1 +
+ clang/test/CodeGen/asan-frame-pointer.cpp           |  1 +
+ clang/test/CodeGen/asan-globals.cpp                 |  1 +
+ .../test/CodeGen/sanitize-address-field-padding.cpp |  1 +
+ clang/test/CodeGen/sanitize-init-order.cpp          |  1 +
+ .../CodeGen/sanitizer-special-case-list-globals.c   |  1 +
+ clang/test/CodeGenObjC/no-sanitize.m                |  1 +
+ clang/test/CodeGenObjCXX/address-safety-attr.mm     |  1 +
+ clang/test/Driver/DTLTO/dtlto.c                     | 10 ++++++----
+ clang/test/Driver/DTLTO/ps5-dtlto.c                 | 13 ++++++++-----
+ clang/test/Driver/HLSL/metal-converter.hlsl         |  4 ++++
+ clang/test/Driver/dxc_dxv_path.hlsl                 |  4 ++++
+ clang/test/Driver/env.c                             |  4 ++--
+ clang/test/Driver/hip-version.hip                   |  1 +
+ clang/test/Driver/linux-ld.c                        |  2 +-
+ clang/test/Driver/loongarch-toolchain.c             |  2 +-
+ clang/test/Driver/mingw-sysroot.cpp                 |  2 +-
+ clang/test/Driver/riscv32-toolchain.c               |  2 +-
+ clang/test/Driver/riscv64-toolchain.c               |  2 +-
+ clang/test/Driver/serenity.cpp                      |  2 +-
+ clang/test/Modules/inferred-framework-case.m        |  2 +-
+ clang/test/VFS/output-file-permissions.c            |  2 +-
+ clang/test/lit.cfg.py                               | 10 ++++++++--
+ 23 files changed, 49 insertions(+), 21 deletions(-)
 
+diff --git a/clang/test/CodeGen/asan-constructor.c b/clang/test/CodeGen/asan-constructor.c
+index 762bf0778565d67040ea10247464216e0f6a09ef..f582c07d42a3e748530cb46ff7e56e564de5362a 100644
+--- a/clang/test/CodeGen/asan-constructor.c
++++ b/clang/test/CodeGen/asan-constructor.c
+@@ -1,3 +1,4 @@
++// XFAIL: target-lacks-sanitizer
+ // RUN: %clang_cc1 -fsanitize=address -emit-llvm -o - %s | FileCheck %s
+ // RUN: %clang_cc1 -triple wasm32-unknown-emscripten -fsanitize=address -emit-llvm -o - %s | FileCheck %s --check-prefix=EMSCRIPTEN
+ 
+diff --git a/clang/test/CodeGen/asan-frame-pointer.cpp b/clang/test/CodeGen/asan-frame-pointer.cpp
+index ecc1a18c11daa3cc0c01aee39abaa0541d775192..78ed8c8becfcf1235a278ee76279de74359c9c30 100644
+--- a/clang/test/CodeGen/asan-frame-pointer.cpp
++++ b/clang/test/CodeGen/asan-frame-pointer.cpp
+@@ -1,3 +1,4 @@
++// XFAIL: target-lacks-sanitizer
+ /// -mframe-pointer=none sets the module flag "frame-pointer" (merge behavior: max).
+ /// asan synthesized ctor/dtor get the "frame-pointer" function attribute if not zero (default).
+ // RUN: %clang_cc1 -emit-llvm -fsanitize=address -mframe-pointer=none %s -o - | FileCheck %s --check-prefix=NONE
+diff --git a/clang/test/CodeGen/asan-globals.cpp b/clang/test/CodeGen/asan-globals.cpp
+index be52ea99de9692d3023c43d017f4ad4ec09bebe3..1c7d9da0e852b61bb7ee0c74f0755eb47eb3d23d 100644
+--- a/clang/test/CodeGen/asan-globals.cpp
++++ b/clang/test/CodeGen/asan-globals.cpp
+@@ -1,3 +1,4 @@
++// XFAIL: target-lacks-sanitizer
+ // RUN: echo "int extra_global;" > %t.extra-source.cpp
+ // RUN: echo "global:*ignorelisted_global*" > %t.ignorelist
+ // RUN: %clang_cc1 -include %t.extra-source.cpp -fsanitize=address -fsanitize-ignorelist=%t.ignorelist -emit-llvm -o - %s | FileCheck %s --check-prefixes=CHECK,GLOBS,ASAN
+diff --git a/clang/test/CodeGen/sanitize-address-field-padding.cpp b/clang/test/CodeGen/sanitize-address-field-padding.cpp
+index c5e308b56b133fbc58ce61540f032f511c58f79f..0db713f4fab64f64865cd00502ff6a6ea1399811 100644
+--- a/clang/test/CodeGen/sanitize-address-field-padding.cpp
++++ b/clang/test/CodeGen/sanitize-address-field-padding.cpp
+@@ -1,3 +1,4 @@
++// XFAIL: target-lacks-sanitizer
+ // Test -fsanitize-address-field-padding
+ // RUN: echo 'type:SomeNamespace::IgnorelistedByName=field-padding' > %t.type.ignorelist
+ // RUN: echo 'src:*sanitize-address-field-padding.cpp=field-padding' > %t.file.ignorelist
+diff --git a/clang/test/CodeGen/sanitize-init-order.cpp b/clang/test/CodeGen/sanitize-init-order.cpp
+index 698f5bd1b7cca0f9cea29c399843aa5e600fe6df..7c4abb6c762ecbcb5f1013d2fc0909b0d1017ed0 100644
+--- a/clang/test/CodeGen/sanitize-init-order.cpp
++++ b/clang/test/CodeGen/sanitize-init-order.cpp
+@@ -1,3 +1,4 @@
++// XFAIL: target-lacks-sanitizer
+ // RUN: %clang_cc1 -fsanitize=address -emit-llvm -o - %s | FileCheck %s
+ 
+ // Test ignorelist functionality.
+diff --git a/clang/test/CodeGen/sanitizer-special-case-list-globals.c b/clang/test/CodeGen/sanitizer-special-case-list-globals.c
+index f2680f2ca5f57f4aeb544d8aaf6ea03747b5c536..7a9c6aae53a82ec18b2a86c4f8e24b959e549066 100644
+--- a/clang/test/CodeGen/sanitizer-special-case-list-globals.c
++++ b/clang/test/CodeGen/sanitizer-special-case-list-globals.c
+@@ -1,3 +1,4 @@
++// XFAIL: target-lacks-sanitizer
+ /// Verify that ignorelist sections correctly select sanitizers to apply
+ /// ignorelist entries to.
+ 
+diff --git a/clang/test/CodeGenObjC/no-sanitize.m b/clang/test/CodeGenObjC/no-sanitize.m
+index b5c6a5ad745f3ee6dd1446741cf8782bfcb058bc..1befd1ba63e2bbf1a3f24dd800cba93eca68ff91 100644
+--- a/clang/test/CodeGenObjC/no-sanitize.m
++++ b/clang/test/CodeGenObjC/no-sanitize.m
+@@ -1,3 +1,4 @@
++// XFAIL: target-lacks-sanitizer
+ // RUN: %clang_cc1 %s -emit-llvm -fsanitize=address -fblocks -o - | FileCheck %s
+ 
+ @interface I0 @end
+diff --git a/clang/test/CodeGenObjCXX/address-safety-attr.mm b/clang/test/CodeGenObjCXX/address-safety-attr.mm
+index 8a7462d98dcfb1c3bc8a8e7c8cc3ae3a6095a509..869abe20acda67ceee0dc1f045d7ca10e8a6bd2e 100644
+--- a/clang/test/CodeGenObjCXX/address-safety-attr.mm
++++ b/clang/test/CodeGenObjCXX/address-safety-attr.mm
+@@ -1,3 +1,4 @@
++// XFAIL: target-lacks-sanitizer
+ // RUN: %clang_cc1 -emit-llvm -o - %s | FileCheck %s --implicit-check-not=sanitize_address
+ // RUN: %clang_cc1 -emit-llvm -o - %s -fsanitize=address | FileCheck %s --check-prefixes=CHECK,ASAN
+ 
 diff --git a/clang/test/Driver/DTLTO/dtlto.c b/clang/test/Driver/DTLTO/dtlto.c
 index 5fbf7889e790b86d02addc7c564c69b0c70d2aa9..2520e1770ec7cf77007f0ab1005d2dafca552253 100644
 --- a/clang/test/Driver/DTLTO/dtlto.c
@@ -222,10 +302,10 @@ index 17bfd7ad25e6301665b7eb49a66bd9a86d4227f2..9faa5977255e41ce0d3943cab88d0afc
  // Reset test
  // rm -f %t-ref.o %t-readonly.o
 diff --git a/clang/test/lit.cfg.py b/clang/test/lit.cfg.py
-index 9359e902cc86967bfb0a659131b10351ee2610c4..1367fd667940a5eb6c53599782696cb237bd8a43 100644
+index ca69934e25048f340cf9144751aa0de1455369b4..382e17fd98e3dbf68e6ff072f1a4822be4b7d795 100644
 --- a/clang/test/lit.cfg.py
 +++ b/clang/test/lit.cfg.py
-@@ -354,7 +354,10 @@ if config.clang_default_cxx_stdlib != "":
+@@ -357,7 +357,10 @@ if config.clang_default_cxx_stdlib != "":
          "default-cxx-stdlib={}".format(config.clang_default_cxx_stdlib)
      )
  
@@ -237,7 +317,7 @@ index 9359e902cc86967bfb0a659131b10351ee2610c4..1367fd667940a5eb6c53599782696cb2
  
  # ANSI escape sequences in non-dumb terminal
  if platform.system() not in ["Windows"]:
-@@ -412,7 +415,7 @@ if re.match(r"^arm64(e)?-apple-(macos|darwin)", config.target_triple):
+@@ -415,7 +418,7 @@ if re.match(r"^arm64(e)?-apple-(macos|darwin)", config.target_triple):
  
  # [PR18856] Depends to remove opened file. On win32, a file could be removed
  # only if all handles were closed.
@@ -246,6 +326,16 @@ index 9359e902cc86967bfb0a659131b10351ee2610c4..1367fd667940a5eb6c53599782696cb2
      config.available_features.add("can-remove-opened-file")
  
  # Features
+@@ -484,6 +487,9 @@ if config.clang_enable_cir:
+ if config.use_xcselect:
+     config.available_features.add("xcselect")
+ 
++if re.match(r".*-cyg", config.target_triple):
++    config.available_features.add("target-lacks-sanitizer")
++
+ # Tests that rely on chmod to restrict file permissions (e.g. write-permission
+ # checks) are unreliable when run as root, since root bypasses file permissions.
+ def user_is_root():
 -- 
 2.56.0
 

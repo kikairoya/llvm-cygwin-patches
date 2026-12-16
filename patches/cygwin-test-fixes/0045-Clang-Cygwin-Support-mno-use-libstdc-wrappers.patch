@@ -1,4 +1,4 @@
-From a15d4e2b6095498c38773a4e03162ebbb65732a5 Mon Sep 17 00:00:00 2001
+From 890c362d87e63f79c5f064772fff88f52d2f3fe3 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 6 Sep 2026 13:15:09 +0900
 Subject: [PATCH 45/65] [Clang][Cygwin] Support -mno-use-libstdc-wrappers
@@ -14,10 +14,10 @@ This patch implements it to align with GCC.
  3 files changed, 29 insertions(+), 18 deletions(-)
 
 diff --git a/clang/include/clang/Options/Options.td b/clang/include/clang/Options/Options.td
-index 3e5f0dd605f4af487775e210a72dc08853e390f4..2617d69a8bb51224b02d39548368814973eb2be8 100644
+index 7bc8d999e5c2de000cf26fc900239e485839bf53..9a0b8c7b83d53c4024f9373e93e5d57942f5349f 100644
 --- a/clang/include/clang/Options/Options.td
 +++ b/clang/include/clang/Options/Options.td
-@@ -5749,6 +5749,8 @@ def mconsole : Joined<["-"], "mconsole">, Group<m_Group>;
+@@ -5754,6 +5754,8 @@ def mconsole : Joined<["-"], "mconsole">, Group<m_Group>;
  def mwindows : Joined<["-"], "mwindows">, Group<m_Group>;
  def mdll : Joined<["-"], "mdll">, Group<m_Group>;
  def municode : Joined<["-"], "municode">, Group<m_Group>;
@@ -79,10 +79,10 @@ index 4b64557eff495b7aa8fc53ae3649ba9ea4545fc7..7af7c806d4476bcf521334c9c5d2ad2c
  
    if (Args.hasArg(options::OPT_mdll))
 diff --git a/clang/test/Driver/cygwin.cpp b/clang/test/Driver/cygwin.cpp
-index 66fa9fbcfc1e0ad5557326587b44307b527062f8..7c00ac0e1219b2d4c7b973b2bcb0e79c120b8728 100644
+index 81e5db7b02c6792a8b0b0cbd95cde31da4d49926..1751c370e5d03b573b235f95f33e0607f0463944 100644
 --- a/clang/test/Driver/cygwin.cpp
 +++ b/clang/test/Driver/cygwin.cpp
-@@ -167,6 +167,10 @@
+@@ -169,6 +169,10 @@
  // CHECK-64-WRAP-SAME: "--wrap=_ZdlPvRKSt9nothrow_t"
  // CHECK-64-WRAP-SAME: "--wrap=_ZdaPvRKSt9nothrow_t"
  

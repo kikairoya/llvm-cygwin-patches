@@ -1,7 +1,7 @@
-From 1194218ed84e451ec695e8a662fba4fd79c5612d Mon Sep 17 00:00:00 2001
+From 628cbb9de114eedf76fbd8d36c077ee83656eac0 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 22 Sep 2026 05:28:05 +0900
-Subject: [PATCH 07/52] Reapply "[Clang] Warn about ignored dllimport on
+Subject: [PATCH 08/38] Reapply "[Clang] Warn about ignored dllimport on
  explicit instantiations" (#224971)
 
 This reverts commit 16ff0ec65655a16f9a01c20d059d1e6ddb27f6b9.
@@ -13,10 +13,10 @@ This reverts commit 16ff0ec65655a16f9a01c20d059d1e6ddb27f6b9.
  4 files changed, 175 insertions(+), 36 deletions(-)
 
 diff --git a/clang/include/clang/Basic/DiagnosticSemaKinds.td b/clang/include/clang/Basic/DiagnosticSemaKinds.td
-index 2bbf321b93a1384d754b9521e22f76a6ba100693..d247d59327d92cce0d2783506f602a7a0a32dced 100644
+index f3d0a26be6e1a3b36efecd0602fd0947c8a8bd41..501503b162a35c56d407cf7dd713e6ffd74cdd53 100644
 --- a/clang/include/clang/Basic/DiagnosticSemaKinds.td
 +++ b/clang/include/clang/Basic/DiagnosticSemaKinds.td
-@@ -3917,6 +3917,9 @@ def warn_dllimport_dropped_from_inline_function : Warning<
+@@ -3920,6 +3920,9 @@ def warn_dllimport_dropped_from_inline_function : Warning<
  def warn_nothrow_attribute_ignored : Warning<"'nothrow' attribute conflicts with"
    " exception specification; attribute ignored">,
    InGroup<IgnoredAttributes>;
@@ -26,7 +26,7 @@ index 2bbf321b93a1384d754b9521e22f76a6ba100693..d247d59327d92cce0d2783506f602a7a
  def warn_dllattr_ignored_exclusion_takes_precedence : Warning<
    "%0 attribute ignored; %1 takes precedence">,
    InGroup<IgnoredAttributes>;
-@@ -4040,6 +4043,9 @@ def err_attribute_dllimport_static_field_definition : Error<
+@@ -4043,6 +4046,9 @@ def err_attribute_dllimport_static_field_definition : Error<
  def warn_attribute_dllimport_static_field_definition : Warning<
    "definition of dllimport static field">,
    InGroup<DiagGroup<"dllimport-static-field-def">>;

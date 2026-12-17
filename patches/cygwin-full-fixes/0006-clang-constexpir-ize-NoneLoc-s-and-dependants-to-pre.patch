@@ -1,4 +1,4 @@
-From f72a0764d3bee52542f6d01f4ccc5f60e1cdcfd9 Mon Sep 17 00:00:00 2001
+From 4dde084250bd545a6b81bd22849545aa29441be9 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 17 Dec 2025 18:58:50 +0900
 Subject: [PATCH 06/52] [clang] constexpir-ize `NoneLoc`s and dependants to

@@ -1,4 +1,4 @@
-From 3f4ac2059d9a6100f50446a9cfb296a172eb4d18 Mon Sep 17 00:00:00 2001
+From 46775566df4e937bdc46a2188d1e92a0cc3d12ee Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 27 Dec 2025 09:44:20 +0900
 Subject: [PATCH 64/65] fix tests that use Bye
@@ -40,7 +40,7 @@ index 311f7cb83adb846a3f048345014af4dcc13f4d15..a097ba5efdd3a69a4ce5ce1dccbf0396
  // XFAIL: target={{.*}}-aix{{.*}}
  // CHECK-INACTIVE-NOT: Bye
 diff --git a/clang/test/lit.cfg.py b/clang/test/lit.cfg.py
-index 382e17fd98e3dbf68e6ff072f1a4822be4b7d795..d4450790941001b6162f91ab2a8468f87b2af258 100644
+index 58df91efdf49143d4ae223b6393368eeeade82f2..a1bf2a2effde7bf39c8493ce231fd677e6af1024 100644
 --- a/clang/test/lit.cfg.py
 +++ b/clang/test/lit.cfg.py
 @@ -343,6 +343,9 @@ if "aarch64" in config.host_arch:

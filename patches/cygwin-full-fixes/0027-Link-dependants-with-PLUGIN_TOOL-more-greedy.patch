@@ -1,4 +1,4 @@
-From 459c594fcee314978925c7205fe1cbdcdc6d5eb0 Mon Sep 17 00:00:00 2001
+From 8bb80519a0deab2ae658183dfca4ef5387919dae Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 31 Jul 2026 22:57:24 +0900
 Subject: [PATCH 27/52] Link dependants with PLUGIN_TOOL more greedy

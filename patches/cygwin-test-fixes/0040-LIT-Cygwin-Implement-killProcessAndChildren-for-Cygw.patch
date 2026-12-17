@@ -1,7 +1,7 @@
-From 0ba524fb7a53e24fcfba4eeeef39b239170e63cd Mon Sep 17 00:00:00 2001
+From e7d9fe90d4b499ffcdc1ce765ae6ec28fc280ec0 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 7 Sep 2025 14:11:39 +0900
-Subject: [PATCH 39/65] [LIT][Cygwin] Implement killProcessAndChildren for
+Subject: [PATCH 40/65] [LIT][Cygwin] Implement killProcessAndChildren for
  Cygwin using /proc/<pid>
 
 ---

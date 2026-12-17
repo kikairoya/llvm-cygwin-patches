@@ -1,4 +1,4 @@
-From f670fe1495aa7299987fba0a086849bc0b1a1128 Mon Sep 17 00:00:00 2001
+From 1026f17c2fc8c98fe52efe84958bb58aa1366af7 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 14 Jun 2025 08:15:58 +0900
 Subject: [PATCH 44/52] [LLVM-Tools][Cygwin] Enable LTO component

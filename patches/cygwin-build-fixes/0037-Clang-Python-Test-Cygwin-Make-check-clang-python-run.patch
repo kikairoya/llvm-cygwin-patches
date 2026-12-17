@@ -1,4 +1,4 @@
-From 06c9b71d35d409dc7946dfcd468c1a615a538046 Mon Sep 17 00:00:00 2001
+From 461b204aacfabe4a0ab6c9755d1e7254ef1bc286 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 9 Jul 2025 21:23:51 +0900
 Subject: [PATCH 37/38] [Clang-Python][Test][Cygwin] Make check-clang-python

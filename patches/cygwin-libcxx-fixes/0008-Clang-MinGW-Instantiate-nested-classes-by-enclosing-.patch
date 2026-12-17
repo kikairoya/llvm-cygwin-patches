@@ -1,4 +1,4 @@
-From 19e14c02befa7dd3f20f7b1fc0c8dfd7a8e8e060 Mon Sep 17 00:00:00 2001
+From d9891917feadf246d43b70daf93fede82b5ebb92 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:30:26 +0900
 Subject: [PATCH 08/35] [Clang][MinGW] Instantiate nested classes by enclosing
@@ -26,7 +26,7 @@ inherit to the nested class.
  2 files changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDeclCXX.cpp b/clang/lib/Sema/SemaDeclCXX.cpp
-index 9338c29f9c9cee329880b58d93f8d7df3a5a85cb..bfb734db155766b466d5b6aaf3067761c8c1c02d 100644
+index 4c816f1c72f1cd0eb4f73369a54da34760efd764..7710d1e7951eb6220fb7f58e5ed7b798950887d5 100644
 --- a/clang/lib/Sema/SemaDeclCXX.cpp
 +++ b/clang/lib/Sema/SemaDeclCXX.cpp
 @@ -6681,12 +6681,13 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {

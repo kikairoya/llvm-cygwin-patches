@@ -1,4 +1,4 @@
-From 46ca9ef81d2eb8f18dcbcc67578bd9af7f51d07e Mon Sep 17 00:00:00 2001
+From a268f60f3d52ec3d94a2a21016ea837f0245c9b9 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 18 Sep 2026 22:46:51 +0900
 Subject: [PATCH 38/38] [CIR] undef macros come from sys/sysmacro.h

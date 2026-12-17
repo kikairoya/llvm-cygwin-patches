@@ -1,4 +1,4 @@
-From 95fda1690f16235e40cbc4c0c0084ce4c062e4a8 Mon Sep 17 00:00:00 2001
+From f422294d7ef8433f57095a54bf37cc290b76ba80 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 17 Nov 2026 00:25:11 +0900
 Subject: [PATCH 59/65] [clang-tidy][test] Define wint_t in mocking stddef.h

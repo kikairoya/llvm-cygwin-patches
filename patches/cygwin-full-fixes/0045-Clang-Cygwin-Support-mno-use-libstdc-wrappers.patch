@@ -1,4 +1,4 @@
-From 890c362d87e63f79c5f064772fff88f52d2f3fe3 Mon Sep 17 00:00:00 2001
+From 2a637b8ebff4afa561546c868e309097f1ee0298 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 6 Sep 2026 13:15:09 +0900
 Subject: [PATCH 45/52] [Clang][Cygwin] Support -mno-use-libstdc-wrappers

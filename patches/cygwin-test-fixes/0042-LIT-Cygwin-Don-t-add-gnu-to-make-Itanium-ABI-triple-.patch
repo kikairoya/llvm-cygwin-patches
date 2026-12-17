@@ -1,4 +1,4 @@
-From 8068d0cc6ee31051664d493d1e0d079710b3169f Mon Sep 17 00:00:00 2001
+From 4d09117787e6018184a43c74636d256d24cc87b3 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 10 Jun 2025 21:42:25 +0900
 Subject: [PATCH 42/65] [LIT][Cygwin] Don't add `-gnu` to make Itanium ABI

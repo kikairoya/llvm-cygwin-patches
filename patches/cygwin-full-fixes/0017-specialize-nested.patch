@@ -1,4 +1,4 @@
-From acfe4ef0c5b5be92cabdfbd97dad4542357ce53e Mon Sep 17 00:00:00 2001
+From deea2fd7bacb4345e353ecce3a75de3ab01f9ca5 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:34:31 +0900
 Subject: [PATCH 17/52] specialize nested
@@ -9,7 +9,7 @@ Subject: [PATCH 17/52] specialize nested
  2 files changed, 51 insertions(+), 8 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDeclCXX.cpp b/clang/lib/Sema/SemaDeclCXX.cpp
-index bfb734db155766b466d5b6aaf3067761c8c1c02d..4e284320e6c25f1d3dbd4ed394158ca02375896a 100644
+index 7710d1e7951eb6220fb7f58e5ed7b798950887d5..355df875bfb92e56782de9e2bd9dd79c4b5e717b 100644
 --- a/clang/lib/Sema/SemaDeclCXX.cpp
 +++ b/clang/lib/Sema/SemaDeclCXX.cpp
 @@ -6751,6 +6751,9 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
@@ -23,10 +23,10 @@ index bfb734db155766b466d5b6aaf3067761c8c1c02d..4e284320e6c25f1d3dbd4ed394158ca0
        continue;
      }
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 5b5a6029b56805a925562afa0e06f6d0c77b3e43..a8abc40dfe38ef53ec5af30d2a953f49af6172a8 100644
+index 6fb85778a86265a8e6c2f08047d71cc52e9e6fc6..86a67136763ba954d1a5162138776c448c8303cc 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
-@@ -10270,8 +10270,8 @@ static bool ScopeSpecifierHasTemplateId(const CXXScopeSpec &SS) {
+@@ -10258,8 +10258,8 @@ static bool ScopeSpecifierHasTemplateId(const CXXScopeSpec &SS) {
  
  /// Make a dllexport or dllimport attr on a class template specialization take
  /// effect.
@@ -37,7 +37,7 @@ index 5b5a6029b56805a925562afa0e06f6d0c77b3e43..a8abc40dfe38ef53ec5af30d2a953f49
    auto *A = cast_or_null<InheritableAttr>(getDLLAttr(Def));
    assert(A && "dllExportImportClassTemplateSpecialization called "
                "on Def without dllexport or dllimport");
-@@ -10583,21 +10583,23 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10571,21 +10571,23 @@ DeclResult Sema::ActOnExplicitInstantiation(
      }
  
      if ((NewlyDLLExported && PreviouslyDLLImported) ||
@@ -65,7 +65,7 @@ index 5b5a6029b56805a925562afa0e06f6d0c77b3e43..a8abc40dfe38ef53ec5af30d2a953f49
              if (Member->hasAttr<ExcludeFromExplicitInstantiationAttr>())
                return false;
              auto *VD = dyn_cast<VarDecl>(Member);
-@@ -10606,9 +10608,36 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10594,9 +10596,36 @@ DeclResult Sema::ActOnExplicitInstantiation(
                               : MD ? MD->getTemplateSpecializationKind()
                                    : TSK_Undeclared;
              return MemberTSK == TSK_ImplicitInstantiation && Member->isUsed();
@@ -104,7 +104,7 @@ index 5b5a6029b56805a925562afa0e06f6d0c77b3e43..a8abc40dfe38ef53ec5af30d2a953f49
          if (Context.getTargetInfo().getTriple().isOSCygMing() &&
              TSK == TSK_ExplicitInstantiationDeclaration && NewlyDLLImported) {
            // In MinGW mode, all undefined symbols are also searched from DLLs
-@@ -10624,6 +10653,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10612,6 +10641,7 @@ DeclResult Sema::ActOnExplicitInstantiation(
                << /*implicit|explicit=*/0;
          }
        } else {
@@ -112,7 +112,7 @@ index 5b5a6029b56805a925562afa0e06f6d0c77b3e43..a8abc40dfe38ef53ec5af30d2a953f49
          dllExportImportClassTemplateSpecialization(*this, Specialization);
          if (Def != Specialization) {
            if (!getDLLAttr(Def)) {
-@@ -10638,6 +10668,16 @@ DeclResult Sema::ActOnExplicitInstantiation(
+@@ -10626,6 +10656,16 @@ DeclResult Sema::ActOnExplicitInstantiation(
      }
  
      InstantiateClassTemplateSpecializationMembers(TemplateNameLoc, Def, TSK);

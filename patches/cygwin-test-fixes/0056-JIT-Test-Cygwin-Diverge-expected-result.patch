@@ -1,4 +1,4 @@
-From 0e614eb792d6eb466df459bbccb5a89554a0165e Mon Sep 17 00:00:00 2001
+From ffe409a7ca32c9e3986bc780e02f62427c5dfe89 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 18 May 2025 12:04:02 +0900
 Subject: [PATCH 56/65] [JIT][Test][Cygwin] Diverge expected result
@@ -88,10 +88,10 @@ index 9a822fc7ed55654339252523d066568d1e89dc7c..d7898170739ae8cd602b0be2efd4ae75
  
  @o = common global i32 0, align 4
 diff --git a/llvm/test/lit.cfg.py b/llvm/test/lit.cfg.py
-index a320ddc3c36ab14b7e5697a6bb6295eee4b9fbbe..12b2931e4b5ab362ac6ede9130fa525c33f97a46 100644
+index f5460c23b5c099c5b0172a763c59174df9db4b28..ba5964426d071d9c57b69efa7a16fffdba098802 100644
 --- a/llvm/test/lit.cfg.py
 +++ b/llvm/test/lit.cfg.py
-@@ -726,7 +726,7 @@ def host_unwind_supports_jit():
+@@ -727,7 +727,7 @@ def host_unwind_supports_jit():
          return True
  
      # Windows does not support frame info without the ORC runtime.

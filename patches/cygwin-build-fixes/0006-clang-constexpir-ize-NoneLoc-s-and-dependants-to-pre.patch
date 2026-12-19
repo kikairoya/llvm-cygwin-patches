@@ -1,4 +1,4 @@
-From 4dde084250bd545a6b81bd22849545aa29441be9 Mon Sep 17 00:00:00 2001
+From c7303cb99fa457e44a1d49a0343e73a1d9be3074 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 17 Dec 2025 18:58:50 +0900
 Subject: [PATCH 06/38] [clang] constexpir-ize `NoneLoc`s and dependants to
@@ -45,7 +45,7 @@ index bcdd3774f6676cf388ab7de13bb1fff2fd66346a..ec6bae0e845b05eef8160e3c94c6b7b7
    }
  
 diff --git a/clang/include/clang/AST/TemplateBase.h b/clang/include/clang/AST/TemplateBase.h
-index f161f6561e742f699d745c29b804bfb19e16de52..dc5f27937d19670aaef7638649e1d92c54ef9bd5 100644
+index 3c6bc2dd14b43f336ae756307fc85305a41aa5a7..5ecd9107509870d4505985fbf6ff446f7fcc926e 100644
 --- a/clang/include/clang/AST/TemplateBase.h
 +++ b/clang/include/clang/AST/TemplateBase.h
 @@ -480,7 +480,7 @@ struct TemplateArgumentLocInfo {

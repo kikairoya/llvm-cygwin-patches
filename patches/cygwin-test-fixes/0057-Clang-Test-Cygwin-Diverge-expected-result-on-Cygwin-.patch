@@ -1,26 +1,27 @@
-From 7b83789ae0b948c229138f1f5469f663523d020b Mon Sep 17 00:00:00 2001
+From 1c48d4b07f5648586bce1e8d0b7fe51a4f9d2924 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 15 Apr 2026 18:55:30 +0900
 Subject: [PATCH 57/65] [Clang][Test][Cygwin] Diverge expected result on Cygwin
  host
 
 ---
- clang/test/Driver/DTLTO/dtlto.c              | 10 ++++++----
- clang/test/Driver/DTLTO/ps5-dtlto.c          | 13 ++++++++-----
- clang/test/Driver/HLSL/metal-converter.hlsl  |  4 ++++
- clang/test/Driver/dxc_dxv_path.hlsl          |  4 ++++
- clang/test/Driver/env.c                      |  4 ++--
- clang/test/Driver/hip-version.hip            |  1 +
- clang/test/Driver/linux-ld.c                 |  2 +-
- clang/test/Driver/loongarch-toolchain.c      |  2 +-
- clang/test/Driver/mingw-sysroot.cpp          |  2 +-
- clang/test/Driver/riscv32-toolchain.c        |  2 +-
- clang/test/Driver/riscv64-toolchain.c        |  2 +-
- clang/test/Driver/serenity.cpp               |  2 +-
- clang/test/Modules/inferred-framework-case.m |  2 +-
- clang/test/VFS/output-file-permissions.c     |  2 +-
- clang/test/lit.cfg.py                        |  7 +++++--
- 15 files changed, 38 insertions(+), 21 deletions(-)
+ clang/test/Driver/DTLTO/dtlto.c                     | 10 ++++++----
+ clang/test/Driver/DTLTO/ps5-dtlto.c                 | 13 ++++++++-----
+ clang/test/Driver/HLSL/metal-converter.hlsl         |  4 ++++
+ clang/test/Driver/dxc_dxv_path.hlsl                 |  4 ++++
+ clang/test/Driver/env.c                             |  4 ++--
+ clang/test/Driver/hip-version.hip                   |  1 +
+ clang/test/Driver/linux-ld.c                        |  2 +-
+ clang/test/Driver/loongarch-toolchain.c             |  2 +-
+ clang/test/Driver/mingw-sysroot.cpp                 |  2 +-
+ clang/test/Driver/riscv32-toolchain.c               |  2 +-
+ clang/test/Driver/riscv64-toolchain.c               |  2 +-
+ clang/test/Driver/serenity.cpp                      |  2 +-
+ clang/test/Modules/inferred-framework-case.m        |  2 +-
+ .../clang-linker-wrapper/msvc-response-file.c       |  3 +++
+ clang/test/VFS/output-file-permissions.c            |  2 +-
+ clang/test/lit.cfg.py                               |  7 +++++--
+ 16 files changed, 41 insertions(+), 21 deletions(-)
 
 diff --git a/clang/test/Driver/DTLTO/dtlto.c b/clang/test/Driver/DTLTO/dtlto.c
 index 5fbf7889e790b86d02addc7c564c69b0c70d2aa9..2520e1770ec7cf77007f0ab1005d2dafca552253 100644
@@ -211,6 +212,20 @@ index 64828b5cdd86827664016db622a73261406535b8..172df10d8084af8f52dfaaf23c1f8f3e
  
  @import MOdule; // expected-error{{module 'MOdule' not found}}
  @import Module;
+diff --git a/clang/test/OffloadTools/clang-linker-wrapper/msvc-response-file.c b/clang/test/OffloadTools/clang-linker-wrapper/msvc-response-file.c
+index 3154dc49bd1e5aea4cbc85750556c647d5f0bf35..de2f86bcd0f987af7b928daa2ce81c43ab443861 100644
+--- a/clang/test/OffloadTools/clang-linker-wrapper/msvc-response-file.c
++++ b/clang/test/OffloadTools/clang-linker-wrapper/msvc-response-file.c
+@@ -7,6 +7,9 @@
+ //   a"b.lib                      ->  "a\"b.lib"
+ //   $HOME.lib                    ->  $HOME.lib
+ 
++// Arguments are always passed directly on Cygwin because there is no limit of command line length.
++// UNSUPPORTED: system-cygwin
++
+ // RUN: rm -rf %t.dir && mkdir %t.dir && cd %t.dir
+ // RUN: touch %t.o
+ // A long argument forces the response file.
 diff --git a/clang/test/VFS/output-file-permissions.c b/clang/test/VFS/output-file-permissions.c
 index 17bfd7ad25e6301665b7eb49a66bd9a86d4227f2..9faa5977255e41ce0d3943cab88d0afc575cdfad 100644
 --- a/clang/test/VFS/output-file-permissions.c
@@ -222,7 +237,7 @@ index 17bfd7ad25e6301665b7eb49a66bd9a86d4227f2..9faa5977255e41ce0d3943cab88d0afc
  // Reset test
  // rm -f %t-ref.o %t-readonly.o
 diff --git a/clang/test/lit.cfg.py b/clang/test/lit.cfg.py
-index ca69934e25048f340cf9144751aa0de1455369b4..58df91efdf49143d4ae223b6393368eeeade82f2 100644
+index 3561771b4fa6f0b3acf5d23f4ea3bcf36cb81e8a..cd2b056e66a3247f5336b199244a4149a3580183 100644
 --- a/clang/test/lit.cfg.py
 +++ b/clang/test/lit.cfg.py
 @@ -357,7 +357,10 @@ if config.clang_default_cxx_stdlib != "":

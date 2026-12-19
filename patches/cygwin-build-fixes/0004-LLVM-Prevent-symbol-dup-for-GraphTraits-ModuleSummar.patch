@@ -1,4 +1,4 @@
-From 25e959e02747e1f0fe63ed9528e3ba3363442e61 Mon Sep 17 00:00:00 2001
+From 85610fa24a08c314127cfd89884a3997f0d3b6fd Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 20:06:12 +0900
 Subject: [PATCH 04/38] [LLVM] Prevent symbol dup for
@@ -10,10 +10,10 @@ Subject: [PATCH 04/38] [LLVM] Prevent symbol dup for
  2 files changed, 12 insertions(+), 9 deletions(-)
 
 diff --git a/llvm/include/llvm/IR/ModuleSummaryIndex.h b/llvm/include/llvm/IR/ModuleSummaryIndex.h
-index f28221a4db6027e1aa6e8313ab0e9d7c6f264876..4db3272f91ff1401394c6325801fbb59c1511866 100644
+index cdd4e19fd68f8e34637c3f44bfa6832920f13dfd..adf36c7c9a4779831cd92d7a1c608ca55209801c 100644
 --- a/llvm/include/llvm/IR/ModuleSummaryIndex.h
 +++ b/llvm/include/llvm/IR/ModuleSummaryIndex.h
-@@ -2214,15 +2214,7 @@ template <> struct GraphTraits<ValueInfo> {
+@@ -2231,15 +2231,7 @@ template <> struct GraphTraits<ValueInfo> {
  
  template <>
  struct GraphTraits<ModuleSummaryIndex *> : public GraphTraits<ValueInfo> {

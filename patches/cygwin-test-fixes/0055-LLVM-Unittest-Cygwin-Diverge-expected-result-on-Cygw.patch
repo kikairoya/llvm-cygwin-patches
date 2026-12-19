@@ -1,4 +1,4 @@
-From 51ac16e2da0f8b1c595b038ff8ac1b1f8eaa8de3 Mon Sep 17 00:00:00 2001
+From d99ea0e39a9763aa22bafeeda5990b1b70183282 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 3 Mar 2026 20:30:47 +0900
 Subject: [PATCH 55/65] [LLVM][Unittest][Cygwin] Diverge expected result on
@@ -75,7 +75,7 @@ index 7538f2e34f45c9a988249a4a68ec27db4ee93939..a52941f26363326e0d3bafd6d7f604c0
    EXPECT_TRUE(CheckPermissions(fs::no_perms));
  
 diff --git a/llvm/unittests/Support/ProgramTest.cpp b/llvm/unittests/Support/ProgramTest.cpp
-index 38e41be3fc94f0d82b050907e421820b508b08bf..9567b8dbf7ad1bb7dc9fd90374af65609ff90629 100644
+index 3d3ab8f0c877b7dbbf7844c8889faa2864fa3e81..3f9fcc0021cec0b21503360acb0ae3beb06fbaf0 100644
 --- a/llvm/unittests/Support/ProgramTest.cpp
 +++ b/llvm/unittests/Support/ProgramTest.cpp
 @@ -681,6 +681,12 @@ TEST_F(ProgramEnvTest, TestExecuteWithNoStacktraceHandler) {

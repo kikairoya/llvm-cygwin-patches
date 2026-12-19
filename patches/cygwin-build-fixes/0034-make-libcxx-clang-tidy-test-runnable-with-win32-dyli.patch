@@ -1,4 +1,4 @@
-From 41d5483d88cea09f0fdeeb7f38fb2e73000423ff Mon Sep 17 00:00:00 2001
+From e117f650533e1d5074949b782ca5c1dcb9b84b4c Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 2 Mar 2026 22:00:33 +0900
 Subject: [PATCH 34/38] make libcxx clang-tidy test runnable with win32 dylib
@@ -52,7 +52,7 @@ index 8e125e51344fa60f7bff74ebb1ccbd097d7ce7dc..be16c517f99893e8e48fab7f46c25ffa
  target_include_directories(clangTidy INTERFACE
                             ${CLANG_INCLUDE_DIRS}
 diff --git a/libcxx/utils/libcxx/test/params.py b/libcxx/utils/libcxx/test/params.py
-index a0b7bb276f313a2dc312e155328078c291975d74..5e35f890e4302d3c85b211ed923a16e2b5f464ba 100644
+index e780bbeb21b3eeb45da050b403af6390cf5bbc33..2619972a378c8bdf8ba0fe9a0f1830726402fb15 100644
 --- a/libcxx/utils/libcxx/test/params.py
 +++ b/libcxx/utils/libcxx/test/params.py
 @@ -8,6 +8,7 @@
@@ -63,7 +63,7 @@ index a0b7bb276f313a2dc312e155328078c291975d74..5e35f890e4302d3c85b211ed923a16e2
  from pathlib import Path
  
  from libcxx.test.dsl import *
-@@ -132,6 +133,7 @@ def getSizeOptimizationFlag(cfg):
+@@ -126,6 +127,7 @@ def getSizeOptimizationFlag(cfg):
  
  def testClangTidy(cfg, version, executable):
      try:

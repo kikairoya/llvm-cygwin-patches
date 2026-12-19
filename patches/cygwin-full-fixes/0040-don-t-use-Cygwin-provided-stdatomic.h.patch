@@ -1,7 +1,7 @@
-From 6a80be97ff528fc92ef250f88b27bbad589bd721 Mon Sep 17 00:00:00 2001
+From 652387af9cde9103eb35f4e2199e89a14cf299fe Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 3 Feb 2026 19:54:03 +0900
-Subject: [PATCH 39/52] don't use Cygwin provided stdatomic.h
+Subject: [PATCH 40/52] don't use Cygwin provided stdatomic.h
 
 ---
  clang/lib/Headers/stdatomic.h | 1 +

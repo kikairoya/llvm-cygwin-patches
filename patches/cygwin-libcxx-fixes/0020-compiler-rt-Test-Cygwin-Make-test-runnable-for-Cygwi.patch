@@ -1,4 +1,4 @@
-From 1b85b057f691556a41ad83b79c992ec2323f0831 Mon Sep 17 00:00:00 2001
+From cf0d2c0a1fe849d81544a718b871f36b9de41aa4 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 25 May 2025 14:11:29 +0900
 Subject: [PATCH 20/35] [compiler-rt][Test][Cygwin] Make test runnable for
@@ -48,10 +48,10 @@ index e9f3b5e94d0d708c1900cbceefa23714456c6131..2767bcb1eea3f498238738d26be43dbd
      base_lib = os.path.join(
          config.compiler_rt_libdir, "libclang_rt.builtins%s.a" % config.target_suffix
 diff --git a/compiler-rt/test/lit.common.cfg.py b/compiler-rt/test/lit.common.cfg.py
-index 9fe3ee2eb3280accda9dbc57bd7aa85d97ee36d7..389045fd6c710e8b00df9640e185bf712dd7324b 100644
+index 7248e9c54fb07a5e4bebcdb0a3d617603ed877b6..332d0857ae291624c19c7103b6403a24ff719d29 100644
 --- a/compiler-rt/test/lit.common.cfg.py
 +++ b/compiler-rt/test/lit.common.cfg.py
-@@ -66,7 +66,7 @@ def find_compiler_libdir():
+@@ -67,7 +67,7 @@ def find_compiler_libdir():
  
  
  def push_dynamic_library_lookup_path(config, new_path):
@@ -72,7 +72,7 @@ index b622e072bcbfbc28554b5bd44c178de15b016823..2b64b52bf7f1ecb3187ef74ba228056e
 +if root.target_os not in ["Windows", "CYGWIN"]:
      config.unsupported = True
 diff --git a/compiler-rt/test/profile/lit.cfg.py b/compiler-rt/test/profile/lit.cfg.py
-index a9541a42e3d12124845e2713f251a9799f005bf9..da76da933d22a46cdc13b9f699755922828d0397 100644
+index d615efb9179e53b98d3072bf751e1aa77d80fd3e..69a5b6d3d9b4ba589575183efd32feedca59c072 100644
 --- a/compiler-rt/test/profile/lit.cfg.py
 +++ b/compiler-rt/test/profile/lit.cfg.py
 @@ -179,6 +179,7 @@ if config.target_os not in [

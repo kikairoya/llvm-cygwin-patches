@@ -1,4 +1,4 @@
-From 4d09117787e6018184a43c74636d256d24cc87b3 Mon Sep 17 00:00:00 2001
+From 95894067b449757738701664bf32f59c666fa5c6 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 10 Jun 2025 21:42:25 +0900
 Subject: [PATCH 42/65] [LIT][Cygwin] Don't add `-gnu` to make Itanium ABI
@@ -10,7 +10,7 @@ It is already Itanium ABI one.
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/llvm/utils/lit/lit/llvm/config.py b/llvm/utils/lit/lit/llvm/config.py
-index e90806b887aabbb494e1b1c53b72b4130151c9f1..7fb6a5064bcaac9818530a19d4902fee99f0d14a 100644
+index 98e52f9a0502b42d82688ed6ba4ba23e682905af..2a0c4e951fd1fdeb40b14bd3a10b3587d355c353 100644
 --- a/llvm/utils/lit/lit/llvm/config.py
 +++ b/llvm/utils/lit/lit/llvm/config.py
 @@ -425,8 +425,8 @@ class LLVMConfig:

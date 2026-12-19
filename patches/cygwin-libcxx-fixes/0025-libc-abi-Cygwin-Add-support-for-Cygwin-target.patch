@@ -1,4 +1,4 @@
-From 55dc01b0784ecfaa42958fb47f2af0feec7707ac Mon Sep 17 00:00:00 2001
+From 3c3f24640d86a022942ea80a0e37bf6b0339ed45 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 31 May 2025 23:08:20 +0900
 Subject: [PATCH 25/35] [libc++abi][Cygwin] Add support for Cygwin target

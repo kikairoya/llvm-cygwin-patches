@@ -1,4 +1,4 @@
-From 8c9682eb2df6decbd1aea37dd1565a1cecae4027 Mon Sep 17 00:00:00 2001
+From 5402c925c2a10b12ecf1041d6a5c16efaf2bdad1 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 25 May 2025 14:11:29 +0900
 Subject: [PATCH 27/35] [libc++][Test][Cygwin] Make test runnable for Cygwin
@@ -65,7 +65,7 @@ index 0000000000000000000000000000000000000000..e322b5da34bf3ea1eaf60f3acb6342c3
 +    lit_config
 +)
 diff --git a/libcxx/test/extensions/clang/clang_modules_include.gen.py b/libcxx/test/extensions/clang/clang_modules_include.gen.py
-index ed058cd908511722b20869a21cf0feecddd3fc61..ec9513a6e72a141eb5fe77e888c7ccaa564d5348 100644
+index 65b6fb67aa3f72073c7e18a9baa2f561fd76e411..a7b5dc7b0be38ae5ee5f0b10622e99443f31dcc4 100644
 --- a/libcxx/test/extensions/clang/clang_modules_include.gen.py
 +++ b/libcxx/test/extensions/clang/clang_modules_include.gen.py
 @@ -20,6 +20,7 @@
@@ -77,10 +77,10 @@ index ed058cd908511722b20869a21cf0feecddd3fc61..ec9513a6e72a141eb5fe77e888c7ccaa
  # The Android headers don't appear to be compatible with modules yet
  # UNSUPPORTED: LIBCXX-ANDROID-FIXME
 diff --git a/libcxx/test/libcxx/system_reserved_names.gen.py b/libcxx/test/libcxx/system_reserved_names.gen.py
-index a0364eeed325651125c38ba91e20406578183fff..ea36b02f9abe3400ba2108ad14091900cb6e1317 100644
+index 816c050df9359d95011a7101a0c8483054ac5ac0..1fc0845876e1ade39902d72661113381bf115b10 100644
 --- a/libcxx/test/libcxx/system_reserved_names.gen.py
 +++ b/libcxx/test/libcxx/system_reserved_names.gen.py
-@@ -113,7 +113,7 @@ for header in public_headers:
+@@ -112,7 +112,7 @@ for header in public_headers:
  #endif
  
  // Newlib & picolibc use __input as a parameter name of a64l & l64a
@@ -89,7 +89,7 @@ index a0364eeed325651125c38ba91e20406578183fff..ea36b02f9abe3400ba2108ad14091900
  # define __input SYSTEM_RESERVED_NAME
  #endif
  #define __output SYSTEM_RESERVED_NAME
-@@ -168,8 +168,10 @@ for header in public_headers:
+@@ -167,8 +167,10 @@ for header in public_headers:
  #define Xs SYSTEM_RESERVED_NAME
  
  // The classic Windows min/max macros
@@ -100,7 +100,7 @@ index a0364eeed325651125c38ba91e20406578183fff..ea36b02f9abe3400ba2108ad14091900
  
  // Test to make sure curses has no conflicting macros with the standard library
  #define move SYSTEM_RESERVED_NAME
-@@ -193,8 +195,10 @@ for header in public_headers:
+@@ -192,8 +194,10 @@ for header in public_headers:
  // Make sure we don't swallow the definition of the macros we push/pop
  #define STRINGIFY_IMPL(x) #x
  #define STRINGIFY(x) STRINGIFY_IMPL(x)
@@ -112,10 +112,10 @@ index a0364eeed325651125c38ba91e20406578183fff..ea36b02f9abe3400ba2108ad14091900
  static_assert(__builtin_strcmp(STRINGIFY(erase), STRINGIFY(SYSTEM_RESERVED_NAME)) == 0, "");
  static_assert(__builtin_strcmp(STRINGIFY(refresh), STRINGIFY(SYSTEM_RESERVED_NAME)) == 0, "");
 diff --git a/libcxx/utils/libcxx/test/features/platform.py b/libcxx/utils/libcxx/test/features/platform.py
-index 5ce4b4a090e4960830778fe7d47bb77e525a70d8..da47f70378d941966bbb333d9cb9f65e7d584887 100644
+index d949995aac1aad50a9755be066ff0f3a3650e82b..42698bc2ba3592ed7a048178e4814cee48983495 100644
 --- a/libcxx/utils/libcxx/test/features/platform.py
 +++ b/libcxx/utils/libcxx/test/features/platform.py
-@@ -29,6 +29,7 @@ def _getAndroidDeviceApi(cfg):
+@@ -38,6 +38,7 @@ def _getAndroidDeviceApi(cfg):
  features = [
      Feature(name="darwin", when=lambda cfg: "__APPLE__" in compilerMacros(cfg)),
      Feature(name="windows", when=lambda cfg: "_WIN32" in compilerMacros(cfg)),

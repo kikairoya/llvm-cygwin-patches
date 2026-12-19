@@ -1,4 +1,4 @@
-From abbeb8851a38c1e0f78535aab0533cc0eb17ae85 Mon Sep 17 00:00:00 2001
+From 1e3c841ff141ba1f66e757b9b21b8ec96f551ae3 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Mon, 29 Jun 2026 00:53:37 +0900
 Subject: [PATCH 34/35] [libc++][Test][Cygwin] Diverge expected result for the
@@ -1086,10 +1086,10 @@ index ff44096bf717171d53f444e48cdd38f068019481..b60cc85734d9ff2b5f582abdfc5ef716
  #include <stdlib.h>
  #include <string>
 diff --git a/libcxx/utils/libcxx/test/features/platform.py b/libcxx/utils/libcxx/test/features/platform.py
-index da47f70378d941966bbb333d9cb9f65e7d584887..18ad39ab7aad336b8bae925f3aee939ad3d6efc2 100644
+index 42698bc2ba3592ed7a048178e4814cee48983495..e7cf4a612466878d4d1200f96a0aab0187abf702 100644
 --- a/libcxx/utils/libcxx/test/features/platform.py
 +++ b/libcxx/utils/libcxx/test/features/platform.py
-@@ -114,6 +114,10 @@ features = [
+@@ -123,6 +123,10 @@ features = [
          name="LLVM-LIBC-FIXME",
          when=lambda cfg: "__LLVM_LIBC__" in compilerMacros(cfg),
      ),

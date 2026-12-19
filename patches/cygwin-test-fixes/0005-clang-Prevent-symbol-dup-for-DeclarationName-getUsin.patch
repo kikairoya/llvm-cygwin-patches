@@ -1,4 +1,4 @@
-From 901c0c36964ef787c499d6c4e895dbc6d58f2c53 Mon Sep 17 00:00:00 2001
+From 872e3fcb909b35e1b22946e5dc55f92389b5c39b Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 20:03:35 +0900
 Subject: [PATCH 05/65] [clang] Prevent symbol dup for
@@ -10,7 +10,7 @@ Subject: [PATCH 05/65] [clang] Prevent symbol dup for
  2 files changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/clang/include/clang/AST/DeclarationName.h b/clang/include/clang/AST/DeclarationName.h
-index 5121b561288c033bfe03591f8908e739d90fd1b1..d0030ebe4e749aa4bc081c256a87aebcfc8a5d48 100644
+index dce7787e5cc01e9bdd700bd00ef13538ad096868..3a30096d623e2ce864a6ab59c2cceaac75731436 100644
 --- a/clang/include/clang/AST/DeclarationName.h
 +++ b/clang/include/clang/AST/DeclarationName.h
 @@ -19,10 +19,10 @@

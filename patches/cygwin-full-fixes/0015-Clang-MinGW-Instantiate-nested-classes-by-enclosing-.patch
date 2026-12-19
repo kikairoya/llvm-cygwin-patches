@@ -1,4 +1,4 @@
-From d9891917feadf246d43b70daf93fede82b5ebb92 Mon Sep 17 00:00:00 2001
+From f7f4dfda27f67a4a6a2bfa8671a03368a8b8bd99 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:30:26 +0900
 Subject: [PATCH 15/52] [Clang][MinGW] Instantiate nested classes by enclosing
@@ -26,7 +26,7 @@ inherit to the nested class.
  2 files changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDeclCXX.cpp b/clang/lib/Sema/SemaDeclCXX.cpp
-index 4c816f1c72f1cd0eb4f73369a54da34760efd764..7710d1e7951eb6220fb7f58e5ed7b798950887d5 100644
+index 1d9f83530279d404af726d61f385d337ec0a889b..f18389213ccee599572f2fa38ddb60a51708844e 100644
 --- a/clang/lib/Sema/SemaDeclCXX.cpp
 +++ b/clang/lib/Sema/SemaDeclCXX.cpp
 @@ -6681,12 +6681,13 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
@@ -85,10 +85,10 @@ index 4c816f1c72f1cd0eb4f73369a54da34760efd764..7710d1e7951eb6220fb7f58e5ed7b798
              TSK != TSK_ExplicitInstantiationDefinition) {
            if (auto *CD = dyn_cast<CXXConstructorDecl>(MD);
 diff --git a/clang/lib/Sema/SemaTemplateInstantiate.cpp b/clang/lib/Sema/SemaTemplateInstantiate.cpp
-index 08fb64bb2f81ab8c6917f983c2d32b56740a0487..695800670c83c9a44c233c1711c0008831af2d3b 100644
+index aae8ddb5db37471904c01fe2970a5a1e8f1c5edf..7d52776bcf612069c9f129cbc451b51b0251bea7 100644
 --- a/clang/lib/Sema/SemaTemplateInstantiate.cpp
 +++ b/clang/lib/Sema/SemaTemplateInstantiate.cpp
-@@ -4420,6 +4420,7 @@ Sema::InstantiateClassMembers(SourceLocation PointOfInstantiation,
+@@ -4414,6 +4414,7 @@ Sema::InstantiateClassMembers(SourceLocation PointOfInstantiation,
          continue;
  
        if (Context.getTargetInfo().getTriple().isOSWindows() &&

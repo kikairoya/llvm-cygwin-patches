@@ -1,7 +1,7 @@
-From e7d9fe90d4b499ffcdc1ce765ae6ec28fc280ec0 Mon Sep 17 00:00:00 2001
+From b411d8d3abfb591f6894e0b21e3b7d56282ee4c8 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 7 Sep 2025 14:11:39 +0900
-Subject: [PATCH 40/52] [LIT][Cygwin] Implement killProcessAndChildren for
+Subject: [PATCH 39/65] [LIT][Cygwin] Implement killProcessAndChildren for
  Cygwin using /proc/<pid>
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 40/52] [LIT][Cygwin] Implement killProcessAndChildren for
  1 file changed, 30 insertions(+), 1 deletion(-)
 
 diff --git a/llvm/utils/lit/lit/util.py b/llvm/utils/lit/lit/util.py
-index 3f11d2a15aedeab20abe9994fdf430fec9be7f4d..9ce9056fd0f9905a76ec0c9e56d3e7c80b5b6e41 100644
+index 47cc8f892bb1b535f7929790f46b69d174fcbd51..8226f783a606be37256d7a17fc32e34fb35786c2 100644
 --- a/llvm/utils/lit/lit/util.py
 +++ b/llvm/utils/lit/lit/util.py
 @@ -450,7 +450,7 @@ def killProcessAndChildrenIsSupported():

@@ -1,4 +1,4 @@
-From f79bd4b52750ad2b783895e97bf6f36527b71e1b Mon Sep 17 00:00:00 2001
+From 7274130e041c5d9d1c1690cb7f9ee4c71c37f794 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 3 Apr 2026 19:24:01 +0900
 Subject: [PATCH 07/65] adopt LLVM_DECLARE_REGISTRY

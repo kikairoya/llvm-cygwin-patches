@@ -1,4 +1,4 @@
-From 22ee867dffcd8e0b49acb6032c262e7cd7e63f4b Mon Sep 17 00:00:00 2001
+From 6c3020d34ed3366c1f9331d96494006cc5962e47 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 17 Jun 2025 07:46:03 +0900
 Subject: [PATCH 49/65] [Interpreter][Cygwin] Workaround for laking of

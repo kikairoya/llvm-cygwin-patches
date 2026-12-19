@@ -1,4 +1,4 @@
-From cf2bd9997503987d3ee8bf34b6e416149569e840 Mon Sep 17 00:00:00 2001
+From 64d6645a75bf85831660c231347f6d8698de8de1 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 27 Dec 2025 09:56:41 +0900
 Subject: [PATCH 02/65] [LLVM] Annotate LLVM_TEMPLATE_ABI

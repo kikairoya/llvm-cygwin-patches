@@ -1,4 +1,4 @@
-From 7274130e041c5d9d1c1690cb7f9ee4c71c37f794 Mon Sep 17 00:00:00 2001
+From 5dc694dc01d6a756a7d4ce19faebf4f9e3f5b69a Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 3 Apr 2026 19:24:01 +0900
 Subject: [PATCH 07/38] adopt LLVM_DECLARE_REGISTRY
@@ -222,10 +222,10 @@ index 5eea9c2fd89a32923db9ea3f6d95df4aca2ddd67..697a4c25c82f2a2c1c2e31b3ce81e561
  
  #endif // LLVM_CLANG_FRONTEND_FRONTENDPLUGINREGISTRY_H
 diff --git a/clang/include/clang/Lex/Preprocessor.h b/clang/include/clang/Lex/Preprocessor.h
-index 6feee3ab19233e494b8ebb97c2470d41687005fd..6a5bf1faba18159a904f462a3674a3d719e204bf 100644
+index 03fb48d1c4c4aa9df28c8ebe915b16f46d69d2f5..b2de2e75238c9487dc17f21a6021e0e830f2152e 100644
 --- a/clang/include/clang/Lex/Preprocessor.h
 +++ b/clang/include/clang/Lex/Preprocessor.h
-@@ -3271,8 +3271,6 @@ using PragmaHandlerRegistry = llvm::Registry<PragmaHandler>;
+@@ -3265,8 +3265,6 @@ using PragmaHandlerRegistry = llvm::Registry<PragmaHandler>;
  
  } // namespace clang
  
@@ -279,7 +279,7 @@ index dd4b86e176c56d2b6c142d74fb2862cd1e7d41e4..619485d893572c83c53e12368e6804d1
  static std::list<std::unique_ptr<ParsedAttrInfo>> instantiateEntries() {
    std::list<std::unique_ptr<ParsedAttrInfo>> Instances;
 diff --git a/clang/lib/Frontend/FrontendAction.cpp b/clang/lib/Frontend/FrontendAction.cpp
-index e6871dcb8e4463cc1989cf363c9b4bd05f13c9e1..91b4ed820018e6744282cd8ef7e3754d65a96496 100644
+index a27b905e1a076fbfa1f52fe511077c28a07f9e24..4c9b96ab0dd9aa0ce47df92765b71751497b3c4d 100644
 --- a/clang/lib/Frontend/FrontendAction.cpp
 +++ b/clang/lib/Frontend/FrontendAction.cpp
 @@ -53,7 +53,7 @@

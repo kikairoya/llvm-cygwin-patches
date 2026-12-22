@@ -1,4 +1,4 @@
-From 872e3fcb909b35e1b22946e5dc55f92389b5c39b Mon Sep 17 00:00:00 2001
+From 28b35f0b3bfa562ba08954c3db829b8020c409f1 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 20:03:35 +0900
 Subject: [PATCH 05/38] [clang] Prevent symbol dup for

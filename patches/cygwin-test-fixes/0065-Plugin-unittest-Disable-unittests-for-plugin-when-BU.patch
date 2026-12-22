@@ -1,4 +1,4 @@
-From accdef256c2b93c4f6f1bce01d6ab71737243284 Mon Sep 17 00:00:00 2001
+From 26ddb1928da2bd2e4cebf0834b37249323252451 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 19:56:11 +0900
 Subject: [PATCH 65/65] [Plugin][unittest] Disable unittests for plugin when

@@ -1,4 +1,4 @@
-From 01f8f533e6b875cb38f2b4c4595a430bc6c37254 Mon Sep 17 00:00:00 2001
+From e4c47b7efca69c53db7afa194cbb3d4382e1955a Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 2 Nov 2025 12:52:40 +0900
 Subject: [PATCH 16/35] implement PE DLL support in abilist

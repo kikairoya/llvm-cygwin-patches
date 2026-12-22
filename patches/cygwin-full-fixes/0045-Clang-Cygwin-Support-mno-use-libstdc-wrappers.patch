@@ -1,4 +1,4 @@
-From b5bc2c5ec35459bf551c57a2a4709e983ad47416 Mon Sep 17 00:00:00 2001
+From ce5493c03f87b43c643f313d1da2c9ec341cbfde Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 6 Sep 2026 13:15:09 +0900
 Subject: [PATCH 45/52] [Clang][Cygwin] Support -mno-use-libstdc-wrappers
@@ -14,7 +14,7 @@ This patch implements it to align with GCC.
  3 files changed, 29 insertions(+), 18 deletions(-)
 
 diff --git a/clang/include/clang/Options/Options.td b/clang/include/clang/Options/Options.td
-index c994560fcbc8303b411f9513ef57c66ff891356e..25b9d4f4124754c0218b0e7d07f35a6869c256b4 100644
+index cbc57c599b833dfd95ccc8d7a37ce5d32003dfe1..2c6fe75b34f91aad5512fe88bceb67d5256b4e17 100644
 --- a/clang/include/clang/Options/Options.td
 +++ b/clang/include/clang/Options/Options.td
 @@ -5761,6 +5761,8 @@ def mconsole : Joined<["-"], "mconsole">, Group<m_Group>;

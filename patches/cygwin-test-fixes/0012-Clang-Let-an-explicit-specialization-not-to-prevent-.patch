@@ -1,4 +1,4 @@
-From ba90cd837eb7f628eabf02579ef9a577544392fa Mon Sep 17 00:00:00 2001
+From 92ae181424bc079c08cff3fa84651e5b51b4adbf Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:29:58 +0900
 Subject: [PATCH 12/65] [Clang] Let an explicit specialization not to prevent
@@ -10,10 +10,10 @@ Subject: [PATCH 12/65] [Clang] Let an explicit specialization not to prevent
  2 files changed, 76 insertions(+), 64 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDeclCXX.cpp b/clang/lib/Sema/SemaDeclCXX.cpp
-index 142511a82e7cdd690838f12fe5ad94d1f56d9487..1d9f83530279d404af726d61f385d337ec0a889b 100644
+index 8b345c1f66908e04f966b6d21dbbef5a74032c39..87097b51f0db6c53bbfcd44fc784e3a542471ae3 100644
 --- a/clang/lib/Sema/SemaDeclCXX.cpp
 +++ b/clang/lib/Sema/SemaDeclCXX.cpp
-@@ -6730,6 +6730,13 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
+@@ -6729,6 +6729,13 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
  
      VarDecl *VD = dyn_cast<VarDecl>(Member);
      CXXMethodDecl *MD = dyn_cast<CXXMethodDecl>(Member);

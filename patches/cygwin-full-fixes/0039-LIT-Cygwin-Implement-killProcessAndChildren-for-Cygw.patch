@@ -1,4 +1,4 @@
-From b411d8d3abfb591f6894e0b21e3b7d56282ee4c8 Mon Sep 17 00:00:00 2001
+From 3ab765638c31f9e8496448f881edf4080e70b292 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 7 Sep 2025 14:11:39 +0900
 Subject: [PATCH 39/52] [LIT][Cygwin] Implement killProcessAndChildren for

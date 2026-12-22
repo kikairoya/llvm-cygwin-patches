@@ -1,4 +1,4 @@
-From 5716e65353792356561bb8ad9c86fca2502ebad4 Mon Sep 17 00:00:00 2001
+From 3f1cecbfa1bf64d729f2199aefe81d74a9858958 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Thu, 23 Jul 2026 19:54:57 +0900
 Subject: [PATCH 53/65] [Cygwin] adjust lit test stability

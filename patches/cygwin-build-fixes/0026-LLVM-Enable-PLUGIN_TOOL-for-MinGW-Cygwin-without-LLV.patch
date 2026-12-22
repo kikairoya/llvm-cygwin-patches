@@ -1,4 +1,4 @@
-From df2230cb2d4733dcfae604648592f1469bf70402 Mon Sep 17 00:00:00 2001
+From e389165c722f240522dcb7929ad975ed5155a5b0 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Thu, 9 Apr 2026 19:37:48 +0900
 Subject: [PATCH 26/38] [LLVM] Enable `PLUGIN_TOOL` for MinGW/Cygwin without

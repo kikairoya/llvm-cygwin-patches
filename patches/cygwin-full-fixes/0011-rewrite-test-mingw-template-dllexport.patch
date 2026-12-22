@@ -1,4 +1,4 @@
-From d2bc6033230a8ac7de6000d245636a5bad4db410 Mon Sep 17 00:00:00 2001
+From 37b1e99ef0b4bb95b04aa9ed577976fc6fd3dffe Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 14 Mar 2026 10:54:46 +0900
 Subject: [PATCH 11/52] rewrite test mingw-template-dllexport

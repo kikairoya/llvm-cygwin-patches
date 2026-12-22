@@ -1,4 +1,4 @@
-From cf0d2c0a1fe849d81544a718b871f36b9de41aa4 Mon Sep 17 00:00:00 2001
+From 00a6d295731dd55dc189e1b2b92fbdaedef721df Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sun, 25 May 2025 14:11:29 +0900
 Subject: [PATCH 20/35] [compiler-rt][Test][Cygwin] Make test runnable for
@@ -48,7 +48,7 @@ index e9f3b5e94d0d708c1900cbceefa23714456c6131..2767bcb1eea3f498238738d26be43dbd
      base_lib = os.path.join(
          config.compiler_rt_libdir, "libclang_rt.builtins%s.a" % config.target_suffix
 diff --git a/compiler-rt/test/lit.common.cfg.py b/compiler-rt/test/lit.common.cfg.py
-index 7248e9c54fb07a5e4bebcdb0a3d617603ed877b6..332d0857ae291624c19c7103b6403a24ff719d29 100644
+index 2a66b654afbda925d4fb817c2094d52ff3292e4a..02152edbf3348183250042bf93c04c85858a911d 100644
 --- a/compiler-rt/test/lit.common.cfg.py
 +++ b/compiler-rt/test/lit.common.cfg.py
 @@ -67,7 +67,7 @@ def find_compiler_libdir():

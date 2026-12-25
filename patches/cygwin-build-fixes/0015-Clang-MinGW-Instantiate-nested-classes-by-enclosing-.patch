@@ -1,4 +1,4 @@
-From d34d3d88ad3b7a6311f9263a3809396e3d7322a9 Mon Sep 17 00:00:00 2001
+From 8fcc937cb944a1d9851c19f0a4a7222d9bd09970 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:30:26 +0900
 Subject: [PATCH 15/38] [Clang][MinGW] Instantiate nested classes by enclosing
@@ -26,10 +26,10 @@ inherit to the nested class.
  2 files changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDeclCXX.cpp b/clang/lib/Sema/SemaDeclCXX.cpp
-index 87097b51f0db6c53bbfcd44fc784e3a542471ae3..de8c6797d858cd8898e9e68a3588889364d1de4e 100644
+index 3af98a04c2283d75e4065b5358ccd77c7d50f9cf..45f21693b08ee244b41f1f87bc827304aa865e68 100644
 --- a/clang/lib/Sema/SemaDeclCXX.cpp
 +++ b/clang/lib/Sema/SemaDeclCXX.cpp
-@@ -6680,12 +6680,13 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
+@@ -6682,12 +6682,13 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
        cast<DLLImportAttr>(ClassAttr)->wasPropagatedToBaseTemplate();
  
    TemplateSpecializationKind TSK = Class->getTemplateSpecializationKind();
@@ -44,7 +44,7 @@ index 87097b51f0db6c53bbfcd44fc784e3a542471ae3..de8c6797d858cd8898e9e68a35888893
      if (auto *DEA = Class->getAttr<DLLExportAttr>()) {
        Class->addAttr(DLLExportOnDeclAttr::Create(Context, DEA->getLoc()));
        Class->dropAttr<DLLExportAttr>();
-@@ -6729,14 +6730,30 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
+@@ -6731,14 +6732,30 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
  
      VarDecl *VD = dyn_cast<VarDecl>(Member);
      CXXMethodDecl *MD = dyn_cast<CXXMethodDecl>(Member);
@@ -75,7 +75,7 @@ index 87097b51f0db6c53bbfcd44fc784e3a542471ae3..de8c6797d858cd8898e9e68a35888893
      // Only methods and static fields inherit the attributes.
      if (!VD && !MD)
        continue;
-@@ -6800,7 +6817,7 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
+@@ -6802,7 +6819,7 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
          // MinGW does not import or export inline methods. But do it for
          // template instantiations and inherited constructors (which are
          // marked inline but must be exported to match MSVC behavior).

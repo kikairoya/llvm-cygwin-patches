@@ -1,4 +1,4 @@
-From e992ccba792c3dfe08790a08efb210d3d204b72d Mon Sep 17 00:00:00 2001
+From c03f983615ad19e92fd15c7512fc647dbfff0dd3 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 15 Apr 2026 18:55:30 +0900
 Subject: [PATCH 57/65] [Clang][Test][Cygwin] Diverge expected result on Cygwin
@@ -11,9 +11,11 @@ Subject: [PATCH 57/65] [Clang][Test][Cygwin] Diverge expected result on Cygwin
  clang/test/Driver/dxc_dxv_path.hlsl                 |  4 ++++
  clang/test/Driver/env.c                             |  4 ++--
  clang/test/Driver/hip-version.hip                   |  1 +
+ clang/test/Driver/linker-wrapper-response-file.c    |  3 +++
  clang/test/Driver/linux-ld.c                        |  2 +-
  clang/test/Driver/loongarch-toolchain.c             |  2 +-
  clang/test/Driver/mingw-sysroot.cpp                 |  2 +-
+ clang/test/Driver/msvc-link-response-file.c         |  3 +++
  clang/test/Driver/riscv32-toolchain.c               |  2 +-
  clang/test/Driver/riscv64-toolchain.c               |  2 +-
  clang/test/Driver/serenity.cpp                      |  2 +-
@@ -21,7 +23,7 @@ Subject: [PATCH 57/65] [Clang][Test][Cygwin] Diverge expected result on Cygwin
  .../clang-linker-wrapper/msvc-response-file.c       |  3 +++
  clang/test/VFS/output-file-permissions.c            |  2 +-
  clang/test/lit.cfg.py                               |  7 +++++--
- 16 files changed, 41 insertions(+), 21 deletions(-)
+ 18 files changed, 47 insertions(+), 21 deletions(-)
 
 diff --git a/clang/test/Driver/DTLTO/dtlto.c b/clang/test/Driver/DTLTO/dtlto.c
 index 5fbf7889e790b86d02addc7c564c69b0c70d2aa9..2520e1770ec7cf77007f0ab1005d2dafca552253 100644
@@ -139,6 +141,20 @@ index bdcd098eea7a1ee7c6c77a0830b894cbd9cb2630..2dac7aaf63a3c27c33fa77d86465fbed
  
  // RUN: %clang -v --rocm-path=%S/Inputs/rocm 2>&1 \
  // RUN:   | FileCheck -check-prefixes=FOUND %s
+diff --git a/clang/test/Driver/linker-wrapper-response-file.c b/clang/test/Driver/linker-wrapper-response-file.c
+index 5e53c74436e76ac0d1405a7215b3d19a30caaabf..c68ff59d5c67efbedcd9f1ac4ead9070b19a5cdf 100644
+--- a/clang/test/Driver/linker-wrapper-response-file.c
++++ b/clang/test/Driver/linker-wrapper-response-file.c
+@@ -4,6 +4,9 @@
+ //   \\server\share\x.lib  ->  "\\server\share\x.lib"      (Windows)
+ //                         ->  "\\\\server\\share\\x.lib"  (GNU)
+ 
++// Arguments are always passed directly on Cygwin because there is no limit of command line length.
++// UNSUPPORTED: system-cygwin
++
+ // RUN: rm -rf %t.dir && mkdir %t.dir
+ // RUN: touch %t.dir/a.obj
+ // An argument forces the response file on every host.
 diff --git a/clang/test/Driver/linux-ld.c b/clang/test/Driver/linux-ld.c
 index 04a11c4bbf4bcee5f7cff7f8328b3a99a7537696..071686f6bf5cab8730aff6eb345e53ed7e36bbe5 100644
 --- a/clang/test/Driver/linux-ld.c
@@ -169,6 +185,20 @@ index 01c8a5c6ce70f9ac24bee1c44e835cb206c3a2a1..ef7771d301b448d62087859419d7e65f
  
  // RUN: rm -rf %t.dir/testroot-gcc
  // RUN: mkdir -p %t.dir/testroot-gcc/bin
+diff --git a/clang/test/Driver/msvc-link-response-file.c b/clang/test/Driver/msvc-link-response-file.c
+index 762f13b4a1f5db7c0d90d53cb3bbc5ac976b9915..78d951d1b9449ed65ad8536f0897517fcd676ef3 100644
+--- a/clang/test/Driver/msvc-link-response-file.c
++++ b/clang/test/Driver/msvc-link-response-file.c
+@@ -5,6 +5,9 @@
+ //   -libpath:\\server\my share\  ->  "-libpath:\\server\my share\\"
+ //   a"b.lib                      ->  "a\"b.lib"
+ 
++// Arguments are always passed directly on Cygwin because there is no limit of command line length.
++// UNSUPPORTED: system-cygwin
++
+ // RUN: rm -rf %t.dir && mkdir %t.dir
+ // RUN: touch %t.dir/a.obj
+ // An argument forces the response file on every host.
 diff --git a/clang/test/Driver/riscv32-toolchain.c b/clang/test/Driver/riscv32-toolchain.c
 index 04acf1e7edbe0b8f188154384c51747a8c3c73b4..c538990e0791740e53cb5caadf4f71f39a5332e6 100644
 --- a/clang/test/Driver/riscv32-toolchain.c

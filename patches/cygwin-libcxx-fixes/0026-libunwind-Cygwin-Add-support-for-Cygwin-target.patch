@@ -1,4 +1,4 @@
-From 9c0d11f0493d84cb8b00e3242495579f7b1b8a78 Mon Sep 17 00:00:00 2001
+From 1a77e7280c67a53bd3b898db11a8125bf2267a34 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 31 May 2025 23:08:39 +0900
 Subject: [PATCH 26/35] [libunwind][Cygwin] Add support for Cygwin target

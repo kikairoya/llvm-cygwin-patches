@@ -1,4 +1,4 @@
-From 2f9b15827fa2df639c4affd47a235fd99b9c3b2f Mon Sep 17 00:00:00 2001
+From fe70563416e7241e1676d33a20350263b0a921b8 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 24 Dec 2025 07:07:07 +0900
 Subject: [PATCH 33/52] [Clangd] Make clangDaemonTweaks to use

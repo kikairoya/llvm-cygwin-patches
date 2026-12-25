@@ -1,4 +1,4 @@
-From 6d171bf139cab7a63f1928acd2e1692fe1545533 Mon Sep 17 00:00:00 2001
+From e9f5649d0df79b7a67b24d5bd88ed6eaf7158a83 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Tue, 24 Mar 2026 07:34:31 +0900
 Subject: [PATCH 10/35] specialize nested
@@ -9,10 +9,10 @@ Subject: [PATCH 10/35] specialize nested
  2 files changed, 51 insertions(+), 8 deletions(-)
 
 diff --git a/clang/lib/Sema/SemaDeclCXX.cpp b/clang/lib/Sema/SemaDeclCXX.cpp
-index de8c6797d858cd8898e9e68a3588889364d1de4e..7a7d683de8ecddce8fa18fd2d3361dd6ac82bc9f 100644
+index 45f21693b08ee244b41f1f87bc827304aa865e68..ec3d3cc4c81d83ce508b68d8ccd054bcebbc65f1 100644
 --- a/clang/lib/Sema/SemaDeclCXX.cpp
 +++ b/clang/lib/Sema/SemaDeclCXX.cpp
-@@ -6750,6 +6750,9 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
+@@ -6752,6 +6752,9 @@ void Sema::checkClassLevelDLLAttribute(CXXRecordDecl *Class) {
              cast<InheritableAttr>(ClassAttr->clone(getASTContext()));
          NewAttr->setInherited(true);
          Member->addAttr(NewAttr);

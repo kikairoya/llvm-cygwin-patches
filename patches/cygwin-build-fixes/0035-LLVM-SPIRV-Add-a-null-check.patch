@@ -1,4 +1,4 @@
-From 71e362a26cbec16ff9e61e46b5b4ac2574b6e0d8 Mon Sep 17 00:00:00 2001
+From 7704348c73fb8fad25ea74f13fae17c01eca78d5 Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Wed, 26 Aug 2026 20:42:26 +0900
 Subject: [PATCH 35/38] [LLVM][SPIRV] Add a null check
@@ -8,10 +8,10 @@ Subject: [PATCH 35/38] [LLVM][SPIRV] Add a null check
  1 file changed, 1 insertion(+)
 
 diff --git a/llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp b/llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp
-index c87234123f761b16afdd02ed2c0ef51256a1f99b..b2c02e1616964e9b3e37276b959a095229ff7283 100644
+index 8b6baf516bb660f4f1c694b32f0c535af290f443..2ddb67200dc18ff146aeb27f24a3a1366d28011d 100644
 --- a/llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp
 +++ b/llvm/lib/Target/SPIRV/SPIRVGlobalRegistry.cpp
-@@ -3001,6 +3001,7 @@ void SPIRVGlobalRegistry::buildAssignPtr(IRBuilder<> &B, Type *ElemTy,
+@@ -3003,6 +3003,7 @@ void SPIRVGlobalRegistry::buildAssignPtr(IRBuilder<> &B, Type *ElemTy,
    Function *CurrF =
        B.GetInsertBlock() ? B.GetInsertBlock()->getParent() : nullptr;
    if (AssignPtrTyCI == nullptr ||

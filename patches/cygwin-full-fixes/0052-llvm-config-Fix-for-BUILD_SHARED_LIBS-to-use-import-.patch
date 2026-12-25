@@ -1,4 +1,4 @@
-From 49104de67b2e19f606943590d4dbf37466df2017 Mon Sep 17 00:00:00 2001
+From 5b83f9c222d0b937544b8cb428be60ca4a22a75c Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Fri, 5 Dec 2025 19:55:10 +0900
 Subject: [PATCH 52/52] [llvm-config] Fix for BUILD_SHARED_LIBS to use import
@@ -9,7 +9,7 @@ Subject: [PATCH 52/52] [llvm-config] Fix for BUILD_SHARED_LIBS to use import
  1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/llvm/tools/llvm-config/llvm-config.cpp b/llvm/tools/llvm-config/llvm-config.cpp
-index 76aa9f82eb0a7706248ac176af11ffa5681c3ec6..ca88cc06496752441280bef113d96a5b4c6ffda8 100644
+index d2eafbd7e1c75c3867075a3bcc1e2abd54f02756..86fc3b48744a057e3fbe6faf3374b36f2a354ea4 100644
 --- a/llvm/tools/llvm-config/llvm-config.cpp
 +++ b/llvm/tools/llvm-config/llvm-config.cpp
 @@ -384,18 +384,18 @@ int main(int argc, char **argv) {

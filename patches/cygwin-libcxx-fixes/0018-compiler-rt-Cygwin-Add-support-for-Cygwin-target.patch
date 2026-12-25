@@ -1,4 +1,4 @@
-From e0a4923bd19442f83ee89274a1d1548dd2d79793 Mon Sep 17 00:00:00 2001
+From 4956db375224333d0be84386e4023d9fbbbe51da Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 13 Sep 2025 19:32:51 +0900
 Subject: [PATCH 18/35] [compiler-rt][Cygwin] Add support for Cygwin target
@@ -46,7 +46,7 @@ index 1095279ac1ccd41410fc299f42ef27f3f620064d..d4162db67c83c6e5c001859ec0b63b29
  else()
    set(COMPILER_RT_HAS_PROFILE FALSE)
 diff --git a/compiler-rt/lib/builtins/CMakeLists.txt b/compiler-rt/lib/builtins/CMakeLists.txt
-index deac88186dab33417c652f1d53a99679463344a6..4065563f9e64c0e1ccee08f8f45a1182d1287fd4 100644
+index 58d908992aa1bf0b95c48fe0e9d63780361a2d0b..a4d615c8dc6ec2c3047d11a0026a22ca01e87218 100644
 --- a/compiler-rt/lib/builtins/CMakeLists.txt
 +++ b/compiler-rt/lib/builtins/CMakeLists.txt
 @@ -45,6 +45,11 @@ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
@@ -109,7 +109,7 @@ index deac88186dab33417c652f1d53a99679463344a6..4065563f9e64c0e1ccee08f8f45a1182
    set(arm_SOURCES
      arm/aeabi_idivmod.S
      arm/aeabi_ldivmod.S
-@@ -873,7 +875,7 @@ foreach(pat cas swp ldadd ldclr ldeor ldset)
+@@ -888,7 +890,7 @@ foreach(pat cas swp ldadd ldclr ldeor ldset)
    endforeach(size)
  endforeach(pat)
  

@@ -1,4 +1,4 @@
-From f1726bb61e6c6849e718b9fb2caf38ced3098ca3 Mon Sep 17 00:00:00 2001
+From b198ba965e421df1970933d3ef387492bcfded0e Mon Sep 17 00:00:00 2001
 From: kikairoya <kikairoya@gmail.com>
 Date: Sat, 20 Dec 2025 21:20:11 +0900
 Subject: [PATCH 32/38] [Clang-tools] Add an option
